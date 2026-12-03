@@ -10,8 +10,7 @@ import kotlin.random.Random
  *   every 5     -> Bonus, Double bonus, Triple bonus, Quadruple bonus, Quintuple bonus (phone voice after that)
  *   otherwise   -> a call. Every call plays once before any call repeats. Threes lean toward the
  *                  downtown calls, and long streaks (6+) toward "En fuego" / "Dare I say en fuego".
- * Every miss: "Not so fast my friend" when it ends a streak of 3+, "You got this" every 3 misses in a row,
- *   otherwise one of the recorded miss comments (each once before any repeats).
+ * Misses: nothing negative, just the buzzer. "You got this" every 3 misses in a row.
  * When tracking starts: "We talkin' bout practice".
  */
 class AnnouncerScript(
@@ -35,10 +34,7 @@ class AnnouncerScript(
         const val HEATING_UP = "streak_heating_up"
         const val ON_FIRE = "streak_on_fire"
         val BONUS = listOf("bonus_1", "bonus_2", "bonus_3", "bonus_4", "bonus_5") // index = level - 1
-        /** Miss comments: only Shane's recordings (the phone-voice ones were taken out). */
-        val MISSES = listOf("miss_houston", "miss_bit_outside", "miss_theres_a_chance", "miss_killing_me_smalls")
         const val SIX_SEVEN = "call_six_seven" // only ever on the 67th make
-        const val NOT_SO_FAST = "miss_not_so_fast"
         const val YOU_GOT_THIS = "miss_you_got_this"
         const val START = "start_practice"
 
@@ -58,7 +54,7 @@ class AnnouncerScript(
             "streak_on_fire" to "He's on fire!", "streak_en_fuego" to "En fuego!", "streak_dare_en_fuego" to "Dare I say, en fuego!",
             "bonus_1" to "Bonus!", "bonus_2" to "Double bonus!", "bonus_3" to "Triple bonus!",
             "bonus_4" to "Quadruple bonus!", "bonus_5" to "Quintuple bonus!",
-            "miss_not_so_fast" to "Not so fast, my friend!", "miss_you_got_this" to "You got this!",
+            "miss_you_got_this" to "You got this!",
             "start_practice" to "We talkin' bout practice!",
                         "call_abracadabra" to "Abracadabra!",
             "call_entertained" to "Are you not entertained?",
@@ -73,10 +69,6 @@ class AnnouncerScript(
             "call_six_seven" to "Six seven!",
             "call_sixty_percent" to "Sixty percent of the time, it works every time.",
             "call_your_mama" to "Your mama!",
-            "miss_houston" to "Houston, we have a problem.",
-            "miss_bit_outside" to "Just a bit outside.",
-            "miss_theres_a_chance" to "So you're telling me there's a chance.",
-            "miss_killing_me_smalls" to "You're killing me, Smalls.",
         )
 
         // index = level - 2 (level 2 = 10 in a row)
@@ -120,7 +112,6 @@ class AnnouncerScript(
     }
 
     private val makeCalls = Rotation()
-    private val missCalls = Rotation()
 
     /**
      * @param makes  makes so far this session, including this one
@@ -142,12 +133,9 @@ class AnnouncerScript(
     }
 
     /**
+     * Nothing negative after a miss: just the buzzer, and "You got this" every 3 misses in a row.
      * @param missesInRow  misses in a row, including this one
-     * @param endedStreak  the make streak this miss just ended (0 if none)
      */
-    fun forMiss(missesInRow: Int, endedStreak: Int): Call = when {
-        endedStreak >= 3 -> Call(clip = NOT_SO_FAST)
-        missesInRow >= 3 && missesInRow % 3 == 0 -> Call(clip = YOU_GOT_THIS)
-        else -> Call(clip = missCalls.draw(MISSES))
-    }
+    fun forMiss(missesInRow: Int): Call? =
+        if (missesInRow >= 3 && missesInRow % 3 == 0) Call(clip = YOU_GOT_THIS) else null
 }

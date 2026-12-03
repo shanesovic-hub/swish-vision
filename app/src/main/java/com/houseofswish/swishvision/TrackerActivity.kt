@@ -261,9 +261,14 @@ class TrackerActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.wrong).setOnClickListener {
             session.flipLast()?.let { shot ->
-                // A make taken back: "Not so fast, my friend."
-                if (shot.result == Result.MISS && announcerOn) announcer?.takeBack() else announcer?.quiet()
+                // Confirm the change the same way a shot sounds: swish (and the count) for a make, buzzer for a miss.
                 overlay.flash(shot.result)
+                playShotSound(shot.result)
+                if (announcerOn && shot.result == Result.MAKE) {
+                    announcer?.make(session.makes, session.currentStreak, shot.type == ShotType.THREE)
+                } else {
+                    announcer?.quiet()
+                }
                 if (shot.method == Method.AUTO) onAnalysis { recorder?.wrongCall() }
             }
             refresh()
@@ -766,7 +771,6 @@ class TrackerActivity : AppCompatActivity() {
     private fun addShot(result: Result, method: Method, spot: SpotFinder.Spot? = null) {
         val now = System.currentTimeMillis()
         if (session.shots.isEmpty() && session.phantoms == 0) session = Session(now) // clock starts at the first shot
-        val endedStreak = if (result == Result.MISS) session.currentStreak else 0
         // Auto spot: where the camera saw the shooter. If it couldn't see them (or the player added the shot),
         // assume the same spot as the last shot.
         val type = if (autoSpots) spot?.type ?: session.shots.lastOrNull()?.type ?: shotType else shotType
@@ -781,15 +785,18 @@ class TrackerActivity : AppCompatActivity() {
             onAnalysis { recorder?.manualShot(result == Result.MAKE, key) } // the camera missed this one
         }
         overlay.flash(result)
-        if (soundOn) {
-            sounds?.play(if (result == Result.MAKE) swishId else buzzerId, 1f, 1f, 1, 0, 1f)
-        }
+        playShotSound(result)
         when {
             !announcerOn -> announcer?.quiet()
             result == Result.MAKE -> announcer?.make(session.makes, session.currentStreak, type == ShotType.THREE)
-            else -> announcer?.miss(session.missesInRow, endedStreak)
+            else -> announcer?.miss(session.missesInRow)
         }
         refresh()
+    }
+
+    /** The swish for a make, the buzzer for a miss (unless sounds are switched off). */
+    private fun playShotSound(result: Result) {
+        if (soundOn) sounds?.play(if (result == Result.MAKE) swishId else buzzerId, 1f, 1f, 1, 0, 1f)
     }
 
     private fun refresh() {

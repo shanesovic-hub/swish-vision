@@ -94,8 +94,8 @@ object SessionAndDecoderChecks {
 
         // Every clip the script can ask for has words for the phone voice to fall back on.
         val all = AnnouncerScript.CALLS + AnnouncerScript.THREES + AnnouncerScript.HOT + AnnouncerScript.BONUS +
-            AnnouncerScript.MISSES + listOf(AnnouncerScript.HEATING_UP, AnnouncerScript.ON_FIRE,
-                AnnouncerScript.NOT_SO_FAST, AnnouncerScript.YOU_GOT_THIS, AnnouncerScript.START, AnnouncerScript.SIX_SEVEN)
+            listOf(AnnouncerScript.HEATING_UP, AnnouncerScript.ON_FIRE,
+                AnnouncerScript.YOU_GOT_THIS, AnnouncerScript.START, AnnouncerScript.SIX_SEVEN)
         check(all.toSet().size == all.size, "a clip is listed twice", f)
         check(all.all { it in AnnouncerScript.TEXT }, "clip without words: ${all.filter { it !in AnnouncerScript.TEXT }}", f)
 
@@ -137,17 +137,12 @@ object SessionAndDecoderChecks {
         val sixSevens = (1..300).map { n -> n to sx.forMake(n, if (n % 5 == 0) 5 else n % 4 + 1, n % 3 == 0).clip }.filter { it.second == AnnouncerScript.SIX_SEVEN }
         check(sixSevens.map { it.first } == listOf(67), "six seven played at ${sixSevens.map { it.first }}", f)
         check(AnnouncerScript(kotlin.random.Random(1)).forMake(67, 10, false).clip == AnnouncerScript.SIX_SEVEN, "six seven beats a bonus", f)
-        // Only recorded miss comments (no phone-voice ones); two make calls taken out at the player's request.
-        check(AnnouncerScript.MISSES.size == 4 && AnnouncerScript.MISSES.all { it in listOf("miss_houston", "miss_bit_outside", "miss_theres_a_chance", "miss_killing_me_smalls") }, "miss comments: ${AnnouncerScript.MISSES}", f)
         check("call_like_a_glove" !in AnnouncerScript.CALLS && "call_plan_together" !in AnnouncerScript.CALLS, "removed make calls still listed", f)
-        // Misses: a comment after every miss.
-        check(a.forMiss(1, 4).clip == "miss_not_so_fast", "streak ended", f)
-        check(a.forMiss(3, 0).clip == "miss_you_got_this" && a.forMiss(6, 0).clip == "miss_you_got_this", "you got this", f)
-        val misses = AnnouncerScript(kotlin.random.Random(5))
-        val nMiss = AnnouncerScript.MISSES.size
-        val mh = (1..nMiss * 2).map { misses.forMiss(if (it % 3 == 0) 1 else 2, 0).clip!! }
-        check(mh.take(nMiss).toSet() == AnnouncerScript.MISSES.toSet(), "first round of miss comments not all different: $mh", f)
-        check(mh.zipWithNext().none { (x, y) -> x == y }, "same miss comment twice in a row", f)
+        // Misses: nothing negative. Silence (just the buzzer), and "You got this" every 3 misses in a row.
+        check((1..12).filter { it % 3 != 0 }.all { a.forMiss(it) == null }, "a comment after an ordinary miss", f)
+        check(a.forMiss(3)?.clip == "miss_you_got_this" && a.forMiss(6)?.clip == "miss_you_got_this", "you got this", f)
+        check(AnnouncerScript.TEXT.keys.none { it in listOf("miss_houston", "miss_bit_outside", "miss_theres_a_chance", "miss_killing_me_smalls", "miss_not_so_fast") },
+            "a negative miss comment is still in the script", f)
         check(AnnouncerScript.firstName("  ") == null && AnnouncerScript.firstName("JMS") == "JMS", "first name", f)
 
         // Shot spots, from a real driveway session (1920 x 1080, camera beside the court)

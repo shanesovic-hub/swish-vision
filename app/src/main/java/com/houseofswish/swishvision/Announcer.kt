@@ -2,7 +2,10 @@ package com.houseofswish.swishvision
 
 import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.SoundPool
+import android.media.audiofx.LoudnessEnhancer
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -12,9 +15,10 @@ import java.util.Locale
 
 /**
  * The announcer. After the swish, the phone's voice says the make count, then one of Shane's
- * recorded calls plays (heating up, on fire, bonus, from downtown, Bang ...). After the buzzer, a miss
- * comment. See [AnnouncerScript] for which call plays when. If a clip can't be played, the phone
- * voice says its words instead. A new shot, Undo or Wrong call cuts off whatever is still playing.
+ * recorded calls plays (heating up, on fire, bonus, from downtown, Bang ...). Misses get no comment
+ * (just the buzzer), except "You got this" every 3 in a row. See [AnnouncerScript] for which call plays
+ * when. If a clip can't be played, the phone voice says its words instead. A new shot, Undo or Wrong call
+ * cuts off whatever is still playing.
  */
 class Announcer(context: Context) : TextToSpeech.OnInitListener {
 
@@ -23,6 +27,8 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
         private const val AFTER_BUZZER_MS = 500L  // the buzzer is 0.45 s
         private const val AFTER_COUNT_MS = 60L    // short breath between the count and the call
         private const val COUNT_MAX_MS = 2000L    // if the voice never reports it finished the count
+        // The phone voice comes out much quieter than the recorded calls: boost it (millibels; 1000 = +10 dB).
+        private const val VOICE_BOOST_MB = 1000
         // Google TTS voices that sound most like a sports announcer, in order of preference.
         private val PREFERRED = listOf("en-us-x-iom-local", "en-us-x-tpd-local", "en-us-x-iol-local", "en-us-x-iom-network")
 
@@ -65,11 +71,6 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
             "call_six_seven" to R.raw.call_six_seven,
             "call_sixty_percent" to R.raw.call_sixty_percent,
             "call_your_mama" to R.raw.call_your_mama,
-            "miss_houston" to R.raw.miss_houston,
-            "miss_bit_outside" to R.raw.miss_bit_outside,
-            "miss_theres_a_chance" to R.raw.miss_theres_a_chance,
-            "miss_killing_me_smalls" to R.raw.miss_killing_me_smalls,
-            "miss_not_so_fast" to R.raw.miss_not_so_fast,
             "miss_you_got_this" to R.raw.miss_you_got_this,
             "start_practice" to R.raw.start_practice,
             "streak_dare_en_fuego" to R.raw.streak_dare_en_fuego,
@@ -87,6 +88,19 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
     private val handler = Handler(Looper.getMainLooper())
     private val script = AnnouncerScript()
     @Volatile private var ready = false
+
+    // The phone voice plays on its own audio session with a loudness boost, so the make count is easy to hear.
+    private val voiceSession: Int = runCatching {
+        (app.getSystemService(Context.AUDIO_SERVICE) as AudioManager).generateAudioSessionId()
+    }.getOrDefault(0)
+    private val booster: LoudnessEnhancer? = if (voiceSession <= 0) null else runCatching {
+        LoudnessEnhancer(voiceSession).apply { setTargetGain(VOICE_BOOST_MB); enabled = true }
+    }.getOrNull()
+
+    private fun voiceParams(): Bundle = Bundle().apply {
+        putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f)
+        if (voiceSession > 0) putInt(TextToSpeech.Engine.KEY_PARAM_SESSION_ID, voiceSession)
+    }
 
     private val pool: SoundPool? = runCatching {
         SoundPool.Builder()
@@ -153,7 +167,7 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
         handler.postDelayed({
             if (t != token) return@postDelayed
             val count = call.count
-            if (ready && count != null && runCatching { tts.speak(count, TextToSpeech.QUEUE_FLUSH, null, "count$t") }.getOrDefault(TextToSpeech.ERROR) == TextToSpeech.SUCCESS) {
+            if (ready && count != null && runCatching { tts.speak(count, TextToSpeech.QUEUE_FLUSH, voiceParams(), "count$t") }.getOrDefault(TextToSpeech.ERROR) == TextToSpeech.SUCCESS) {
                 handler.postDelayed({ startCall(t) }, COUNT_MAX_MS) // safety net; normally onDone starts it
             } else {
                 startCall(t)
@@ -161,17 +175,11 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
         }, AFTER_SWISH_MS)
     }
 
-    /** Call right after the buzzer. [missesInRow] includes this miss; [endedStreak] is the make streak it ended. */
-    fun miss(missesInRow: Int, endedStreak: Int) {
+    /** Call right after the buzzer. [missesInRow] includes this miss. No comment except "You got this" now and then. */
+    fun miss(missesInRow: Int) {
         val t = newShot()
-        val call = script.forMiss(missesInRow, endedStreak)
+        val call = script.forMiss(missesInRow) ?: return
         handler.postDelayed({ if (t == token) play(call.clip, call.say) }, AFTER_BUZZER_MS)
-    }
-
-    /** The camera just took back a make ("Wrong call"). */
-    fun takeBack() {
-        newShot()
-        play(AnnouncerScript.NOT_SO_FAST, null)
     }
 
     /** Tracking is ready to go. */
@@ -189,6 +197,7 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
         quiet()
         runCatching { tts.shutdown() }
         runCatching { pool?.release() }
+        runCatching { booster?.release() }
     }
 
     private fun newShot(): Int {
@@ -221,6 +230,6 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
             if (stream != 0) return
         }
         val words = say ?: clip?.let { AnnouncerScript.TEXT[it] } ?: return
-        if (ready) runCatching { tts.speak(words, TextToSpeech.QUEUE_FLUSH, null, "say$token") }
+        if (ready) runCatching { tts.speak(words, TextToSpeech.QUEUE_FLUSH, voiceParams(), "say$token") }
     }
 }
