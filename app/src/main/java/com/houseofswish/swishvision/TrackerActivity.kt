@@ -19,6 +19,8 @@ import android.os.SystemClock
 import android.util.Log
 import android.util.Range
 import android.util.Size
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.widget.Button
@@ -29,7 +31,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.camera2.interop.Camera2Interop
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.FocusMeteringAction
+import androidx.camera.core.SurfaceOrientedMeteringPointFactory
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
@@ -152,6 +157,22 @@ class TrackerActivity : AppCompatActivity() {
     private var fellBackTo30 = false
     private val ui = Handler(Looper.getMainLooper())
 
+    // Exposure set from the rim (not the sky): the bound camera, its analysis output and the buffer's shape.
+    private var boundCamera: Camera? = null
+    private var analysisUse: ImageAnalysis? = null
+    @Volatile private var bufW = 0
+    @Volatile private var bufH = 0
+    @Volatile private var bufRotation = 0
+    private var meteredRim: Box? = null
+
+    // A Bluetooth camera remote (or the volume buttons) = Wrong call.
+    private var lastRemoteAt = 0L
+
+    // The screen dims while tracking to keep the phone cool; a tap brightens it.
+    private var dimmed = false
+    private var dimToldOnce = false
+    private val dimNow = Runnable { if (rim != null) setDim(true) else scheduleDim() }
+
     private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (ok) startCamera() else {
             hint.text = getString(R.string.camera_needed)
@@ -204,6 +225,8 @@ class TrackerActivity : AppCompatActivity() {
             val e = ++rimEpoch
             onAnalysis { keeper.setManual(box, lastFrameT); keeperEpoch = e }
             resetTracker = true
+            meterOnRim(box)
+            scheduleDim()
             playIntro()
             if (hint.visibility == View.VISIBLE) {
                 Toast.makeText(this, "Drag the box to move it, or a corner to resize", Toast.LENGTH_LONG).show()
@@ -259,20 +282,7 @@ class TrackerActivity : AppCompatActivity() {
             if (undone != null && undone.method == Method.AUTO && !undone.flipped) onAnalysis { recorder?.undoneAuto() }
             refresh()
         }
-        findViewById<Button>(R.id.wrong).setOnClickListener {
-            session.flipLast()?.let { shot ->
-                // Confirm the change the same way a shot sounds: swish (and the count) for a make, buzzer for a miss.
-                overlay.flash(shot.result)
-                playShotSound(shot.result)
-                if (announcerOn && shot.result == Result.MAKE) {
-                    announcer?.make(session.makes, session.currentStreak, shot.type == ShotType.THREE)
-                } else {
-                    announcer?.quiet()
-                }
-                if (shot.method == Method.AUTO) onAnalysis { recorder?.wrongCall() }
-            }
-            refresh()
-        }
+        findViewById<Button>(R.id.wrong).setOnClickListener { wrongCall() }
         findViewById<Button>(R.id.redraw).setOnClickListener {
             // Look for the hoop again (it usually takes under a second); drawing a box still works too.
             rim = null
@@ -345,6 +355,7 @@ class TrackerActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        ui.removeCallbacks(dimNow)
         ui.removeCallbacksAndMessages(null)
         analysisExecutor.execute {
             recorder?.abandon() // only reached if the session wasn't ended with Save or Discard
@@ -432,6 +443,10 @@ class TrackerActivity : AppCompatActivity() {
 
         try {
             val camera = provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis)
+            boundCamera = camera
+            analysisUse = analysis
+            meteredRim = null
+            rim?.let { r -> ui.postDelayed({ meterOnRim(r) }, 500) }
             cameraFps = if (range != null) "60" else "30"
             camera.cameraInfo.cameraState.observe(this) { state ->
                 if (state.error != null && want60 && !fellBackTo30) {
@@ -536,6 +551,9 @@ class TrackerActivity : AppCompatActivity() {
             return
         }
         val rotation = proxy.imageInfo.rotationDegrees
+        bufRotation = rotation
+        bufW = proxy.width
+        bufH = proxy.height
         val raw: Bitmap = try {
             frameBitmap(proxy)
         } finally {
@@ -637,9 +655,108 @@ class TrackerActivity : AppCompatActivity() {
         }
     }
 
+    /** "Wrong call": flip the last shot, from the button, a Bluetooth remote or the volume buttons. */
+    private fun wrongCall(fromRemote: Boolean = false) {
+        val shot = session.flipLast()
+        if (shot == null) {
+            if (fromRemote) Toast.makeText(this, "No shot to change yet", Toast.LENGTH_SHORT).show()
+            return
+        }
+        // Confirm the change the same way a shot sounds: swish (and the count) for a make, buzzer for a miss.
+        overlay.flash(shot.result)
+        playShotSound(shot.result)
+        if (announcerOn && shot.result == Result.MAKE) {
+            announcer?.make(session.makes, session.currentStreak, shot.type == ShotType.THREE)
+        } else {
+            announcer?.quiet()
+        }
+        if (shot.method == Method.AUTO) onAnalysis { recorder?.wrongCall() }
+        refresh()
+    }
+
+    /**
+     * Bluetooth camera remotes send a volume, camera, Enter or play key: any of them is Wrong call, so
+     * nobody has to walk back to the phone. (The volume buttons do the same on this screen.)
+     */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // Caught here, before the on-screen buttons: otherwise Enter or Space would press whichever has focus.
+        if (event.keyCode !in REMOTE_KEYS) return super.dispatchKeyEvent(event)
+        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+            val now = SystemClock.uptimeMillis()
+            // Some remotes send two keys per press (e.g. volume up and Enter): count it once.
+            if (now - lastRemoteAt > 700) {
+                lastRemoteAt = now
+                wrongCall(fromRemote = true)
+            }
+        }
+        return true
+    }
+
+    /** Any touch brightens a dimmed screen (that first tap does nothing else) and restarts the dim timer. */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            val wasDim = dimmed
+            if (wasDim) setDim(false)
+            scheduleDim()
+            if (wasDim) return true
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
+    private fun scheduleDim() {
+        ui.removeCallbacks(dimNow)
+        ui.postDelayed(dimNow, DIM_AFTER_MS)
+    }
+
+    private fun setDim(on: Boolean) {
+        if (dimmed == on) return
+        dimmed = on
+        runCatching {
+            window.attributes = window.attributes.apply {
+                screenBrightness = if (on) DIM_LEVEL else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+        }
+        if (on && !dimToldOnce) {
+            dimToldOnce = true
+            Toast.makeText(this, "Screen dimmed to keep the phone cool. Tap to brighten.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    /**
+     * Set the camera's exposure from the rim and net instead of the whole picture. With a bright sky
+     * behind the hoop the whole-picture exposure leaves the rim, net and ball dark.
+     */
+    private fun meterOnRim(box: Box) {
+        val cam = boundCamera ?: return
+        val use = analysisUse ?: return
+        val bw = bufW
+        val bh = bufH
+        if (bw <= 0 || bh <= 0) return
+        val m = meteredRim
+        if (m != null && kotlin.math.abs(m.cx - box.cx) < 0.3f * box.w && kotlin.math.abs(m.cy - box.cy) < 0.3f * box.w &&
+            kotlin.math.abs(m.w - box.w) < 0.2f * box.w) return // same spot: leave it
+        meteredRim = box
+        // Centre of the rim and net, in the upright frame -> the camera buffer (before rotation).
+        val x = box.cx
+        val y = box.y + 0.7f * box.w
+        val (bx, by) = when (bufRotation) {
+            90 -> y to (bh - x)
+            180 -> (bw - x) to (bh - y)
+            270 -> (bw - y) to x
+            else -> x to y
+        }
+        val size = (3f * box.w / maxOf(bw, bh)).coerceIn(0.06f, 0.3f)
+        runCatching {
+            val point = SurfaceOrientedMeteringPointFactory(bw.toFloat(), bh.toFloat(), use).createPoint(bx, by, size)
+            val action = FocusMeteringAction.Builder(point, FocusMeteringAction.FLAG_AE).disableAutoCancel().build()
+            cam.cameraControl.startFocusAndMetering(action)
+        }.onFailure { Log.w(TAG, "rim exposure", it) }
+    }
+
     /** UI thread: put the box where the rim keeper has it. */
     private fun showRim(box: Box, kind: RimKeeper.Kind?) {
         if (overlay.isEditing) return // the player is moving it: theirs wins when they let go
+        meterOnRim(box)
         if (overlay.rim == box && !overlay.settingRim) return
         val first = overlay.rim == null || overlay.settingRim
         rim = box
@@ -647,6 +764,7 @@ class TrackerActivity : AppCompatActivity() {
         overlay.settingRim = false
         if (first) {
             playIntro()
+            scheduleDim()
             hint.visibility = View.GONE
             Toast.makeText(this, "Found the rim. It follows the hoop if you move the phone.", Toast.LENGTH_LONG).show()
         } else if (kind == RimKeeper.Kind.MOVED || kind == RimKeeper.Kind.BUMPED) {
@@ -1008,5 +1126,14 @@ class TrackerActivity : AppCompatActivity() {
         const val EXTRA_PLAYER = "playerName"
         const val EXTRA_GRADE = "playerGrade"
         const val EXTRA_RESULT = "sessionJson"
+
+        /** Keys a Bluetooth camera remote can send (and the phone's volume buttons): all mean Wrong call. */
+        private val REMOTE_KEYS = setOf(
+            KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_CAMERA,
+            KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER, KeyEvent.KEYCODE_DPAD_CENTER,
+            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_HEADSETHOOK, KeyEvent.KEYCODE_SPACE,
+        )
+        private const val DIM_AFTER_MS = 45_000L // no touches for this long while tracking: dim the screen
+        private const val DIM_LEVEL = 0.03f
     }
 }
