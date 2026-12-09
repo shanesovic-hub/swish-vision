@@ -45,8 +45,14 @@ import kotlin.math.min
  *   ~7 a second around each shot, more around the player's corrections. Used to train the detector on
  *   this hoop. <t> matches the frame's "t" in frames.jsonl. Size-capped.
  *
+ * - rim/NNN_<event>.jpg: close-ups of the rim and net, cut from the full-resolution camera picture
+ *   (not the detector's smaller input), every analysed frame from ~1.5 s before each call to ~1 s after
+ *   (5 s before a shot the player added). The net moving is what tells a make from a ball rolling off the
+ *   front of the rim, and the sheets above are too small to show it. rim.jsonl lists each strip's frame
+ *   times and crop boxes. Size-capped.
+ *
  * No video is kept. When the session ends everything goes to Downloads/SwishVision as two zips:
- * swishvision-review_<date>.zip (the record and sheets) and swishvision-train_<date>.zip (the pictures).
+ * swishvision-review_<date>.zip (the record, sheets and rim close-ups) and swishvision-train_<date>.zip (the pictures).
  * All methods must be called on the analysis thread.
  */
 class ReviewRecorder(private val dir: File) {
@@ -54,6 +60,8 @@ class ReviewRecorder(private val dir: File) {
     private class Thumb(val t: Long, val bmp: Bitmap, val phase: Phase, val nBalls: Int)
     private class Pic(val t: Long, val jpg: ByteArray)
     private class PicWindow(val id: Int, val until: Long, var fix: Boolean)
+    private class RimPic(val t: Long, val jpg: ByteArray, val crop: Rect)
+    private class RimClip(val id: Int, var label: String, val t0: Long, val until: Long, val pics: ArrayList<RimPic>)
     private class Capture(
         val id: Int,
         var label: String,
@@ -82,6 +90,19 @@ class ReviewRecorder(private val dir: File) {
         private const val AUTO_PIC_BUDGET = 9_000_000L // pictures around ordinary camera calls
         private const val FIX_PIC_BUDGET = 9_000_000L  // pictures around the player's corrections (most useful)
         private const val TRAIN = "train"
+
+        // Rim close-ups
+        private const val RIM = "rim"
+        private const val RIM_RING_MS = 5200L
+        private const val RIM_BEFORE_MS = 1500L
+        private const val RIM_AFTER_MS = 1000L
+        private const val RIM_MANUAL_BEFORE_MS = 5000L
+        private const val RIM_MAX_SIDE = 220        // close-ups are kept at (up to) this size: about camera resolution
+        private const val RIM_TILE_W = 150          // strip tiles
+        private const val RIM_TILE_H = 198
+        private const val RIM_MAX_TILES = 48
+        private const val RIM_BUDGET = 45_000_000L      // ordinary calls
+        private const val RIM_FIX_BUDGET = 15_000_000L  // calls the player corrected and shots they added
     }
 
     private val frames = BufferedWriter(FileWriter(File(dir, "frames.jsonl")))
@@ -111,6 +132,17 @@ class ReviewRecorder(private val dir: File) {
     var trainSaved = false
         private set
 
+    private val rimDir = File(dir, RIM).apply { mkdirs() }
+    private val rimLog = BufferedWriter(FileWriter(File(dir, "rim.jsonl")))
+    private val rimRing = ArrayDeque<RimPic>()
+    private val rimOpen = ArrayList<RimClip>()
+    private val rimWritten = HashMap<Int, File>()
+    private val rimBuf = ByteArrayOutputStream(16 * 1024)
+    private var rimBytes = 0L
+    private var rimFixBytes = 0L
+    var rimClips = 0
+        private set
+
     private val filter = Paint(Paint.FILTER_BITMAP_FLAG)
     private val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; color = Color.parseColor("#F5A524") }
     private val ballPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2.5f; color = Color.parseColor("#4ADE80") }
@@ -129,6 +161,7 @@ class ReviewRecorder(private val dir: File) {
         lastT = t
         frameCount++
         writeFrame(t, roi, rim, balls, hoops, tracked, phase, call, people)
+        runCatching { keepRim(t, frame, rim) }
         if (busy || picWindows.isNotEmpty()) keepPicture(t, thumbSrc) else picWindows.removeAll { t >= it.until }
 
         // Thumbnails at ~15 per second (every other frame), plus always the frame of a call.
@@ -150,6 +183,7 @@ class ReviewRecorder(private val dir: File) {
             picWindows += PicWindow(id, t + PIC_AUTO_AFTER_MS, fix = false)
             open += Capture(id, label, shotType, t, t + AUTO_AFTER_MS,
                 ArrayList(ring.filter { t - it.t <= AUTO_BEFORE_MS }), scene(frame))
+            rimOpen += RimClip(id, label, t, t + RIM_AFTER_MS, ArrayList(rimRing.filter { t - it.t <= RIM_BEFORE_MS }))
         }
         pendingManual?.let { (label, type) ->
             // A shot the camera missed: the shot happened in the last few seconds.
@@ -159,11 +193,17 @@ class ReviewRecorder(private val dir: File) {
             picRing.filter { t - it.t <= PIC_FIX_BEFORE_MS }.forEach { savePic(it, fix = true) }
             val tiles = ArrayList(ring.filter { t - it.t <= MANUAL_BEFORE_MS })
             writeSheet(Capture(id, label, type, t, t, tiles, scene(frame)))
+            runCatching { writeRimClip(RimClip(id, label, t, t, ArrayList(rimRing.filter { t - it.t <= RIM_MANUAL_BEFORE_MS }))) }
         }
         val done = open.filter { t >= it.until }
         for (c in done) {
             open.remove(c)
             writeSheet(c)
+        }
+        val rimDone = rimOpen.filter { t >= it.until }
+        for (c in rimDone) {
+            rimOpen.remove(c)
+            runCatching { writeRimClip(c) }
         }
     }
 
@@ -190,6 +230,11 @@ class ReviewRecorder(private val dir: File) {
         val t0 = lastAutoT
         picRing.filter { it.t >= t0 - PIC_AUTO_BEFORE_MS && it.t <= t0 + PIC_AUTO_AFTER_MS }.forEach { savePic(it, fix = true) }
         picWindows.firstOrNull { it.id == id }?.fix = true
+        rimOpen.firstOrNull { it.id == id }?.let { it.label = it.label + "_" + flag }
+        rimWritten[id]?.let { f ->
+            val renamed = File(f.parentFile, f.name.removeSuffix(".jpg") + "_" + flag + ".jpg")
+            if (f.renameTo(renamed)) rimWritten[id] = renamed
+        }
         open.firstOrNull { it.id == id }?.let { it.label = it.label + "_" + flag; return }
         written[id]?.let { f ->
             val renamed = File(f.parentFile, f.name.removeSuffix(".jpg") + "_" + flag + ".jpg")
@@ -201,6 +246,7 @@ class ReviewRecorder(private val dir: File) {
     fun abandon() {
         runCatching { frames.close() }
         runCatching { events.close() }
+        runCatching { rimLog.close() }
         dir.deleteRecursively()
     }
 
@@ -208,21 +254,26 @@ class ReviewRecorder(private val dir: File) {
     fun finish(context: Context, summaryJson: String?): String? {
         for (c in open.toList()) writeSheet(c)
         open.clear()
+        for (c in rimOpen.toList()) runCatching { writeRimClip(c) }
+        rimOpen.clear()
         runCatching { frames.close() }
         runCatching { events.close() }
+        runCatching { rimLog.close() }
         if (summaryJson != null) runCatching {
             val sum = org.json.JSONObject(summaryJson)
                 .put("appVersion", BuildConfigLite.versionName(context))
                 .put("trainingPictures", pictures)
+                .put("rimClips", rimClips)
             File(dir, "summary.json").writeText(sum.toString())
         }
         val stamp = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US).format(Date())
         val name = "swishvision-review_$stamp.zip"
-        val record = dir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty()
-        val ok = runCatching { exportZip(context, name, record, "") }.getOrDefault(false)
-        val pics = picDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty()
+        val record = dir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to it.name } +
+            rimDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to "$RIM/${it.name}" }
+        val ok = runCatching { exportZip(context, name, record) }.getOrDefault(false)
+        val pics = picDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to "$TRAIN/${it.name}" }
         trainSaved = pics.isNotEmpty() &&
-            runCatching { exportZip(context, "swishvision-train_$stamp.zip", pics, "$TRAIN/") }.getOrDefault(false)
+            runCatching { exportZip(context, "swishvision-train_$stamp.zip", pics) }.getOrDefault(false)
         dir.deleteRecursively()
         return if (ok) name else null
     }
@@ -340,6 +391,92 @@ class ReviewRecorder(private val dir: File) {
         picWindows.removeAll { t >= it.until }
     }
 
+    /**
+     * Every analysed frame with a rim: cut out the rim and net at camera resolution and keep it in a
+     * short ring, adding it to any close-up strip still being collected.
+     */
+    private fun keepRim(t: Long, frame: Bitmap, rim: Box?) {
+        while (rimRing.isNotEmpty() && t - rimRing.first().t > RIM_RING_MS) rimRing.removeFirst()
+        if (rim == null || rim.w < 8f) return
+        // Rim box (rim plus the top of the net) -> half a rim width either side, the air above, the whole net below.
+        val l = max(0, (rim.x - 0.55f * rim.w).toInt())
+        val r = min(frame.width, (rim.right + 0.55f * rim.w).toInt())
+        val top = max(0, (rim.y - 0.7f * rim.w).toInt())
+        val bot = min(frame.height, (rim.y + 2.2f * rim.w).toInt())
+        if (r - l < 8 || bot - top < 8) return
+        val crop = Rect(l, top, r, bot)
+        val k = min(1f, RIM_MAX_SIDE / max(crop.width(), crop.height()).toFloat())
+        val cut = Bitmap.createBitmap(frame, l, top, crop.width(), crop.height())
+        val small = if (k < 1f) Bitmap.createScaledBitmap(cut, max(1, (crop.width() * k).toInt()), max(1, (crop.height() * k).toInt()), true) else cut
+        rimBuf.reset()
+        small.compress(Bitmap.CompressFormat.JPEG, 88, rimBuf)
+        if (small !== cut) small.recycle()
+        if (cut !== frame) cut.recycle()
+        val pic = RimPic(t, rimBuf.toByteArray(), crop)
+        rimRing.addLast(pic)
+        for (c in rimOpen) c.pics += pic
+    }
+
+    /** One strip per shot: the close-ups in time order, the call frame outlined; frame times in rim.jsonl. */
+    private fun writeRimClip(c: RimClip) {
+        val all = c.pics.distinctBy { it.t }.sortedBy { it.t }
+        if (all.isEmpty()) return
+        val fix = c.label.startsWith("manual") || c.label.contains("WRONG") || c.label.contains("UNDONE")
+        val step = max(1, ceil(all.size / RIM_MAX_TILES.toDouble()).toInt())
+        val pics = all.filterIndexed { i, _ -> i % step == 0 }
+        val cols = 8
+        val rows = max(1, ceil(pics.size / cols.toDouble()).toInt())
+        val header = 30
+        val sheet = Bitmap.createBitmap(cols * RIM_TILE_W, header + rows * RIM_TILE_H, Bitmap.Config.RGB_565)
+        val cv = Canvas(sheet)
+        cv.drawColor(Color.parseColor("#0E1216"))
+        cv.drawText("#${c.id}  ${c.label}  rim close-up   t=${c.t0}", 8f, 21f, text)
+        val callPic = pics.lastOrNull { it.t <= c.t0 }
+        pics.forEachIndexed { i, p ->
+            val x = (i % cols) * RIM_TILE_W
+            val y = header + (i / cols) * RIM_TILE_H
+            val bmp = android.graphics.BitmapFactory.decodeByteArray(p.jpg, 0, p.jpg.size) ?: return@forEachIndexed
+            // Fit the close-up in the tile, keeping its shape.
+            val s = min(RIM_TILE_W / bmp.width.toFloat(), RIM_TILE_H / bmp.height.toFloat())
+            val w = bmp.width * s
+            val h = bmp.height * s
+            val dx = x + (RIM_TILE_W - w) / 2f
+            val dy = y + (RIM_TILE_H - h) / 2f
+            cv.drawBitmap(bmp, null, RectF(dx, dy, dx + w, dy + h), filter)
+            bmp.recycle()
+            val label = String.format(Locale.US, "%+.2fs", (p.t - c.t0) / 1000f)
+            cv.drawRect(x.toFloat(), (y + RIM_TILE_H - 19).toFloat(), (x + 64).toFloat(), (y + RIM_TILE_H).toFloat(), textBg)
+            cv.drawText(label, (x + 3).toFloat(), (y + RIM_TILE_H - 5).toFloat(), text)
+            if (p === callPic) cv.drawRect(x + 2f, y + 2f, x + RIM_TILE_W - 2f, y + RIM_TILE_H - 2f, mark)
+        }
+        val bytes = ByteArrayOutputStream(256 * 1024)
+        sheet.compress(Bitmap.CompressFormat.JPEG, 85, bytes)
+        sheet.recycle()
+        val size = bytes.size().toLong()
+        if (fix) {
+            if (rimFixBytes + size > RIM_FIX_BUDGET) return
+            rimFixBytes += size
+        } else {
+            if (rimBytes + size > RIM_BUDGET) return
+            rimBytes += size
+        }
+        val file = File(rimDir, String.format(Locale.US, "%03d_%s.jpg", c.id, c.label))
+        file.writeBytes(bytes.toByteArray())
+        rimWritten[c.id] = file
+        rimClips++
+        val sb = StringBuilder(64 + pics.size * 40)
+        sb.append("{\"id\":").append(c.id).append(",\"t0\":").append(c.t0).append(",\"cols\":").append(cols)
+            .append(",\"tile\":[").append(RIM_TILE_W).append(',').append(RIM_TILE_H).append("],\"f\":[")
+        pics.forEachIndexed { i, p ->
+            if (i > 0) sb.append(',')
+            sb.append('[').append(p.t).append(',').append(p.crop.left).append(',').append(p.crop.top)
+                .append(',').append(p.crop.width()).append(',').append(p.crop.height()).append(']')
+        }
+        sb.append("]}\n")
+        rimLog.write(sb.toString())
+        rimLog.flush()
+    }
+
     private fun savePic(p: Pic, fix: Boolean) {
         if (p.t in picSaved) return
         val size = p.jpg.size.toLong()
@@ -356,7 +493,7 @@ class ReviewRecorder(private val dir: File) {
         }
     }
 
-    private fun exportZip(context: Context, name: String, files: List<File>, prefix: String): Boolean {
+    private fun exportZip(context: Context, name: String, files: List<Pair<File, String>>): Boolean {
         if (files.isEmpty()) return false
         if (Build.VERSION.SDK_INT >= 29) {
             val values = ContentValues().apply {
@@ -367,22 +504,22 @@ class ReviewRecorder(private val dir: File) {
             }
             val resolver = context.contentResolver
             val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return false
-            resolver.openOutputStream(uri)?.use { zip(files, prefix, it) } ?: return false
+            resolver.openOutputStream(uri)?.use { zip(files, it) } ?: return false
             values.clear()
             values.put(MediaStore.MediaColumns.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
             return true
         }
         val out = File(context.getExternalFilesDir(null), name)
-        FileOutputStream(out).use { zip(files, prefix, it) }
+        FileOutputStream(out).use { zip(files, it) }
         return true
     }
 
-    private fun zip(files: List<File>, prefix: String, out: OutputStream) {
+    private fun zip(files: List<Pair<File, String>>, out: OutputStream) {
         ZipOutputStream(out).use { z ->
-            for (f in files) {
+            for ((f, entry) in files) {
                 z.setLevel(if (f.name.endsWith(".jpg")) 0 else 6) // pictures are already compressed
-                z.putNextEntry(ZipEntry(prefix + f.name))
+                z.putNextEntry(ZipEntry(entry))
                 f.inputStream().use { it.copyTo(z) }
                 z.closeEntry()
             }
