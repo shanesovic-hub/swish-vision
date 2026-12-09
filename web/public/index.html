@@ -3011,6 +3011,13 @@
         <div id="parent-pending-requests" style="display:none; margin-top:10px;"></div>
       </div>
 
+      <!-- Sessions: a parent can delete one (logged to the wrong player, a test, a mix-up) -->
+      <div class="parent-card" id="parent-sessions-card">
+        <div class="parent-card-title">📋 SESSIONS</div>
+        <div id="parent-sessions-list"></div>
+        <div class="form-hint" style="margin-top:6px;">Logged to the wrong player? Delete it here, then log it on the right player. Deleting takes its shots back off rank and the leaderboard.</div>
+      </div>
+
       <!-- Extras: features that can be hidden for a player without losing anything -->
       <div class="parent-card" id="parent-extras-card">
         <div class="parent-card-title">⭐ EXTRAS</div>
@@ -3136,7 +3143,7 @@
   const db = firebase.firestore();
 
   // App version — increment on each deploy to bust browser cache
-  const APP_VERSION = '1.16.8';
+  const APP_VERSION = '1.16.9';
   console.log('Swish Quest v' + APP_VERSION);
 
   // Enable offline persistence
@@ -3973,6 +3980,11 @@
           localData.profiles[cid] = cloudProfiles[cid];
           merged = true;
         } else {
+          // A session deleted on either copy stays deleted (count it out before comparing).
+          const notes = {};
+          [localData.profiles[cid].deletedSessions, cloudProfiles[cid].deletedSessions].forEach(l => (Array.isArray(l) ? l : []).forEach(d => { if (d && d.key) notes[d.key + '#' + d.at] = d; }));
+          const allNotes = Object.values(notes);
+          [localData.profiles[cid], cloudProfiles[cid]].forEach(p => { if (allNotes.length) { p.deletedSessions = allNotes; if (applyDeletedSessions(p)) merged = true; } });
           const localFGA = localData.profiles[cid].lifetimeFGA || 0;
           const cloudFGA = cloudProfiles[cid].lifetimeFGA || 0;
           const localSessions = (localData.profiles[cid].sessions || []).length;
@@ -5369,6 +5381,80 @@
     return !!joined && joined < EXTRAS_SINCE;
   }
 
+  // ----- Deleting a session (Parent View) -----
+  // A deleted session leaves a note in state.deletedSessions, so a copy of the player kept on another device
+  // (which still has the session) can't bring it back when the copies are merged.
+  function sessionKey(x) { return [x.date, x.shots, x.makes, x.time].join('|'); }
+
+  // Take one session out of a player's data and its shots back off their rank: rank-ups are undone the
+  // same way they happened (shots carry back down the ladder). Badges already earned are kept.
+  function removeSessionFrom(st, idx) {
+    const x = st.sessions[idx];
+    if (!x) return null;
+    st.sessions.splice(idx, 1);
+    const shots = Math.max(0, Math.floor(Number(x.shots) || 0));
+    st.lifetimeFGA = Math.max(0, (Number(st.lifetimeFGA) || 0) - shots);
+    let tier = Math.min(10, Math.max(1, Math.floor(Number(st.tier) || 1)));
+    let fga = (Number(st.tierFGA) || 0) - shots;
+    while (fga < 0 && tier > 1) { tier -= 1; fga += (TIER_CONFIG[tier] && TIER_CONFIG[tier].fgaRequired) || 0; }
+    if (tier < (st.tier || 1) && Array.isArray(st.tierHistory)) st.tierHistory = st.tierHistory.filter(h => h.tier <= tier);
+    st.tier = tier;
+    st.tierFGA = Math.max(0, fga);
+    return x;
+  }
+
+  // Apply the delete notes to a player's data (used when copies from two devices are merged).
+  function applyDeletedSessions(st) {
+    if (!st || !Array.isArray(st.deletedSessions) || !Array.isArray(st.sessions)) return false;
+    let changed = false;
+    st.deletedSessions.forEach(d => {
+      const i = st.sessions.findIndex(x => x && sessionKey(x) === d.key);
+      if (i >= 0) { removeSessionFrom(st, i); changed = true; }
+    });
+    return changed;
+  }
+
+  function deleteSession(idx) {
+    const x = state.sessions[idx];
+    if (!x) return;
+    const name = state.player ? state.player.name : 'this player';
+    const pct = x.shots ? Math.round(100 * x.makes / x.shots) : 0;
+    if (!confirm(`Delete ${name}'s session from ${fmtSessionDay(x.date)}? ${x.shots} shots, ${x.makes} makes (${pct}%). This can't be undone.`)) return;
+    removeSessionFrom(state, idx);
+    if (!Array.isArray(state.deletedSessions)) state.deletedSessions = [];
+    state.deletedSessions.push({ key: sessionKey(x), at: todayStr() });
+    if (state.deletedSessions.length > 50) state.deletedSessions = state.deletedSessions.slice(-50);
+    state.tierLevel = Math.max(1, getTierLevel());
+    saveState();
+    if (getFirebaseUser()) {
+      updateLeaderboardEntry(-(Number(x.shots) || 0), -(Number(x.makes) || 0), -(Number(x.time) || 0), -1, x.date).catch(() => {});
+      updatePublicProfile().catch(() => {});
+    }
+    setupParentView();
+    refreshNavTabs();
+  }
+
+  function fmtSessionDay(d) {
+    const p = String(d || '').split('-').map(Number);
+    if (p.length !== 3 || !p[0]) return d || '';
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  function renderParentSessions() {
+    const el = document.getElementById('parent-sessions-list');
+    if (!el) return;
+    const list = (state.sessions || []).map((x, i) => ({ x, i })).filter(o => o.x).slice(-8).reverse();
+    if (!list.length) { el.innerHTML = '<div class="form-hint">No sessions yet.</div>'; return; }
+    el.innerHTML = list.map(({ x, i }) => {
+      const pct = x.shots ? Math.round(100 * x.makes / x.shots) : 0;
+      const how = x.sv && x.sv.src === 'spots' ? 'by spot' : x.sv ? 'camera' : 'totals';
+      return `<div class="parent-stat-row" style="align-items:center;">
+        <span class="parent-stat-label">${fmtSessionDay(x.date)} · ${Number(x.shots) || 0} shots · ${Number(x.makes) || 0} makes (${pct}%) · ${how}</span>
+        <button type="button" onclick="deleteSession(${i})" style="background:none;border:1px solid rgba(255,90,90,.6);color:#ff8a8a;border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;">Delete</button>
+      </div>`;
+    }).join('');
+  }
+
   function setExtra(name, on) {
     state.extras = Object.assign({}, state.extras, { [name]: !!on });
     saveState();
@@ -6649,6 +6735,7 @@
   // =============================================
   function setupParentView() {
     if (!state.player) return;
+    renderParentSessions();
     const xd = document.getElementById('parent-extra-diary'), xq = document.getElementById('parent-extra-dribble');
     if (xd) xd.checked = extraOn('diary');
     if (xq) xq.checked = extraOn('dribble');
@@ -6964,7 +7051,8 @@
   // =============================================
   // LEADERBOARD ENTRY UPDATES
   // =============================================
-  async function updateLeaderboardEntry(sessionShots, sessionMakes, sessionTime) {
+  // count = -1 with negative numbers takes a deleted session back off; onDate = the session's day (YYYY-MM-DD).
+  async function updateLeaderboardEntry(sessionShots, sessionMakes, sessionTime, count = 1, onDate = null) {
     const user = getFirebaseUser();
     if (!user) return;
 
@@ -6973,8 +7061,8 @@
     const displayName = state.gamertag || (state.player ? state.player.name : 'Player');
 
     try {
-      const today = todayStr();
-      const now = new Date();
+      const today = onDate || todayStr();
+      const now = onDate ? new Date(onDate + 'T12:00:00') : new Date();
       const weekId = now.getFullYear() + '-W' + String(Math.ceil((now.getDate() + new Date(now.getFullYear(), now.getMonth(), 1).getDay()) / 7)).padStart(2, '0');
       const monthId = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
 
@@ -6989,39 +7077,39 @@
       // Merge daily
       const prevDaily = existing[dailyKey] || { shots: 0, makes: 0, time: 0 };
       const newDaily = {
-        shots: prevDaily.shots + sessionShots,
-        makes: prevDaily.makes + sessionMakes,
-        time: prevDaily.time + sessionTime,
+        shots: Math.max(0, prevDaily.shots + sessionShots),
+        makes: Math.max(0, prevDaily.makes + sessionMakes),
+        time: Math.max(0, prevDaily.time + sessionTime),
         accuracy: Math.round(((prevDaily.makes + sessionMakes) / Math.max(1, prevDaily.shots + sessionShots)) * 100)
       };
 
       // Merge weekly
       const prevWeekly = existing[weeklyKey] || { shots: 0, makes: 0, time: 0, sessionsCount: 0 };
       const newWeekly = {
-        shots: prevWeekly.shots + sessionShots,
-        makes: prevWeekly.makes + sessionMakes,
-        time: prevWeekly.time + sessionTime,
-        sessionsCount: prevWeekly.sessionsCount + 1,
+        shots: Math.max(0, prevWeekly.shots + sessionShots),
+        makes: Math.max(0, prevWeekly.makes + sessionMakes),
+        time: Math.max(0, prevWeekly.time + sessionTime),
+        sessionsCount: Math.max(0, prevWeekly.sessionsCount + count),
         accuracy: Math.round(((prevWeekly.makes + sessionMakes) / Math.max(1, prevWeekly.shots + sessionShots)) * 100)
       };
 
       // Merge monthly
       const prevMonthly = existing[monthlyKey] || { shots: 0, makes: 0, time: 0, sessionsCount: 0 };
       const newMonthly = {
-        shots: prevMonthly.shots + sessionShots,
-        makes: prevMonthly.makes + sessionMakes,
-        time: prevMonthly.time + sessionTime,
-        sessionsCount: prevMonthly.sessionsCount + 1,
+        shots: Math.max(0, prevMonthly.shots + sessionShots),
+        makes: Math.max(0, prevMonthly.makes + sessionMakes),
+        time: Math.max(0, prevMonthly.time + sessionTime),
+        sessionsCount: Math.max(0, prevMonthly.sessionsCount + count),
         accuracy: Math.round(((prevMonthly.makes + sessionMakes) / Math.max(1, prevMonthly.shots + sessionShots)) * 100)
       };
 
       // All-time
       const prevAll = existing.allTime || { totalShots: 0, totalMakes: 0, totalTime: 0, totalSessions: 0, bestStreak: 0, bossesDefeated: 0 };
       const newAllTime = {
-        totalShots: prevAll.totalShots + sessionShots,
-        totalMakes: prevAll.totalMakes + sessionMakes,
-        totalTime: prevAll.totalTime + sessionTime,
-        totalSessions: prevAll.totalSessions + 1,
+        totalShots: Math.max(0, prevAll.totalShots + sessionShots),
+        totalMakes: Math.max(0, prevAll.totalMakes + sessionMakes),
+        totalTime: Math.max(0, prevAll.totalTime + sessionTime),
+        totalSessions: Math.max(0, prevAll.totalSessions + count),
         bestStreak: Math.max(prevAll.bestStreak, getStreak()),
         bossesDefeated: (state.defeatedBosses || []).length
       };
