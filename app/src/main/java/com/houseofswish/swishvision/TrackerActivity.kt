@@ -676,11 +676,14 @@ class TrackerActivity : AppCompatActivity() {
 
     /**
      * Bluetooth camera remotes send a volume, camera, Enter or play key: any of them is Wrong call, so
-     * nobody has to walk back to the phone. (The volume buttons do the same on this screen.)
+     * nobody has to walk back to the phone. The phone's own volume buttons still change the volume.
      */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         // Caught here, before the on-screen buttons: otherwise Enter or Space would press whichever has focus.
         if (event.keyCode !in REMOTE_KEYS) return super.dispatchKeyEvent(event)
+        // The phone's own volume buttons keep changing the volume. Only a volume press from a Bluetooth
+        // remote (many send volume up) means Wrong call.
+        if (event.keyCode in VOLUME_KEYS && !fromExternalDevice(event)) return super.dispatchKeyEvent(event)
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
             val now = SystemClock.uptimeMillis()
             // Some remotes send two keys per press (e.g. volume up and Enter): count it once.
@@ -690,6 +693,12 @@ class TrackerActivity : AppCompatActivity() {
             }
         }
         return true
+    }
+
+    /** True when the key came from a separate device (a Bluetooth remote), not the phone's own buttons. */
+    private fun fromExternalDevice(event: KeyEvent): Boolean {
+        if (Build.VERSION.SDK_INT < 29) return false // can't tell on older Android: leave volume alone
+        return runCatching { event.device?.isExternal == true }.getOrDefault(false)
     }
 
     /** Any touch brightens a dimmed screen (that first tap does nothing else) and restarts the dim timer. */
@@ -1127,12 +1136,13 @@ class TrackerActivity : AppCompatActivity() {
         const val EXTRA_GRADE = "playerGrade"
         const val EXTRA_RESULT = "sessionJson"
 
-        /** Keys a Bluetooth camera remote can send (and the phone's volume buttons): all mean Wrong call. */
+        /** Keys a Bluetooth camera remote can send: all mean Wrong call (volume only from the remote, not the phone). */
         private val REMOTE_KEYS = setOf(
             KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_CAMERA,
             KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER, KeyEvent.KEYCODE_DPAD_CENTER,
             KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_HEADSETHOOK, KeyEvent.KEYCODE_SPACE,
         )
+        private val VOLUME_KEYS = setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN)
         private const val DIM_AFTER_MS = 45_000L // no touches for this long while tracking: dim the screen
         private const val DIM_LEVEL = 0.03f
     }
