@@ -3011,6 +3011,26 @@
         <div id="parent-pending-requests" style="display:none; margin-top:10px;"></div>
       </div>
 
+      <!-- Extras: features that can be hidden for a player without losing anything -->
+      <div class="parent-card" id="parent-extras-card">
+        <div class="parent-card-title">⭐ EXTRAS</div>
+        <div class="parent-toggle-row">
+          <span class="parent-toggle-label">Diary of a Baller</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="parent-extra-diary" onchange="setExtra('diary', this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="parent-toggle-row">
+          <span class="parent-toggle-label">Dribble Quest</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="parent-extra-dribble" onchange="setExtra('dribble', this.checked)">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="form-hint" style="margin-top:6px;">Turned off, it's hidden for this player. Nothing is deleted: turn it back on and everything is still there.</div>
+      </div>
+
       <div class="coach-note-box">
         <div class="coach-note-title">🏀 COACH'S NOTE</div>
         <div id="parent-coach-note" class="coach-note-text"></div>
@@ -3116,7 +3136,7 @@
   const db = firebase.firestore();
 
   // App version — increment on each deploy to bust browser cache
-  const APP_VERSION = '1.16.7';
+  const APP_VERSION = '1.16.8';
   console.log('Swish Quest v' + APP_VERSION);
 
   // Enable offline persistence
@@ -4563,7 +4583,10 @@
     if (d) d.style.display = on ? '' : 'none';
     const pb = document.getElementById('profile-board-btn'), pd = document.getElementById('profile-diary-btn');
     if (pb) pb.style.display = on ? '' : 'none';
-    if (pd) pd.style.display = on ? 'none' : '';
+    // The button that starts a Diary shows only when the Diary extra is on for this player.
+    if (pd) pd.style.display = on || typeof extraOn !== 'function' || !extraOn('diary') ? 'none' : '';
+    const dq = document.getElementById('dribble-quest-btn');
+    if (dq) dq.style.display = typeof extraOn === 'function' && extraOn('dribble') ? '' : 'none';
   }
 
   function showNav(id) {
@@ -5332,7 +5355,25 @@
     [10, 'quarter', 'Quarter', '🪙'], [5, 'nickel', 'Nickel', '🪙']];
   const DIARY_PLAQUES = [1000, 5000, 10000];
 
-  function diaryOn() { return !!(state && state.diary && state.diary.on); }
+  function diaryOn() { return !!(state && state.diary && state.diary.on) && extraOn('diary'); }
+
+  // Extras (Parent View): Diary of a Baller and Dribble Quest can be hidden per player without losing anything.
+  // Players from before the switches existed keep what they had; new players start with both hidden.
+  const EXTRAS_SINCE = '2026-12-09';
+  function extraOn(name) {
+    if (!state || !state.player) return false;
+    const set = state.extras && state.extras[name];
+    if (typeof set === 'boolean') return set;
+    if (name === 'diary' && state.diary && state.diary.on) return true;
+    const joined = state.player.joinDate || '';
+    return !!joined && joined < EXTRAS_SINCE;
+  }
+
+  function setExtra(name, on) {
+    state.extras = Object.assign({}, state.extras, { [name]: !!on });
+    saveState();
+    refreshNavTabs();
+  }
 
   function dayOfWeek(ds) { return new Date(ds + 'T00:00:00').getDay(); }
   function addDays(ds, n) { const d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() + n); return dateStr(d); }
@@ -6608,6 +6649,9 @@
   // =============================================
   function setupParentView() {
     if (!state.player) return;
+    const xd = document.getElementById('parent-extra-diary'), xq = document.getElementById('parent-extra-dribble');
+    if (xd) xd.checked = extraOn('diary');
+    if (xq) xq.checked = extraOn('dribble');
 
     // Player name with profile switcher
     const nameEl = document.getElementById('parent-player-name');
