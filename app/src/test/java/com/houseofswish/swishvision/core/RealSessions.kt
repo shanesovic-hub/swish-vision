@@ -19,7 +19,8 @@ object RealSessions {
     /** Floors: today's results. A change may not make any session worse than this. */
     /** Sessions recorded with the retrained (experimental) detector: replayed with its settings. */
     val EXPERIMENTAL = setOf("driveway_ft_v2_2026-10-04", "driveway_mixed_2026-10-05", "driveway_threes_2026-10-05", "driveway_close_2026-10-06", "driveway_evening_2026-10-09", "driveway_v3_2026-10-13",
-        "driveway_nov_2026-11-11_1624", "driveway_nov_2026-11-11_1654", "driveway_nov_2026-11-11_2007", "driveway_nov_2026-11-12_1638", "driveway_nov_2026-11-13_1546")
+        "driveway_nov_2026-11-11_1624", "driveway_nov_2026-11-11_1654", "driveway_nov_2026-11-11_2007", "driveway_nov_2026-11-12_1638", "driveway_nov_2026-11-13_1546",
+        "driveway_two_2026-12-09")
 
     private val FLOORS = mapOf(
         "basement_2026-10-01" to Pair(130, 2),      // right calls of 145, extra calls allowed
@@ -41,6 +42,10 @@ object RealSessions {
         "driveway_nov_2026-11-11_2007" to Pair(184, 0), // of 190, night
         "driveway_nov_2026-11-12_1638" to Pair(236, 0), // of 243
         "driveway_nov_2026-11-13_1546" to Pair(157, 0), // of 161
+        // Dec 9 2026: two players, two balls, camera low and front-left of the hoop. Shots 1-182 judged from the rim
+        // close-ups (the app's own calls: 170/182), plus 3 makes it never called. Still wrong: balls dropping in
+        // front of or just beside the rim called makes, and two layups dropping through off-centre called misses.
+        "driveway_two_2026-12-09" to Pair(172, 1),      // of 185
         "gym_test5" to Pair(27, 1),                 // of 30
     )
 

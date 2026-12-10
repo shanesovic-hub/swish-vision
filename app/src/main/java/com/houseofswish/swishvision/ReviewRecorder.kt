@@ -46,7 +46,7 @@ import kotlin.math.min
  *   this hoop. <t> matches the frame's "t" in frames.jsonl. Size-capped.
  *
  * - rim/NNN_<event>.jpg: close-ups of the rim and net, cut from the full-resolution camera picture
- *   (not the detector's smaller input), every analysed frame from ~1.5 s before each call to ~1 s after
+ *   (not the detector's smaller input), every analysed frame from ~1.2 s before each call to ~0.8 s after
  *   (5 s before a shot the player added). The net moving is what tells a make from a ball rolling off the
  *   front of the rim, and the sheets above are too small to show it. rim.jsonl lists each strip's frame
  *   times and crop boxes. Size-capped.
@@ -94,14 +94,15 @@ class ReviewRecorder(private val dir: File) {
         // Rim close-ups
         private const val RIM = "rim"
         private const val RIM_RING_MS = 5200L
-        private const val RIM_BEFORE_MS = 1500L
-        private const val RIM_AFTER_MS = 1000L
+        private const val RIM_BEFORE_MS = 1200L
+        private const val RIM_AFTER_MS = 800L
         private const val RIM_MANUAL_BEFORE_MS = 5000L
         private const val RIM_MAX_SIDE = 220        // close-ups are kept at (up to) this size: about camera resolution
         private const val RIM_TILE_W = 150          // strip tiles
         private const val RIM_TILE_H = 198
-        private const val RIM_MAX_TILES = 48
-        private const val RIM_BUDGET = 45_000_000L      // ordinary calls
+        private const val RIM_MAX_TILES = 40
+        private const val RIM_QUALITY = 80
+        private const val RIM_BUDGET = 80_000_000L      // ordinary calls (a 400-shot session needs ~60 MB)
         private const val RIM_FIX_BUDGET = 15_000_000L  // calls the player corrected and shots they added
     }
 
@@ -450,7 +451,7 @@ class ReviewRecorder(private val dir: File) {
             if (p === callPic) cv.drawRect(x + 2f, y + 2f, x + RIM_TILE_W - 2f, y + RIM_TILE_H - 2f, mark)
         }
         val bytes = ByteArrayOutputStream(256 * 1024)
-        sheet.compress(Bitmap.CompressFormat.JPEG, 85, bytes)
+        sheet.compress(Bitmap.CompressFormat.JPEG, RIM_QUALITY, bytes)
         sheet.recycle()
         val size = bytes.size().toLong()
         if (fix) {

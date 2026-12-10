@@ -512,7 +512,9 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
 
     /** Ball should look about ball-sized next to the rim; rejects a ball near the camera overlapping the rim. */
     private fun depthOk(rim: Box): Boolean {
-        val ws = trail.toList().takeLast(4).map { it.w }.sorted()
+        // Judge the size on the way in, above the ring, where the whole ball shows: coming through the net
+        // it is partly hidden and looks smaller. Only the latest sightings if it wasn't seen on the way in.
+        val ws = (if (approachW.size >= 2) approachW.toList() else trail.toList().takeLast(4).map { it.w }).sorted()
         if (ws.isEmpty()) return true
         val median = ws[ws.size / 2]
         val ratio = median / (cfg.ballToRim * rim.w)
