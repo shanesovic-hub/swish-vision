@@ -164,6 +164,9 @@ class TrackerActivity : AppCompatActivity() {
     @Volatile private var bufH = 0
     @Volatile private var bufRotation = 0
     private var meteredRim: Box? = null
+    // Exposure from the rim was tried in 0.1.45 and switched off in 0.1.48: the session after it saw the ball much
+    // less often near the rim (72% of frames vs 97%), and it can't be ruled out. Camera exposure is back to normal.
+    private val rimExposure = false
 
     // A Bluetooth camera remote (or the volume buttons) = Wrong call.
     private var lastRemoteAt = 0L
@@ -736,6 +739,7 @@ class TrackerActivity : AppCompatActivity() {
      * behind the hoop the whole-picture exposure leaves the rim, net and ball dark.
      */
     private fun meterOnRim(box: Box) {
+        if (!rimExposure) return
         val cam = boundCamera ?: return
         val use = analysisUse ?: return
         val bw = bufW
