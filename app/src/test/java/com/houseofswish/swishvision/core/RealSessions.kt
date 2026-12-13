@@ -23,29 +23,29 @@ object RealSessions {
         "driveway_two_2026-12-09")
 
     private val FLOORS = mapOf(
-        "basement_2026-10-01" to Pair(130, 2),      // right calls of 145, extra calls allowed
-        "outdoor_layups_2026-10-01" to Pair(62, 1), // of 68
-        "dusk_layups_2026-10-01" to Pair(82, 1),    // of 94 (the extra one is a miss the player logged 6 s late)
-        "outdoor_ft_2026-10-02" to Pair(45, 1),     // of 50
+        "basement_2026-10-01" to Pair(133, 2),      // right calls of 145, extra calls allowed
+        "outdoor_layups_2026-10-01" to Pair(63, 1), // of 68
+        "dusk_layups_2026-10-01" to Pair(84, 1),    // of 94 (the extra one is a miss the player logged 6 s late)
+        "outdoor_ft_2026-10-02" to Pair(47, 1),     // of 50
         "night_ft_2026-10-02" to Pair(91, 1),       // of 98
-        "basement_mid_2026-10-03" to Pair(89, 1),   // of 104
-        "driveway_ft_v2_2026-10-04" to Pair(134, 1), // of 145, recorded with the experimental camera
+        "basement_mid_2026-10-03" to Pair(93, 1),   // of 104
+        "driveway_ft_v2_2026-10-04" to Pair(137, 1), // of 145, recorded with the experimental camera
         "driveway_mixed_2026-10-05" to Pair(18, 0),  // of 19, experimental camera, layups/mid/free throws
-        "driveway_threes_2026-10-05" to Pair(7, 0),  // of 10, experimental camera, threes (long rim bounces)
-        "driveway_close_2026-10-06" to Pair(161, 0), // of 171, experimental camera, close shots, adult rebounding
+        "driveway_threes_2026-10-05" to Pair(8, 0),  // of 10, experimental camera, threes (long rim bounces)
+        "driveway_close_2026-10-06" to Pair(162, 0), // of 171, experimental camera, close shots, adult rebounding
         "driveway_evening_2026-10-09" to Pair(139, 0), // of 143, experimental camera, adult rebounding under the hoop
-        "driveway_v3_2026-10-13" to Pair(151, 0),    // of 159, retrained (v3) camera, dusk into dark
+        "driveway_v3_2026-10-13" to Pair(153, 0),    // of 159, retrained (v3) camera, dusk into dark
         // November 2026: five driveway sessions, camera side-on to the hoop (732 shots, 97.7% right).
         // The misses left are mostly balls that roll off the front of the rim and drop beside the net.
         "driveway_nov_2026-11-11_1624" to Pair(43, 0),  // of 43
         "driveway_nov_2026-11-11_1654" to Pair(95, 0),  // of 95
-        "driveway_nov_2026-11-11_2007" to Pair(184, 0), // of 190, night
+        "driveway_nov_2026-11-11_2007" to Pair(187, 0), // of 190, night
         "driveway_nov_2026-11-12_1638" to Pair(236, 0), // of 243
         "driveway_nov_2026-11-13_1546" to Pair(157, 0), // of 161
         // Dec 9 2026: two players, two balls, camera low and front-left of the hoop. Shots 1-182 judged from the rim
         // close-ups (the app's own calls: 170/182), plus 3 makes it never called. Still wrong: balls dropping in
         // front of or just beside the rim called makes, and two layups dropping through off-centre called misses.
-        "driveway_two_2026-12-09" to Pair(172, 1),      // of 185
+        "driveway_two_2026-12-09" to Pair(181, 1),      // of 185
         "gym_test5" to Pair(27, 1),                 // of 30
     )
 

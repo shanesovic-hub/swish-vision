@@ -174,7 +174,34 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         return made(t, w, rim, why)
     }
 
+    /** A ball that grows as it drifts outwards and follows gravity all the way
+     * through the net region is likely passing in front. Test only visible paths. */
+    private fun freeFallPastNet(t: Long, rim: Box): Boolean {
+        val a = lastAbove ?: return false
+        val b = trail.lastOrNull() ?: return false
+        val u = rim.w
+        val ring = rim.y + cfg.ringLineFrac * rim.h
+        if (b.t != t || b.y - ring !in (0.60f * u)..(1.5f * u) || abs(b.x - rim.cx) < 0.25f * u) return false
+        if ((a.x - rim.cx) * (b.x - a.x) <= 0f || b.w < 1.05f * a.w) return false
+        val dt = (b.t - a.t) / 1000f
+        if (dt !in 0.10f..0.40f || b.y - a.y < 5f * u * dt) return false
+        var count = 0
+        var prev = a
+        for (p in trail) if (p.t > a.t) {
+            if (p.t - prev.t > cfg.vanishMs || p.y <= prev.y) return false
+            val s = (p.t - a.t) / 1000f
+            // Constant horizontal speed, gravity about 21 rim widths per second squared.
+            val px = a.x + (b.x - a.x) * (s / dt)
+            val py = a.y + (b.y - a.y) * (s / dt) - 10.7f * u * s * (dt - s)
+            if (abs(p.x - px) > 0.06f * u || abs(p.y - py) > 0.06f * u) return false
+            prev = p
+            count++
+        }
+        return count >= 3
+    }
+
     private fun made(t: Long, w: Float, rim: Box, why: String): Result {
+        if (freeFallPastNet(t, rim)) return fire(t, Result.MISS, "expanded in free fall beside the net")
         makeWidths.addLast(w / rim.w)
         while (makeWidths.size > 15) makeWidths.removeFirst()
         return fire(t, Result.MAKE, why)
@@ -293,6 +320,10 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         return if (ball == null) onLost(t, rim) else onSeen(t, ball, rim)
     }
 
+    // A thin sliver beside the backboard should not shrink the approach reference.
+    private fun approachSize(ball: Detection, u: Float): Float =
+        if (ball.w < 0.7f * cfg.ballToRim * u) max(ball.w, min(ball.h, cfg.ballToRim * u)) else ball.w
+
     private fun onSeen(t: Long, ball: Detection, rim: Box): Result? {
         val u = rim.w
         val x = ball.cx
@@ -313,8 +344,11 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
                     armedAt = t
                     newShot()
                     fromSide = if (x > rim.cx + 0.3f * u) 1 else if (x < rim.cx - 0.3f * u) -1 else 0
-                    approachW += ball.w
+                    approachW += approachSize(ball, u)
                     lastAbove = TrackPoint(t, x, y, ball.w)
+                } else if (y > rim.bottom && abs(x - rim.cx) < 0.35f * u && unseenNetExit(rim)) {
+                    // Partial boxes from this fallback should not calibrate later shots.
+                    return fire(t, Result.MAKE, "first seen falling through the net")
                 } else if (cfg.unseenFall > 0f && cameDownUnseen(t, rim)) {
                     return fire(t, Result.MISS, "came down beside the rim (not seen going up)")
                 }
@@ -322,11 +356,19 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
             Phase.ARMED -> {
                 if (t - armedAt > cfg.armedTimeoutMs) { toIdle(); return null }
                 if (y <= ringY) {
+                    // A new approach after a broken track must not inherit a full
+                    // buffer of widths from a previous object on the other side.
+                    val old = lastAbove
+                    if (old != null && t - old.t > cfg.maxGapMs && abs(x - old.x) > cfg.reacquireWidth * u) {
+                        newShot()
+                        armedAt = t
+                        fromSide = if (x > rim.cx + 0.3f * u) 1 else if (x < rim.cx - 0.3f * u) -1 else 0
+                    }
                     // Above the ring: the shot is still coming down (or bounced back up).
                     reacquiring = false
                     candidate = null
                     lastAbove = TrackPoint(t, x, y, ball.w)
-                    if (!bounced && approachW.size < 12) approachW += ball.w
+                    if (!bounced && approachW.size < 12) approachW += approachSize(ball, u)
                     if (y < rim.y - cfg.armAbove * u) armedAt = t
                     return null
                 }
@@ -348,6 +390,11 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
                 if (y > rim.bottom + cfg.dropMargin * u) {
                     val where = crossX ?: x
                     if (!shotLike() || abs(where - rim.cx) > missReach(t, x, rim) * u) { toIdle(); return null }
+                    // Small ring-line shifts can leave no crossing at all. Require
+                    // a sustained descent inside the net before rescuing that case.
+                    if (crossX == null && isNetDescent(t, rim)) {
+                        return madeIt(t, y, recentW(), rim, seenThrough = true, why = "slow descent inside the net")
+                    }
                     return fire(t, Result.MISS, if (abs(where - rim.cx) > cfg.missWindow * u) "bounced off the rim" else "came down beside the rim")
                 }
             }
@@ -382,6 +429,23 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         return null
     }
 
+    private fun isNetDescent(t: Long, rim: Box): Boolean {
+        val a = lastAbove ?: return false
+        val u = rim.w
+        val ring = rim.y + cfg.ringLineFrac * rim.h
+        if (t - a.t !in 150..600 || abs(a.y - ring) > 0.05f * u || !insideRing(a.x, rim)) return false
+        var count = 0
+        var prev = a
+        for (p in trail) if (p.t > a.t) {
+            if (abs(p.x - rim.cx) > 0.35f * u) return false
+            if (p.t - prev.t > cfg.vanishMs || abs(p.x - prev.x) > 0.25f * u || p.y < prev.y - 0.05f * u) return false
+            prev = p
+            count++
+        }
+        // A roll-off can be just as slow, but tends to keep moving away.
+        return abs(prev.x - rim.cx) <= 0.20f * u && count >= 3 && (trail.last().y - a.y) * 1000f <= cfg.wideExitMaxFall * u * (t - a.t)
+    }
+
     /** The ball went from [from] (above the ring) to (x, y) (below it): did that path go through the rim? */
     private fun decide(t: Long, from: TrackPoint, x: Float, y: Float, rim: Box, reacquired: Boolean = false, exitX: Float = x): Result? {
         val ringY = rim.y + cfg.ringLineFrac * rim.h
@@ -394,6 +458,15 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         val exitOk = !reacquired || abs(exitX - rim.cx) <= exitLimit(exitX, rim) * rim.w
         if (exitOk && (outOfNet || insideRing(xc, rim))) {
             if (!depthOk(rim)) { toIdle(); return null } // wrong size for a ball at the rim: not our shot
+            // A gap isn't evidence of a swish. Two sightings wide on the same side
+            // as the last approach give no evidence the ball ever entered the net.
+            if (outOfNet) {
+                val edge = 0.30f * rim.w
+                val side = from.x.compareTo(rim.cx)
+                if ((exitX - rim.cx) * side > edge && (x - rim.cx) * side > edge) {
+                    return fire(t, Result.MISS, "stayed beside the net after a gap")
+                }
+            }
             if (y > rim.bottom) return madeIt(t, y, recentW(), rim, seenThrough = !reacquired, why = if (outOfNet) "reappeared under the net" else "went through the ring")
             phase = Phase.PENDING_MAKE
             pendingAt = t
@@ -404,6 +477,27 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
             return fire(t, Result.MISS, if (abs(xc - rim.cx) > cfg.missWindow * rim.w) "bounced off the rim" else "crossed outside the ring")
         }
         return null
+    }
+
+    /** A missing approach can still leave three controlled, descending sightings
+     * from inside the net to below the rim box. A lone exit is insufficient. */
+    private fun unseenNetExit(rim: Box): Boolean {
+        if (trail.size < 3) return false
+        val u = rim.w
+        val ring = rim.y + cfg.ringLineFrac * rim.h
+        val c = trail.last()
+        val b = trail[trail.size - 2]
+        val a = trail[trail.size - 3]
+        if (trail.size >= 4) {
+            val prev = trail[trail.size - 4]
+            if (a.t - prev.t <= cfg.vanishMs && prev.y > a.y && abs(prev.x - a.x) < 0.5f * u) return false
+        }
+        if (a.t < cooldownUntil || b.t - a.t !in 1..cfg.vanishMs || c.t - b.t !in 1..cfg.vanishMs) return false
+        if (a.y !in ring..(ring + 0.30f * u) || abs(a.x - rim.cx) > 0.20f * u || abs(b.x - rim.cx) > 0.30f * u) return false
+        if (b.y - a.y < 0.05f * u || c.y - b.y < 0.05f * u) return false
+        if (abs(b.x - a.x) > 0.3f * u || abs(c.x - b.x) > 0.3f * u) return false
+        val speed = (c.y - a.y) * 1000f / (u * (c.t - a.t))
+        return speed in 2f..7f && recentW() / u in 0.25f..0.65f
     }
 
     /**
