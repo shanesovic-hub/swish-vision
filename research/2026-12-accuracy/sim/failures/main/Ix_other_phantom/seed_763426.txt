@@ -1,0 +1,15 @@
+# invariant: Ix_other_phantom   why: fell past the net
+# seed: 763426  (reproduce: ./run.sh repro 763426)
+# case: twoball jump+rest
+# camera: close pos=(1.03,4.47,1.27) f=1463  rim box: Box(x=1046.6, y=184.2, w=150.5, h=90.3)
+# noise: pBase=0.96 pNet=0.77 pRim=0.84 burst=0.013/0.64 jit=0.035/0.023 fps=25.8/12.5 fp=0.001
+# shot tag=1 group=X jump rim_in truth=MAKE release=2120 arrive=3066 window_end=5371 rimContacts=1 catch=floor
+# event rebound:carry_out tag=1 group=X 9845..15245
+# event rest tag=2 group=B 500..10695
+# full run: phantom MISS@3386("fell past the net" tag=2 seg=rest) during rest (case twoball jump+rest)
+# minimal run: phantom MISS@3386("fell past the net" tag=2 seg=rest) during rest (case twoball jump+rest)
+# full frames: 250, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3185 1046.6 184.2 150.5 90.3 | 1153.2 154.9 80.9 80.0 0.78   # X1
+3319 1046.6 184.2 150.5 90.3 | 1077.6 319.0 69.5 55.9 0.67   # X1
+3386 1046.6 184.2 150.5 90.3 | 1253.0 873.8 24.9 24.2 0.88   # B2

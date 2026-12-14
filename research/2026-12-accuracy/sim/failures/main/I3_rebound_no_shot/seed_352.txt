@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: came down beside the rim (not seen going up)
+# seed: 352  (reproduce: ./run.sh repro 352)
+# case: stale shot_quick>bank gap=2840
+# camera: low pos=(0.45,3.99,0.36) f=1523  rim box: Box(x=1183.5, y=384.1, w=160.5, h=96.3)
+# noise: pBase=0.91 pNet=0.24 pRim=0.88 burst=0.005/0.63 jit=0.034/0.047 fps=30.0/14.2 fp=0.000
+# shot tag=1 group=E floater rim_in truth=MAKE release=3470 arrive=4005 window_end=6532 rimContacts=2 catch=bounce
+# shot tag=2 group=X bank board_miss truth=MISS release=11215 arrive=12094 window_end=14281 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=E 6040..7740
+# event rebound:hold_near_rim tag=2 group=X 13925..24175
+# full run: phantom MISS@17036("came down beside the rim (not seen going up)" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale shot_quick>bank gap=2840)
+# minimal run: phantom MISS@17069("came down beside the rim (not seen going up)" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale shot_quick>bank gap=2840)
+# full frames: 515, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+17003 1183.5 384.1 160.5 96.3 | 1409.2 628.7 90.7 97.3 0.89   # X2
+17036 1183.5 384.1 160.5 96.3 | 1422.4 715.5 92.4 102.4 0.83   # X2
+17069 1183.5 384.1 160.5 96.3 | 1437.2 796.9 104.5 103.0 0.88   # X2

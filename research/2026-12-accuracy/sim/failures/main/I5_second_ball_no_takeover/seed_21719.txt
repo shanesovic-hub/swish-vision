@@ -1,0 +1,17 @@
+# invariant: I5_second_ball_no_takeover   why: came out under the net
+# seed: 21719  (reproduce: ./run.sh repro 21719)
+# case: twoball layup_glass+hold_high
+# camera: side pos=(5.07,-0.11,1.56) f=1304  rim box: Box(x=683.4, y=232.5, w=128.9, h=77.3)
+# noise: pBase=0.88 pNet=0.66 pRim=0.83 burst=0.003/0.50 jit=0.049/0.055 fps=11.0/14.8 fp=0.000
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=4324 arrive=4325 window_end=7527 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 12014..15739
+# event hold_high tag=2 group=B 2386..11601
+# full run: X layup_glass/bank_in truth=MAKE: alone=[MAKE@5661("came out under the net" tag=1 seg=flight)] with-other=[] (layup_glass+hold_high)
+# minimal run: X layup_glass/bank_in truth=MAKE: alone=[MAKE@6128("came out under the net" tag=1 seg=loose)] with-other=[] (layup_glass+hold_high)
+# full frames: 273, minimal frames: 5 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5164 683.4 232.5 128.9 77.3 | 709.1 218.3 62.2 63.2 0.93   # X1
+5265 683.4 232.5 128.9 77.3 | 724.5 256.4 43.6 36.0 0.65   # X1
+5331 683.4 232.5 128.9 77.3 | 896.0 750.6 63.2 44.8 0.77   # B2
+5396 683.4 232.5 128.9 77.3 | 740.5 323.0 49.4 46.8 0.71   # X1
+6128 683.4 232.5 128.9 77.3 |    # 

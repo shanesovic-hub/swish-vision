@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: first seen falling through the net
+# seed: 5035051  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5035051)
+# case: stale hold_high>layup gap=1393
+# camera: low pos=(-2.50,6.43,0.28) f=1575  rim box: Box(x=707.4, y=316.1, w=103.0, h=61.8)
+# noise: pBase=0.97 pNet=0.71 pRim=0.85 burst=0.008/0.45 jit=0.030/0.038 fps=22.7/10.2 fp=0.000
+# shot tag=2 group=X layup swish truth=MAKE release=9710 arrive=9711 window_end=12739 rimContacts=0 catch=bounce
+# event hold_high tag=1 group=E 1762..7052
+# event rebound:pass_out tag=2 group=X 12060..15485
+# full run: phantom MAKE@4298("first seen falling through the net" tag=1 seg=hold_high) during hold_high (case stale hold_high>layup gap=1393)
+# minimal run: phantom MAKE@4298("first seen falling through the net" tag=1 seg=hold_high) during hold_high (case stale hold_high>layup gap=1393)
+# full frames: 257, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4233 707.4 316.1 103.0 61.8 | 746.1 357.7 58.9 53.1 0.86   # E1
+4265 707.4 316.1 103.0 61.8 | 746.4 364.4 55.0 56.9 0.75   # E1
+4298 707.4 316.1 103.0 61.8 | 747.0 380.0 53.9 62.2 0.91   # E1

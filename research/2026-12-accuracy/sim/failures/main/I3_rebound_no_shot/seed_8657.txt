@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: lost beside the rim
+# seed: 8657  (reproduce: ./run.sh repro 8657)
+# case: single layup
+# camera: far pos=(9.72,2.47,1.29) f=1435  rim box: Box(x=646.4, y=245.6, w=75.7, h=45.4)
+# noise: pBase=0.89 pNet=0.32 pRim=0.82 burst=0.010/0.55 jit=0.030/0.040 fps=27.3/14.6 fp=0.008
+# shot tag=1 group=X layup rim_in truth=MAKE release=4044 arrive=4045 window_end=7086 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=X 6499..10294
+# full run: phantom MISS@9557("lost beside the rim" tag=1 seg=retrieve) during rebound:pass_out (case single layup)
+# minimal run: phantom MISS@10057("lost beside the rim" tag=1 seg=retrieve) during rebound:pass_out (case single layup)
+# full frames: 259, minimal frames: 4 (shrunk in 10 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+8061 646.4 245.6 75.7 45.4 | 684.7 76.3 60.1 24.5 0.67   # X1
+8594 646.4 245.6 75.7 45.4 | 636.5 156.9 257.9 185.9 0.65   # X1
+8627 646.4 245.6 75.7 45.4 | 626.4 258.3 292.1 307.6 0.7   # X1
+10057 646.4 245.6 75.7 45.4 |    # 

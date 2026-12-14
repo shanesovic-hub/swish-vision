@@ -1,0 +1,15 @@
+# invariant: Ix_other_phantom   why: reappeared under the net
+# seed: 98946  (reproduce: ./run.sh repro 98946)
+# case: twoball floater+rest
+# camera: close pos=(-3.19,3.35,1.44) f=1325  rim box: Box(x=1052.3, y=210.4, w=140.9, h=84.5)
+# noise: pBase=0.96 pNet=0.31 pRim=0.91 burst=0.006/0.48 jit=0.020/0.046 fps=20.1/10.4 fp=0.000
+# shot tag=1 group=X floater rim_in truth=MAKE release=3545 arrive=4298 window_end=6982 rimContacts=1 catch=floor
+# event rebound:pass_out tag=1 group=X 11485..15590
+# event rest tag=2 group=B 500..13985
+# full run: phantom MAKE@4660("reappeared under the net" tag=2 seg=rest) during rest (case twoball floater+rest)
+# minimal run: phantom MAKE@4693("reappeared under the net" tag=2 seg=rest) during rest (case twoball floater+rest)
+# full frames: 216, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3630 1052.3 210.4 140.9 84.5 | 1299.3 40.6 107.6 81.3 0.63   # X1
+4594 1052.3 210.4 140.9 84.5 | 1114.5 247.7 48.6 52.5 0.75   # X1
+4693 1052.3 210.4 140.9 84.5 | 1122.2 824.4 24.6 26.8 0.75   # B2

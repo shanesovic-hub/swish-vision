@@ -1,0 +1,16 @@
+# invariant: I2_dribble_carry_no_shot   why: came down beside the rim
+# seed: 271  (reproduce: ./run.sh repro 271)
+# case: twoball floater+pass
+# camera: low pos=(-1.09,7.05,0.32) f=1484  rim box: Box(x=732.3, y=212.8, w=97.1, h=58.2)
+# noise: pBase=0.90 pNet=0.48 pRim=0.98 burst=0.007/0.58 jit=0.025/0.054 fps=23.3/14.3 fp=0.013
+# shot tag=1 group=X floater swish truth=MAKE release=3860 arrive=4387 window_end=7110 rimContacts=0 catch=floor
+# event rebound:pass_out tag=1 group=X 11440..14910
+# event pass tag=2 group=B 3280..6835
+# full run: phantom MISS@4840("came down beside the rim" tag=2 seg=carry) during pass (case twoball floater+pass)
+# minimal run: phantom MISS@4874("came down beside the rim" tag=2 seg=carry) during pass (case twoball floater+pass)
+# full frames: 303, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4706 732.3 212.8 97.1 58.2 | 788.6 209.8 49.1 51.1 0.81   # X1
+4740 732.3 212.8 97.1 58.2 | 780.5 238.3 42.6 43.2 0.77   # X1
+4840 732.3 212.8 97.1 58.2 | 534.7 449.4 91.4 79.8 0.86   # B2
+4874 732.3 212.8 97.1 58.2 | 578.3 444.0 79.5 78.7 0.77   # B2

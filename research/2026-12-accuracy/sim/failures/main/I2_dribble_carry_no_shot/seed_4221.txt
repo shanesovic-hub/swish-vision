@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: in front of the rim
+# seed: 4221  (reproduce: ./run.sh repro 4221)
+# case: twoball jump+dribble_under
+# camera: low pos=(-5.74,2.66,0.56) f=1315  rim box: Box(x=1232.8, y=350.4, w=107.9, h=64.8)
+# noise: pBase=0.96 pNet=0.49 pRim=0.95 burst=0.006/0.46 jit=0.027/0.050 fps=25.7/12.2 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=4296 arrive=5338 window_end=7754 rimContacts=2 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 7071..16486
+# event dribble_under tag=2 group=B 4440..15420
+# full run: phantom MISS@5567("in front of the rim" tag=2 seg=dribble) during dribble_under (case twoball jump+dribble_under)
+# minimal run: phantom MISS@5567("in front of the rim" tag=2 seg=dribble) during dribble_under (case twoball jump+dribble_under)
+# full frames: 311, minimal frames: 3 (shrunk in 10 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4971 1232.8 350.4 107.9 64.8 | 1082.5 234.4 36.6 33.7 0.75   # X1
+5502 1232.8 350.4 107.9 64.8 | 1268.8 353.1 54.5 48.7 0.83   # X1
+5567 1232.8 350.4 107.9 64.8 | 1394.9 694.7 130.5 86.7 0.67   # B2

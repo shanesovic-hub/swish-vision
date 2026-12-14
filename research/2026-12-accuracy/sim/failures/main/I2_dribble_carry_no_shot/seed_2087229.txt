@@ -1,0 +1,16 @@
+# invariant: I2_dribble_carry_no_shot   why: expanded in free fall beside the net
+# seed: 2087229  (reproduce: ./run.sh repro 2087229)
+# case: twoball three+hold_high
+# camera: close pos=(2.35,3.66,1.03) f=1529  rim box: Box(x=1233.2, y=367.7, w=165.8, h=99.5)
+# noise: pBase=0.93 pNet=0.62 pRim=0.92 burst=0.008/0.36 jit=0.034/0.059 fps=27.7/14.1 fp=0.002
+# shot tag=1 group=X three front_rim truth=MISS release=3846 arrive=4877 window_end=7087 rimContacts=1 catch=floor
+# event rebound:carry_out tag=1 group=X 11531..29731
+# event hold_high tag=2 group=B 3786..11086
+# full run: phantom MISS@8126("expanded in free fall beside the net" tag=2 seg=hold_high) during hold_high (case twoball three+hold_high)
+# minimal run: phantom MISS@8126("expanded in free fall beside the net" tag=2 seg=hold_high) during hold_high (case twoball three+hold_high)
+# full frames: 523, minimal frames: 4 (shrunk in 11 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7993 1233.2 367.7 165.8 99.5 | 1359.2 391.0 91.4 95.4 0.7   # B2
+8026 1233.2 367.7 165.8 99.5 | 1355.9 413.3 83.6 99.6 0.86   # B2
+8094 1233.2 367.7 165.8 99.5 | 1363.7 477.8 102.3 105.5 0.68   # B2
+8126 1233.2 367.7 165.8 99.5 | 1370.4 512.4 96.6 111.7 0.74   # B2

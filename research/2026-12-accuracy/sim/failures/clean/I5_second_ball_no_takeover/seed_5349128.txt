@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: first seen falling through the net
+# seed: 5349128  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5349128)
+# case: twoball floater+dribble_under
+# camera: far pos=(11.19,3.81,1.17) f=1501  rim box: Box(x=1089.7, y=412.2, w=64.2, h=38.5)
+# noise: pBase=0.87 pNet=0.78 pRim=0.90 burst=0.004/0.57 jit=0.035/0.023 fps=25.1/14.8 fp=0.000
+# shot tag=1 group=X floater stuck truth=MISS release=3999 arrive=4584 window_end=9020 rimContacts=19 catch=air
+# event rebound:dribble_out tag=1 group=X 7219..11364
+# event dribble_under tag=2 group=B 3655..12220
+# full run: X floater/stuck truth=MISS: alone=[MAKE@7128("first seen falling through the net" tag=1 seg=flight)] with-other=[] (floater+dribble_under)
+# minimal run: X floater/stuck truth=MISS: alone=[MAKE@7128("first seen falling through the net" tag=1 seg=flight)] with-other=[] (floater+dribble_under)
+# full frames: 283, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7004 1089.7 412.2 64.2 38.5 | 1216.2 574.8 31.6 29.3 0.71   # B2
+7045 1089.7 412.2 64.2 38.5 | 1109.9 431.7 30.5 31.9 0.82   # X1
+7087 1089.7 412.2 64.2 38.5 | 1111.0 446.0 31.9 32.5 0.73   # X1
+7128 1089.7 412.2 64.2 38.5 | 1112.8 462.5 32.6 31.7 0.89   # X1

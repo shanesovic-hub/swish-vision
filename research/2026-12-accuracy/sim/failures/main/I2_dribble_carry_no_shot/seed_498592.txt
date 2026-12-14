@@ -1,0 +1,17 @@
+# invariant: I2_dribble_carry_no_shot   why: one sighting under the net
+# seed: 498592  (reproduce: ./run.sh repro 498592)
+# case: stale hold_high>layup_glass gap=2917
+# camera: side pos=(-8.86,0.24,1.21) f=1572  rim box: Box(x=1254.9, y=311.7, w=92.1, h=55.3)
+# noise: pBase=0.92 pNet=0.24 pRim=0.95 burst=0.005/0.64 jit=0.047/0.025 fps=26.7/13.9 fp=0.015
+# shot tag=2 group=X layup_glass rim_in truth=MAKE release=13742 arrive=13771 window_end=16827 rimContacts=1 catch=bounce
+# event hold_high tag=1 group=E 2265..9025
+# event rebound:carry_out tag=2 group=X 16247..22957
+# full run: phantom MAKE@5843("one sighting under the net" tag=1 seg=hold_high) during hold_high (case stale hold_high>layup_glass gap=2917)
+# minimal run: phantom MAKE@5967("one sighting under the net" tag=1 seg=carry) during hold_high (case stale hold_high>layup_glass gap=2917)
+# full frames: 380, minimal frames: 5 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4295 1254.9 311.7 92.1 55.3 | 1507.7 136.1 53.9 58.5 0.41   # env-1
+4915 1254.9 311.7 92.1 55.3 | 1278.8 378.6 42.5 43.6 0.88   # E1
+4957 1254.9 311.7 92.1 55.3 | 1282.4 384.9 40.8 42.4 0.76   # E1
+5084 1254.9 311.7 92.1 55.3 | 1277.9 373.6 45.1 42.8 0.8   # E1
+5967 1254.9 311.7 92.1 55.3 |    # 

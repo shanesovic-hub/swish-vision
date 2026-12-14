@@ -1,0 +1,14 @@
+Picked up JAVA_TOOL_OPTIONS: 
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+fill off: 2054 extra 3 below 0
+fill gap=1500 onlyMiss=true tol=-0.15: 2054 extra 18 below 3
+fill gap=1500 onlyMiss=true tol=-0.05: 2054 extra 17 below 3
+fill gap=1500 onlyMiss=false tol=-0.15: 2057 extra 28 below 3
+fill gap=1500 onlyMiss=false tol=-0.05: 2057 extra 28 below 3
+fill gap=2500 onlyMiss=true tol=-0.15: 2054 extra 12 below 2
+fill gap=2500 onlyMiss=true tol=-0.05: 2054 extra 12 below 2
+fill gap=2500 onlyMiss=false tol=-0.15: 2057 extra 20 below 2
+fill gap=2500 onlyMiss=false tol=-0.05: 2057 extra 20 below 2
+variant	cv_right	cv_below_floor	full_right	full_below_floor	full_extra	driveway_two(full)	chosen_on_all_19	fold_choices
+Fill-in: baseline + TrajOnly calls where baseline silent	2054	0	2054	0	3	181/185 x1	off	all folds chose grid point 0
+

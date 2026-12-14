@@ -1,0 +1,16 @@
+# invariant: I6_no_stale_state   why: in front of the rim
+# seed: 141359  (reproduce: ./run.sh repro 141359)
+# case: stale shot_cut>jump gap=364
+# camera: front_diag pos=(3.55,3.88,1.54) f=1531  rim box: Box(x=988.4, y=188.5, w=135.4, h=81.3)
+# noise: pBase=0.86 pNet=0.78 pRim=0.84 burst=0.012/0.44 jit=0.027/0.056 fps=25.5/14.9 fp=0.003
+# shot tag=1 group=E layup_glass bank_in truth=MAKE release=3002 arrive=3003 window_end=5377 rimContacts=2 catch=late
+# shot tag=3 group=X jump front_rim truth=MISS release=5316 arrive=6165 window_end=9247 rimContacts=2 catch=floor
+# event rebound:dribble_out tag=3 group=X 13701..18676
+# fake net_swing tag=2 4623..7011
+# full run: X jump/front_rim truth=MISS: alone=[MAKE@7306("came out under the net" tag=3 seg=flight)] with-other=[MISS@7306("in front of the rim" tag=3 seg=flight)] (shot_cut>jump gap=364)
+# minimal run: X jump/front_rim truth=MISS: alone=[] with-other=[MISS@7440("in front of the rim" tag=3 seg=flight)] (shot_cut>jump gap=364)
+# full frames: 379, minimal frames: 3 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6637 988.4 188.5 135.4 81.3 | 1048.5 109.5 69.0 63.1 0.82   # X3
+6671 988.4 188.5 135.4 81.3 | 1067.0 252.1 33.7 35.8 0.54   # E2
+7440 988.4 188.5 135.4 81.3 | 1089.4 546.5 81.3 89.9 0.77   # X3

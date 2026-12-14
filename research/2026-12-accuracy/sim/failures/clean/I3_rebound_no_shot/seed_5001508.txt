@@ -1,0 +1,17 @@
+# invariant: I3_rebound_no_shot   why: went through the ring
+# seed: 5001508  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5001508)
+# case: twoball floater+other_shot
+# camera: far pos=(1.44,10.96,1.56) f=1404  rim box: Box(x=610.9, y=271.8, w=68.6, h=41.2)
+# noise: pBase=0.95 pNet=0.69 pRim=0.89 burst=0.012/0.42 jit=0.049/0.032 fps=21.3/12.7 fp=0.000
+# shot tag=1 group=X floater swish truth=MAKE release=2413 arrive=2856 window_end=5514 rimContacts=0 catch=floor
+# shot tag=2 group=B ft front_rim truth=MISS release=3213 arrive=4262 window_end=7172 rimContacts=2 catch=bounce
+# event rebound:pass_out tag=1 group=X 10008..13968
+# event rebound:dribble_out tag=2 group=B 6718..10948
+# full run: second call during loose after shot floater/swish: [MAKE@3463("came out under the net" tag=1 seg=flight), MAKE@4825("went through the ring" tag=1 seg=loose)]
+# minimal run: second call during loose after shot floater/swish: [MISS@3496("in front of the rim" tag=1 seg=flight), MAKE@4858("went through the ring" tag=1 seg=loose)]
+# full frames: 268, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3396 610.9 271.8 68.6 41.2 | 700.8 133.6 48.1 48.1 0.78   # B2
+3496 610.9 271.8 68.6 41.2 | 640.7 355.7 31.9 30.8 0.8   # X1
+4759 610.9 271.8 68.6 41.2 | 643.7 254.7 32.1 33.4 0.73   # B2
+4858 610.9 271.8 68.6 41.2 | 643.6 507.7 32.9 20.5 0.67   # X1

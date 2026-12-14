@@ -1,0 +1,13 @@
+# invariant: Ix_false_detection_phantom   why: vanished into the net
+# seed: 15977  (reproduce: ./run.sh repro 15977)
+# case: nonshot floor_rest
+# camera: front_diag pos=(2.55,5.10,1.54) f=1412  rim box: Box(x=888.3, y=212.2, w=122.3, h=73.4)
+# noise: pBase=0.92 pNet=0.76 pRim=1.00 burst=0.011/0.55 jit=0.046/0.054 fps=22.1/12.9 fp=0.010
+# event floor_rest tag=1 group=E 2991..16266
+# full run: phantom MAKE@12514("vanished into the net" tag=-1 seg=-) during floor_rest (case nonshot floor_rest)
+# minimal run: phantom MAKE@18078("vanished into the net" tag=-1 seg=-) during random_fp (case nonshot floor_rest)
+# full frames: 259, minimal frames: 3 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+11682 888.3 212.2 122.3 73.4 | 1240.8 24.7 77.8 49.3 0.41   # env-1
+11815 888.3 212.2 122.3 73.4 | 884.9 261.0 72.4 81.4 0.29   # env-1
+18078 888.3 212.2 122.3 73.4 |    # 

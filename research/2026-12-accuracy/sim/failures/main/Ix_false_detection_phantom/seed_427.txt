@@ -1,0 +1,15 @@
+# invariant: Ix_false_detection_phantom   why: came out under the net
+# seed: 427  (reproduce: ./run.sh repro 427)
+# case: single bank
+# camera: front_diag pos=(6.45,3.72,1.15) f=1566  rim box: Box(x=1095.0, y=235.3, w=105.4, h=63.2)
+# noise: pBase=0.92 pNet=0.31 pRim=0.91 burst=0.014/0.53 jit=0.044/0.029 fps=24.2/13.1 fp=0.019
+# shot tag=1 group=X bank bank_in truth=MAKE release=2892 arrive=3488 window_end=6089 rimContacts=0 catch=late
+# event rebound:carry_out tag=1 group=X 7082..13377
+# full run: phantom MAKE@3969("came out under the net" tag=-1 seg=-) during random_fp (case single bank)
+# minimal run: phantom MAKE@3969("came out under the net" tag=-1 seg=-) during random_fp (case single bank)
+# full frames: 241, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3737 1095.0 235.3 105.4 63.2 | 1136.3 220.2 47.3 48.3 0.95   # X1
+3837 1095.0 235.3 105.4 63.2 | 1158.0 277.4 49.3 42.6 0.9   # X1
+3935 1095.0 235.3 105.4 63.2 | 1172.4 305.9 39.7 31.7 0.61   # X1
+3969 1095.0 235.3 105.4 63.2 | 977.3 250.5 26.7 26.8 0.39   # env-1

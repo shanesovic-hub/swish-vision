@@ -1,0 +1,17 @@
+# invariant: I1_one_result_per_shot   why: came out under the net
+# seed: 19780  (reproduce: ./run.sh repro 19780)
+# case: single three
+# camera: low pos=(-2.94,2.78,0.32) f=1553  rim box: Box(x=755.8, y=250.9, w=166.4, h=99.9)
+# noise: pBase=0.92 pNet=0.53 pRim=0.95 burst=0.011/0.52 jit=0.046/0.039 fps=21.6/14.6 fp=0.000
+# shot tag=1 group=X three stuck truth=MISS release=3994 arrive=5190 window_end=10728 rimContacts=17 catch=timeout
+# event rebound:overhead_out tag=1 group=X 12994..17624
+# full run: shot three/stuck truth=MISS calls=[MAKE@6521("vanished over the opening" tag=1 seg=flight), MAKE@8917("came out under the net" tag=1 seg=flight)]
+# minimal run: shot three/stuck truth=MISS calls=[MAKE@6619("vanished over the opening" tag=1 seg=flight), MAKE@8917("came out under the net" tag=1 seg=flight)]
+# full frames: 388, minimal frames: 6 (shrunk in 14 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5791 755.8 250.9 166.4 99.9 | 910.1 143.4 77.6 74.4 0.84   # X1
+5890 755.8 250.9 166.4 99.9 | 896.2 182.3 73.1 79.4 0.83   # X1
+6619 755.8 250.9 166.4 99.9 |    # 
+8716 755.8 250.9 166.4 99.9 | 797.5 264.3 89.4 92.2 0.77   # X1
+8783 755.8 250.9 166.4 99.9 | 791.8 324.3 94.5 90.9 0.85   # X1
+8917 755.8 250.9 166.4 99.9 | 781.3 514.6 102.7 114.5 0.78   # X1

@@ -1,0 +1,18 @@
+# invariant: I6_no_stale_state   why: went through the ring
+# seed: 260020  (reproduce: ./run.sh repro 260020)
+# case: stale shot_cut>floater gap=3909
+# camera: front pos=(2.09,9.08,1.23) f=1410  rim box: Box(x=1065.1, y=398.6, w=75.6, h=45.4)
+# noise: HARD pBase=0.89 pNet=0.50 pRim=0.67 burst=0.012/0.52 jit=0.043/0.058 fps=25.2/10.1 fp=0.000
+# shot tag=1 group=E jump swish truth=MAKE release=3850 arrive=4622 window_end=6565 rimContacts=0 catch=floor
+# shot tag=3 group=X floater swish truth=MAKE release=9914 arrive=10578 window_end=13055 rimContacts=0 catch=bounce
+# event rebound:dribble_out tag=3 group=X 12449..17964
+# fake net_swing tag=2 5172..6988
+# full run: X floater/swish truth=MAKE: alone=[MISS@10938("in front of the rim" tag=3 seg=flight)] with-other=[MAKE@11040("went through the ring" tag=3 seg=flight)] (shot_cut>floater gap=3909)
+# minimal run: X floater/swish truth=MAKE: alone=[MISS@11073("in front of the rim" tag=3 seg=flight)] with-other=[MAKE@11073("went through the ring" tag=3 seg=flight)] (shot_cut>floater gap=3909)
+# full frames: 273, minimal frames: 5 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4634 1065.1 398.6 75.6 45.4 | 1111.4 273.4 39.3 41.3 0.74   # E1
+7535 1065.1 398.6 75.6 45.4 | 1121.4 279.6 24.9 25.4 0.46   # env-2
+10470 1065.1 398.6 75.6 45.4 | 1230.1 256.5 39.6 41.6 0.81   # X3
+11006 1065.1 398.6 75.6 45.4 | 1120.5 280.0 25.4 25.9 0.53   # env-2
+11073 1065.1 398.6 75.6 45.4 | 1084.9 498.7 36.6 38.7 0.78   # X3

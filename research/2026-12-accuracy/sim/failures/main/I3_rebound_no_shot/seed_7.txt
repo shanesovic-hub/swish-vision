@@ -1,0 +1,20 @@
+# invariant: I3_rebound_no_shot   why: crossed outside the ring
+# seed: 7  (reproduce: ./run.sh repro 7)
+# case: stale shots3>floater gap=1285
+# camera: front_diag pos=(6.41,3.55,1.36) f=1375  rim box: Box(x=899.3, y=262.8, w=86.4, h=51.8)
+# noise: pBase=0.92 pNet=0.73 pRim=0.87 burst=0.010/0.60 jit=0.039/0.024 fps=29.0/12.5 fp=0.018
+# shot tag=1 group=E ft front_rim truth=MISS release=3364 arrive=4373 window_end=6859 rimContacts=1 catch=bounce
+# shot tag=2 group=E ft front_rim truth=MISS release=10405 arrive=11404 window_end=14133 rimContacts=2 catch=bounce
+# shot tag=3 group=E jump swish truth=MAKE release=16456 arrive=17378 window_end=19886 rimContacts=0 catch=bounce
+# shot tag=4 group=X floater front_rim truth=MISS release=23666 arrive=24417 window_end=27176 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 6234..8169
+# event rebound:pass_out tag=2 group=E 13485..15530
+# event rebound:pass_out tag=3 group=E 19216..21186
+# event rebound:dribble_out tag=4 group=X 26581..32881
+# full run: phantom MISS@15460("crossed outside the ring" tag=2 seg=pass) during rebound:pass_out (case stale shots3>floater gap=1285)
+# minimal run: phantom MISS@15460("crossed outside the ring" tag=2 seg=pass) during rebound:pass_out (case stale shots3>floater gap=1285)
+# full frames: 565, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+15193 899.3 262.8 86.4 51.8 | 1028.0 233.3 68.2 68.3 0.91   # E2
+15393 899.3 262.8 86.4 51.8 | 814.7 274.3 107.7 104.7 0.77   # E2
+15460 899.3 262.8 86.4 51.8 | 714.7 348.5 63.5 133.7 0.64   # E2

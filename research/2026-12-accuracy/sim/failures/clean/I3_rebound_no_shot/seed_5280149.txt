@@ -1,0 +1,13 @@
+# invariant: I3_rebound_no_shot   why: first seen falling through the net
+# seed: 5280149  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5280149)
+# case: nonshot loose_bounce
+# camera: far pos=(8.40,8.54,1.42) f=1420  rim box: Box(x=1035.4, y=231.0, w=61.5, h=36.9)
+# noise: pBase=0.96 pNet=0.68 pRim=0.99 burst=0.010/0.46 jit=0.036/0.023 fps=27.9/13.2 fp=0.000
+# event loose_bounce tag=1 group=E 2910..10810
+# full run: phantom MAKE@3101("first seen falling through the net" tag=1 seg=loose) during loose_bounce (case nonshot loose_bounce)
+# minimal run: phantom MAKE@3135("first seen falling through the net" tag=1 seg=loose) during loose_bounce (case nonshot loose_bounce)
+# full frames: 227, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3034 1035.4 231.0 61.5 36.9 | 1066.7 256.4 38.4 38.8 0.75   # E1
+3101 1035.4 231.0 61.5 36.9 | 1075.5 278.3 36.5 37.2 0.79   # E1
+3135 1035.4 231.0 61.5 36.9 | 1078.5 293.9 36.3 37.1 0.96   # E1

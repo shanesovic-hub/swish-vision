@@ -1,0 +1,17 @@
+# invariant: I4_net_alone_no_shot   why: in front of the rim
+# seed: 437713  (reproduce: ./run.sh repro 437713)
+# case: stale net_swing>floater gap=3960
+# camera: close pos=(1.10,4.49,1.18) f=1376  rim box: Box(x=565.8, y=336.0, w=145.0, h=87.0)
+# noise: pBase=0.97 pNet=0.33 pRim=0.84 burst=0.003/0.39 jit=0.020/0.054 fps=20.7/14.4 fp=0.003
+# shot tag=2 group=X floater swish truth=MAKE release=10786 arrive=11345 window_end=13850 rimContacts=0 catch=floor
+# event net_swing tag=1 group=E 1602..5021
+# event rebound:carry_out tag=2 group=X 17386..26651
+# fake net_swing tag=1 1602..5021
+# full run: phantom MISS@2666("in front of the rim" tag=1 seg=-) during net_swing (case stale net_swing>floater gap=3960)
+# minimal run: phantom MISS@2666("in front of the rim" tag=1 seg=-) during net_swing (case stale net_swing>floater gap=3960)
+# full frames: 423, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2168 565.8 336.0 145.0 87.0 | 466.8 240.5 39.5 36.7 0.37   # env-2
+2542 565.8 336.0 145.0 87.0 | 465.1 242.3 37.4 37.2 0.53   # env-2
+2584 565.8 336.0 145.0 87.0 | 685.1 407.9 56.3 54.2 0.28   # E1
+2666 565.8 336.0 145.0 87.0 | 674.6 428.1 63.3 54.0 0.38   # E1

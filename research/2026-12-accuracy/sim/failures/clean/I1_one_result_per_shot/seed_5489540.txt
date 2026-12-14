@@ -1,0 +1,25 @@
+# invariant: I1_one_result_per_shot   why: expanded in free fall beside the net
+# seed: 5489540  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5489540)
+# case: stale shot_quick>jump gap=2550
+# camera: front pos=(-0.08,6.82,1.54) f=1386  rim box: Box(x=594.5, y=225.2, w=102.4, h=61.5)
+# noise: pBase=0.96 pNet=0.39 pRim=0.82 burst=0.004/0.68 jit=0.049/0.045 fps=28.9/12.6 fp=0.000
+# shot tag=1 group=E three front_rim truth=MISS release=3408 arrive=4413 window_end=6734 rimContacts=1 catch=bounce
+# shot tag=2 group=X jump stuck truth=MISS release=12233 arrive=13179 window_end=17990 rimContacts=22 catch=bounce
+# event rebound:pass_out tag=1 group=E 6338..9043
+# event rebound:dribble_out tag=2 group=X 17573..23243
+# full run: shot jump/stuck truth=MISS calls=[MAKE@14393("vanished over the opening" tag=2 seg=flight), MISS@16012("expanded in free fall beside the net" tag=2 seg=flight)]
+# minimal run: shot jump/stuck truth=MISS calls=[MAKE@14393("vanished over the opening" tag=2 seg=flight), MISS@16012("expanded in free fall beside the net" tag=2 seg=flight)]
+# full frames: 446, minimal frames: 12 (shrunk in 22 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+13325 594.5 225.2 102.4 61.5 | 687.5 205.2 52.4 54.7 0.79   # X2
+13392 594.5 225.2 102.4 61.5 | 672.3 217.1 49.4 47.4 0.75   # X2
+13460 594.5 225.2 102.4 61.5 |    # 
+13727 594.5 225.2 102.4 61.5 | 643.7 209.4 50.7 49.4 0.84   # X2
+13760 594.5 225.2 102.4 61.5 | 645.6 209.7 46.4 49.4 0.75   # X2
+14060 594.5 225.2 102.4 61.5 |    # 
+14360 594.5 225.2 102.4 61.5 |    # 
+14393 594.5 225.2 102.4 61.5 |    # 
+15845 594.5 225.2 102.4 61.5 | 623.3 234.4 52.6 51.9 0.84   # X2
+15879 594.5 225.2 102.4 61.5 | 614.7 247.9 51.6 53.1 0.84   # X2
+15978 594.5 225.2 102.4 61.5 | 607.0 296.8 53.5 55.4 0.92   # X2
+16012 594.5 225.2 102.4 61.5 | 604.8 324.3 55.9 57.6 0.88   # X2

@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: reappeared under the net
+# seed: 5536  (reproduce: ./run.sh repro 5536)
+# case: stale hold_high>layup_glass gap=3044
+# camera: side pos=(-8.41,0.71,1.32) f=1301  rim box: Box(x=938.8, y=277.6, w=75.0, h=45.0)
+# noise: pBase=0.88 pNet=0.69 pRim=0.88 burst=0.013/0.40 jit=0.038/0.033 fps=26.2/15.0 fp=0.017
+# shot tag=2 group=X layup_glass board_miss truth=MISS release=15002 arrive=15084 window_end=17896 rimContacts=0 catch=floor
+# event hold_high tag=1 group=E 1528..10153
+# event rebound:dribble_out tag=2 group=X 22332..27147
+# full run: phantom MAKE@4872("reappeared under the net" tag=1 seg=hold_high) during hold_high (case stale hold_high>layup_glass gap=3044)
+# minimal run: phantom MAKE@4872("reappeared under the net" tag=1 seg=hold_high) during hold_high (case stale hold_high>layup_glass gap=3044)
+# full frames: 483, minimal frames: 3 (shrunk in 15 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4038 938.8 277.6 75.0 45.0 | 793.2 160.5 45.8 36.8 0.43   # env-1
+4804 938.8 277.6 75.0 45.0 | 956.9 411.0 36.3 36.5 0.8   # E1
+4872 938.8 277.6 75.0 45.0 | 960.3 431.4 34.8 37.4 0.76   # E1

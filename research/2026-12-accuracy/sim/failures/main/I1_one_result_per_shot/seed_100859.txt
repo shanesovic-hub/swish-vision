@@ -1,0 +1,24 @@
+# invariant: I1_one_result_per_shot   why: vanished into the net
+# seed: 100859  (reproduce: ./run.sh repro 100859)
+# case: single layup_glass
+# camera: low pos=(2.41,4.64,0.41) f=1400  rim box: Box(x=1034.0, y=239.5, w=112.9, h=67.7)
+# noise: pBase=0.91 pNet=0.38 pRim=0.96 burst=0.015/0.60 jit=0.042/0.024 fps=25.2/10.3 fp=0.011
+# shot tag=1 group=X layup_glass stuck truth=MISS release=3906 arrive=3907 window_end=8380 rimContacts=13 catch=bounce
+# event rebound:carry_out tag=1 group=X 7831..12586
+# full run: shot layup_glass/stuck truth=MISS calls=[MISS@3731("crossed outside the ring" tag=1 seg=lift), MAKE@5769("vanished into the net" tag=1 seg=flight)]
+# minimal run: shot layup_glass/stuck truth=MISS calls=[MISS@3731("crossed outside the ring" tag=1 seg=lift), MAKE@5802("vanished into the net" tag=1 seg=flight)]
+# full frames: 216, minimal frames: 13 (shrunk in 13 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3596 1034.0 239.5 112.9 67.7 | 1322.2 37.9 36.9 39.8 0.42   # env-2
+3731 1034.0 239.5 112.9 67.7 | 1168.8 635.3 78.8 78.0 0.95   # X1
+4466 1034.0 239.5 112.9 67.7 |    # 
+4736 1034.0 239.5 112.9 67.7 |    # 
+5036 1034.0 239.5 112.9 67.7 | 1325.7 37.8 38.2 39.7 0.46   # env-2
+5101 1034.0 239.5 112.9 67.7 | 1080.9 259.4 57.1 56.5 0.94   # X1
+5333 1034.0 239.5 112.9 67.7 |    # 
+5468 1034.0 239.5 112.9 67.7 |    # 
+5500 1034.0 239.5 112.9 67.7 |    # 
+5568 1034.0 239.5 112.9 67.7 |    # 
+5602 1034.0 239.5 112.9 67.7 |    # 
+5635 1034.0 239.5 112.9 67.7 |    # 
+5802 1034.0 239.5 112.9 67.7 |    # 

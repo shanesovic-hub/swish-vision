@@ -1,0 +1,18 @@
+# invariant: I1_one_result_per_shot   why: reappeared under the net
+# seed: 3794  (reproduce: ./run.sh repro 3794)
+# case: stale shot_cut>layup_glass gap=1528
+# camera: close pos=(-0.39,4.41,1.27) f=1577  rim box: Box(x=1228.6, y=243.6, w=172.1, h=103.3)
+# noise: pBase=0.89 pNet=0.38 pRim=0.93 burst=0.005/0.44 jit=0.041/0.033 fps=10.4/15.7 fp=0.000
+# shot tag=1 group=E floater swish truth=MAKE release=2871 arrive=3500 window_end=5356 rimContacts=0 catch=bounce
+# shot tag=3 group=X layup_glass bank_in truth=MAKE release=6519 arrive=6520 window_end=10627 rimContacts=13 catch=bounce
+# event rebound:dribble_out tag=3 group=X 10124..15739
+# fake net_swing tag=2 4027..6088
+# full run: shot layup_glass/bank_in truth=MAKE calls=[MISS@6328("crossed outside the ring" tag=3 seg=lift), MAKE@8593("reappeared under the net" tag=3 seg=flight)]
+# minimal run: shot layup_glass/bank_in truth=MAKE calls=[MISS@6429("crossed outside the ring" tag=3 seg=lift), MAKE@8693("reappeared under the net" tag=3 seg=flight)]
+# full frames: 294, minimal frames: 5 (shrunk in 9 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6328 1228.6 243.6 172.1 103.3 | 1700.1 3.0 80.4 5.9 0.32   # env-2
+6429 1228.6 243.6 172.1 103.3 | 1276.9 494.1 94.9 102.9 0.82   # X3
+8225 1228.6 243.6 172.1 103.3 | 1330.8 253.4 76.3 82.4 0.84   # X3
+8593 1228.6 243.6 172.1 103.3 | 1343.9 384.5 61.5 82.2 0.61   # X3
+8693 1228.6 243.6 172.1 103.3 | 1342.0 496.4 82.3 93.6 0.91   # X3

@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: went through the ring
+# seed: 5003386  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5003386)
+# case: twoball jump+other_shot
+# camera: front pos=(-0.30,6.61,1.33) f=1476  rim box: Box(x=702.4, y=205.8, w=118.9, h=71.3)
+# noise: pBase=0.91 pNet=0.48 pRim=0.91 burst=0.009/0.53 jit=0.035/0.052 fps=28.4/15.3 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=4527 arrive=5124 window_end=7611 rimContacts=1 catch=floor
+# shot tag=2 group=B jump roll_in truth=MAKE release=5688 arrive=6675 window_end=9858 rimContacts=10 catch=late
+# event rebound:dribble_out tag=1 group=X 12087..17667
+# event rebound:hold_near_rim tag=2 group=B 10833..20608
+# full run: second call during loose after shot jump/rim_in: [MAKE@5641("reappeared under the net" tag=1 seg=flight), MAKE@7014("went through the ring" tag=1 seg=loose)]
+# minimal run: phantom MAKE@7712("went through the ring" tag=1 seg=loose) during idle (case twoball jump+other_shot)
+# full frames: 434, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7646 702.4 205.8 118.9 71.3 | 779.5 221.1 54.9 51.8 0.72   # B2
+7712 702.4 205.8 118.9 71.3 | 763.6 638.0 57.1 56.5 0.88   # X1

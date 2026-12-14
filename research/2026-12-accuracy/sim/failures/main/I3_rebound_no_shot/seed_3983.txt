@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: lost beside the rim
+# seed: 3983  (reproduce: ./run.sh repro 3983)
+# case: stale dribble_under>three gap=3838
+# camera: low pos=(1.10,6.32,0.38) f=1590  rim box: Box(x=624.6, y=374.5, w=120.5, h=72.3)
+# noise: pBase=0.97 pNet=0.34 pRim=1.00 burst=0.010/0.61 jit=0.028/0.043 fps=26.1/14.1 fp=0.000
+# shot tag=2 group=X three roll_in truth=MAKE release=15781 arrive=16769 window_end=19956 rimContacts=18 catch=bounce
+# event dribble_under tag=1 group=E 2198..10218
+# event rebound:pass_out tag=2 group=X 19441..23391
+# full run: phantom MISS@22809("lost beside the rim" tag=2 seg=retrieve) during rebound:pass_out (case stale dribble_under>three gap=3838)
+# minimal run: phantom MISS@23225("lost beside the rim" tag=2 seg=retrieve) during rebound:pass_out (case stale dribble_under>three gap=3838)
+# full frames: 429, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+20643 624.6 374.5 120.5 72.3 | 358.0 366.2 69.9 86.1 0.82   # X2
+21807 624.6 374.5 120.5 72.3 | 690.2 314.3 186.1 162.4 0.89   # X2
+21889 624.6 374.5 120.5 72.3 | 1020.9 415.3 50.2 147.0 0.61   # X2
+23225 624.6 374.5 120.5 72.3 |    # 

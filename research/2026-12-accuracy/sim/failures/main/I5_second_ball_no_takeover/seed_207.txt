@@ -1,0 +1,14 @@
+# invariant: I5_second_ball_no_takeover   why: crossed outside the ring
+# seed: 207  (reproduce: ./run.sh repro 207)
+# case: twoball floater+pass
+# camera: close pos=(3.69,2.77,1.54) f=1588  rim box: Box(x=1221.6, y=260.0, w=164.0, h=98.4)
+# noise: pBase=0.97 pNet=0.42 pRim=0.97 burst=0.005/0.40 jit=0.031/0.028 fps=28.5/10.3 fp=0.004
+# shot tag=1 group=X floater swish truth=MAKE release=3525 arrive=3995 window_end=6732 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=X 6045..9705
+# event pass tag=2 group=B 2814..6464
+# full run: X floater/swish truth=MAKE: alone=[MAKE@4667("reappeared under the net" tag=1 seg=flight)] with-other=[MISS@3834("crossed outside the ring" tag=2 seg=pass)] (floater+pass)
+# minimal run: X floater/swish truth=MAKE: alone=[] with-other=[MISS@3868("crossed outside the ring" tag=2 seg=pass)] (floater+pass)
+# full frames: 193, minimal frames: 2 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3733 1221.6 260.0 164.0 98.4 | 1476.7 22.1 91.2 44.2 0.67   # X1
+3868 1221.6 260.0 164.0 98.4 | 1160.7 869.1 139.9 149.3 0.92   # B2

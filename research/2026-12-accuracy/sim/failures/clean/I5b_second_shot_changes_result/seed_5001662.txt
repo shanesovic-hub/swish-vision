@@ -1,0 +1,15 @@
+# invariant: I5b_second_shot_changes_result   why: crossed outside the ring
+# seed: 5001662  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5001662)
+# case: twoball jump+other_shot
+# camera: close pos=(-2.62,3.66,1.59) f=1320  rim box: Box(x=870.2, y=193.7, w=135.5, h=81.3)
+# noise: pBase=0.97 pNet=0.47 pRim=0.98 burst=0.008/0.51 jit=0.029/0.047 fps=10.8/14.9 fp=0.000
+# shot tag=1 group=X jump swish truth=MAKE release=3637 arrive=4583 window_end=7120 rimContacts=0 catch=bounce
+# shot tag=2 group=B jump swish truth=MAKE release=3927 arrive=4909 window_end=7407 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=X 6452..10962
+# event rebound:pass_out tag=2 group=B 6712..11247
+# full run: X jump/swish truth=MAKE: alone=[MAKE@5083("reappeared under the net" tag=1 seg=flight)] with-other=[MISS@4999("crossed outside the ring" tag=1 seg=flight)] (jump+other_shot)
+# minimal run: X jump/swish truth=MAKE: alone=[] with-other=[MISS@4999("crossed outside the ring" tag=1 seg=flight)] (jump+other_shot)
+# full frames: 215, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4915 870.2 193.7 135.5 81.3 | 749.8 18.0 79.4 36.0 0.73   # B2
+4999 870.2 193.7 135.5 81.3 | 917.1 353.7 50.6 61.7 0.71   # X1

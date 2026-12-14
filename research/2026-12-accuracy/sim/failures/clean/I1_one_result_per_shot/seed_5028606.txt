@@ -1,0 +1,23 @@
+# invariant: I1_one_result_per_shot   why: came out under the net
+# seed: 5028606  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5028606)
+# case: stale shot_quick>jump gap=1611
+# camera: far pos=(2.99,9.69,1.10) f=1477  rim box: Box(x=1183.5, y=215.1, w=75.8, h=45.5)
+# noise: pBase=0.93 pNet=0.79 pRim=0.92 burst=0.008/0.55 jit=0.023/0.040 fps=24.2/10.1 fp=0.000
+# shot tag=1 group=E layup_glass stuck truth=MAKE release=3862 arrive=3863 window_end=8985 rimContacts=24 catch=late
+# shot tag=2 group=X jump front_rim truth=MISS release=14418 arrive=15467 window_end=18214 rimContacts=1 catch=floor
+# event rebound:pass_out tag=1 group=E 9967..11822
+# event rebound:carry_out tag=2 group=X 22658..31758
+# full run: shot layup_glass/stuck truth=MAKE calls=[MAKE@5506("vanished over the opening" tag=1 seg=flight), MAKE@6870("came out under the net" tag=1 seg=flight)]
+# minimal run: shot layup_glass/stuck truth=MAKE calls=[MAKE@5506("vanished over the opening" tag=1 seg=flight), MAKE@6870("came out under the net" tag=1 seg=flight)]
+# full frames: 437, minimal frames: 10 (shrunk in 11 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4537 1183.5 215.1 75.8 45.5 |    # 
+4804 1183.5 215.1 75.8 45.5 | 1198.5 204.9 37.0 34.9 0.85   # E1
+4837 1183.5 215.1 75.8 45.5 | 1199.5 212.1 34.5 34.4 0.94   # E1
+5137 1183.5 215.1 75.8 45.5 |    # 
+5305 1183.5 215.1 75.8 45.5 |    # 
+5506 1183.5 215.1 75.8 45.5 |    # 
+6737 1183.5 215.1 75.8 45.5 | 1216.8 224.7 39.3 39.0 0.84   # E1
+6770 1183.5 215.1 75.8 45.5 | 1220.5 233.5 27.2 18.1 0.57   # E1
+6837 1183.5 215.1 75.8 45.5 | 1226.5 261.8 24.5 14.7 0.7   # E1
+6870 1183.5 215.1 75.8 45.5 | 1226.6 261.9 25.0 18.7 0.72   # E1

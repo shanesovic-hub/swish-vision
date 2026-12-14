@@ -1,0 +1,16 @@
+# invariant: I6_no_stale_state   why: came down beside the rim
+# seed: 131757  (reproduce: ./run.sh repro 131757)
+# case: stale shot_cut>floater gap=1218
+# camera: far pos=(-9.21,6.46,1.09) f=1487  rim box: Box(x=725.4, y=384.4, w=67.2, h=40.3)
+# noise: pBase=0.94 pNet=0.42 pRim=0.90 burst=0.004/0.63 jit=0.042/0.037 fps=22.2/15.8 fp=0.012
+# shot tag=1 group=E three rim_in truth=MAKE release=3379 arrive=4506 window_end=6239 rimContacts=1 catch=floor
+# shot tag=3 group=X floater swish truth=MAKE release=6277 arrive=7043 window_end=9731 rimContacts=0 catch=bounce
+# event rebound:carry_out tag=3 group=X 9107..15467
+# fake net_swing tag=2 5010..6568
+# full run: X floater/swish truth=MAKE: alone=[MAKE@7674("came out under the net" tag=3 seg=flight)] with-other=[MISS@6237("came down beside the rim" tag=3 seg=lift)] (shot_cut>floater gap=1218)
+# minimal run: X floater/swish truth=MAKE: alone=[] with-other=[MISS@6237("came down beside the rim" tag=3 seg=lift)] (shot_cut>floater gap=1218)
+# full frames: 323, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6037 725.4 384.4 67.2 40.3 | 816.4 372.1 33.7 30.3 0.4   # env-1
+6170 725.4 384.4 67.2 40.3 | 761.1 404.7 20.3 15.7 0.5   # E2
+6237 725.4 384.4 67.2 40.3 | 570.0 474.6 26.0 32.3 0.76   # X3

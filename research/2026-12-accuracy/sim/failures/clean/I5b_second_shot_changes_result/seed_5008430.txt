@@ -1,0 +1,17 @@
+# invariant: I5b_second_shot_changes_result   why: fell past the net
+# seed: 5008430  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5008430)
+# case: twoball three+other_shot
+# camera: front_diag pos=(-3.80,3.33,1.22) f=1390  rim box: Box(x=1029.5, y=268.4, w=130.4, h=78.2)
+# noise: pBase=0.91 pNet=0.40 pRim=0.88 burst=0.003/0.37 jit=0.016/0.050 fps=24.3/11.4 fp=0.000
+# shot tag=1 group=X three swish truth=MAKE release=4984 arrive=6170 window_end=8455 rimContacts=0 catch=floor
+# shot tag=2 group=B jump back_rim truth=MISS release=5412 arrive=6304 window_end=9178 rimContacts=1 catch=bounce
+# event rebound:overhead_out tag=1 group=X 12934..23224
+# event rebound:dribble_out tag=2 group=B 8797..15202
+# full run: X three/swish truth=MAKE: alone=[MISS@6537("fell past the net" tag=1 seg=flight)] with-other=[] (three+other_shot)
+# minimal run: X three/swish truth=MAKE: alone=[MISS@6537("fell past the net" tag=1 seg=flight)] with-other=[] (three+other_shot)
+# full frames: 334, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6239 1029.5 268.4 130.4 78.2 | 1018.6 195.2 71.6 70.1 0.9   # X1
+6305 1029.5 268.4 130.4 78.2 | 1107.0 299.4 61.2 57.0 0.82; 917.0 122.5 67.9 70.2 0.76   # X1,B2
+6370 1029.5 268.4 130.4 78.2 | 1168.6 365.8 49.5 47.0 0.8   # X1
+6537 1029.5 268.4 130.4 78.2 | 1209.0 494.2 62.6 65.3 0.94   # X1

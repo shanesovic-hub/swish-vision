@@ -1,0 +1,13 @@
+# invariant: I2_dribble_carry_no_shot   why: stayed beside the net after a gap
+# seed: 19880  (reproduce: ./run.sh repro 19880)
+# case: nonshot dribble_under
+# camera: front_diag pos=(-2.43,5.13,1.73) f=1507  rim box: Box(x=704.7, y=318.8, w=129.1, h=77.4)
+# noise: pBase=0.86 pNet=0.44 pRim=0.95 burst=0.002/0.61 jit=0.021/0.054 fps=29.7/15.4 fp=0.000
+# event dribble_under tag=1 group=E 2090..13075
+# full run: phantom MISS@10068("stayed beside the net after a gap" tag=1 seg=dribble) during dribble_under (case nonshot dribble_under)
+# minimal run: phantom MISS@9935("stayed beside the net after a gap" tag=1 seg=dribble) during dribble_under (case nonshot dribble_under)
+# full frames: 276, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9504 704.7 318.8 129.1 77.4 | 829.8 217.9 39.1 36.5 0.28   # env-2
+9868 704.7 318.8 129.1 77.4 | 822.4 483.3 63.9 68.5 0.93   # E1
+9935 704.7 318.8 129.1 77.4 | 819.8 516.7 70.0 72.6 0.79   # E1

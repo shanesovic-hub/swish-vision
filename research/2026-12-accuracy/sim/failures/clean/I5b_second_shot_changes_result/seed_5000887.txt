@@ -1,0 +1,17 @@
+# invariant: I5b_second_shot_changes_result   why: came out under the net
+# seed: 5000887  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000887)
+# case: twoball ft+other_shot
+# camera: far pos=(-4.33,11.92,1.34) f=1357  rim box: Box(x=733.4, y=300.6, w=53.8, h=32.3)
+# noise: pBase=0.96 pNet=0.65 pRim=0.94 burst=0.007/0.52 jit=0.015/0.053 fps=23.6/11.7 fp=0.000
+# shot tag=1 group=X ft swish truth=MAKE release=4548 arrive=5552 window_end=7954 rimContacts=0 catch=floor
+# shot tag=2 group=B layup_glass bank_in truth=MAKE release=5279 arrive=5280 window_end=8699 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 12448..17038
+# event rebound:dribble_out tag=2 group=B 8169..13984
+# full run: X ft/swish truth=MAKE: alone=[MAKE@6370("came out under the net" tag=1 seg=loose)] with-other=[] (ft+other_shot)
+# minimal run: X ft/swish truth=MAKE: alone=[MAKE@6537("came out under the net" tag=1 seg=loose)] with-other=[] (ft+other_shot)
+# full frames: 258, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5672 733.4 300.6 53.8 32.3 | 751.7 278.1 26.4 27.6 0.77   # X1
+5772 733.4 300.6 53.8 32.3 | 765.0 332.1 23.5 15.4 0.6   # X1
+5840 733.4 300.6 53.8 32.3 | 768.0 342.0 22.2 13.0 0.67   # X1
+6537 733.4 300.6 53.8 32.3 | 764.7 338.3 22.1 18.4 0.74   # B2

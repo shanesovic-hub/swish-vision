@@ -1,0 +1,17 @@
+# invariant: Ix_false_detection_phantom   why: came down beside the rim
+# seed: 110  (reproduce: ./run.sh repro 110)
+# case: twoball bank+loose_roll
+# camera: front_diag pos=(3.62,4.31,1.49) f=1554  rim box: Box(x=1061.6, y=292.1, w=133.7, h=80.2)
+# noise: pBase=0.87 pNet=0.36 pRim=0.99 burst=0.006/0.38 jit=0.040/0.025 fps=21.1/15.3 fp=0.000
+# shot tag=1 group=X bank bank_in truth=MAKE release=2300 arrive=2860 window_end=5656 rimContacts=0 catch=late
+# event rebound:dribble_out tag=1 group=X 6660..12195
+# event loose_roll tag=2 group=B 585..6375
+# full run: phantom MISS@3887("came down beside the rim" tag=-2 seg=-) during loose_roll (case twoball bank+loose_roll)
+# minimal run: phantom MISS@3954("came down beside the rim" tag=-2 seg=-) during loose_roll (case twoball bank+loose_roll)
+# full frames: 246, minimal frames: 5 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2897 1061.6 292.1 133.7 80.2 | 1062.4 62.0 71.3 71.0 0.87   # X1
+3298 1061.6 292.1 133.7 80.2 | 1140.8 354.9 51.2 59.0 0.8   # X1
+3364 1061.6 292.1 133.7 80.2 | 1157.3 371.2 54.8 63.5 0.8   # X1
+3921 1061.6 292.1 133.7 80.2 | 1283.2 438.1 77.7 81.7 0.25   # env-2
+3954 1061.6 292.1 133.7 80.2 | 1283.2 437.9 79.1 72.6 0.37   # env-2

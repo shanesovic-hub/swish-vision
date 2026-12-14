@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: came down beside the rim
+# seed: 766  (reproduce: ./run.sh repro 766)
+# case: single jump
+# camera: side pos=(-7.06,0.36,1.08) f=1471  rim box: Box(x=869.6, y=378.1, w=99.5, h=59.7)
+# noise: pBase=0.87 pNet=0.62 pRim=0.84 burst=0.003/0.42 jit=0.026/0.028 fps=13.2/10.6 fp=0.000
+# shot tag=1 group=X jump front_rim truth=MISS release=3686 arrive=4735 window_end=6945 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=1 group=X 6606..10761
+# full run: phantom MISS@5003("came down beside the rim" tag=-2 seg=-) during static_fp (case single jump)
+# minimal run: phantom MISS@5003("came down beside the rim" tag=-2 seg=-) during static_fp (case single jump)
+# full frames: 163, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4795 869.6 378.1 99.5 59.7 | 836.4 324.3 53.2 53.5 0.73   # X1
+4919 869.6 378.1 99.5 59.7 | 846.0 410.1 51.4 52.7 0.79   # X1
+5003 869.6 378.1 99.5 59.7 | 738.8 486.9 49.1 46.7 0.54   # env-2

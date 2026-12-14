@@ -1,0 +1,17 @@
+# invariant: I4_net_alone_no_shot   why: reappeared under the net
+# seed: 20485  (reproduce: ./run.sh repro 20485)
+# case: stale shot_cut>layup gap=463
+# camera: side pos=(-7.22,-0.01,1.08) f=1397  rim box: Box(x=1255.1, y=286.1, w=96.6, h=57.9)
+# noise: pBase=0.87 pNet=0.72 pRim=0.93 burst=0.011/0.38 jit=0.017/0.043 fps=29.6/14.1 fp=0.000
+# shot tag=1 group=E layup swish truth=MAKE release=3803 arrive=3804 window_end=5988 rimContacts=0 catch=bounce
+# shot tag=3 group=X layup swish truth=MAKE release=6026 arrive=6051 window_end=8853 rimContacts=0 catch=bounce
+# event rebound:dribble_out tag=3 group=X 8266..14501
+# fake net_swing tag=2 4467..6329
+# full run: phantom MAKE@4798("reappeared under the net" tag=2 seg=-) during net_swing (case stale shot_cut>layup gap=463)
+# minimal run: phantom MAKE@4798("reappeared under the net" tag=2 seg=-) during net_swing (case stale shot_cut>layup gap=463)
+# full frames: 306, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4131 1255.1 286.1 96.6 57.9 | 1269.1 278.7 44.4 45.0 0.89   # E1
+4500 1255.1 286.1 96.6 57.9 | 1310.2 328.5 29.0 34.2 0.32   # E2
+4533 1255.1 286.1 96.6 57.9 | 1313.6 336.1 29.7 36.4 0.52   # E2
+4798 1255.1 286.1 96.6 57.9 | 1316.5 345.9 31.4 34.2 0.26   # E2

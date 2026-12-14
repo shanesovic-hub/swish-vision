@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: bounced off the rim
+# seed: 5130513  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5130513)
+# case: single jump
+# camera: side pos=(-8.06,1.24,1.69) f=1542  rim box: Box(x=825.0, y=278.1, w=98.4, h=59.0)
+# noise: pBase=0.90 pNet=0.71 pRim=0.91 burst=0.002/0.56 jit=0.033/0.027 fps=29.6/12.9 fp=0.000
+# shot tag=1 group=X jump swish truth=MAKE release=3549 arrive=4586 window_end=6985 rimContacts=0 catch=late
+# event rebound:pass_out tag=1 group=X 7974..12389
+# full run: phantom MISS@10006("bounced off the rim" tag=1 seg=pass) during rebound:pass_out (case single jump)
+# minimal run: phantom MISS@10006("bounced off the rim" tag=1 seg=pass) during rebound:pass_out (case single jump)
+# full frames: 244, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9548 825.0 278.1 98.4 59.0 | 872.4 272.7 74.2 73.4 0.75   # X1
+9590 825.0 278.1 98.4 59.0 | 864.2 248.7 78.2 78.8 0.73   # X1
+9924 825.0 278.1 98.4 59.0 | 676.2 264.1 188.2 174.0 0.86   # X1
+10006 825.0 278.1 98.4 59.0 | 624.0 448.8 90.0 253.1 0.64   # X1

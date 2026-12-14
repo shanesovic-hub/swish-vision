@@ -1,0 +1,23 @@
+# invariant: I5_second_ball_no_takeover   why: vanished into the net
+# seed: 5555038  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5555038)
+# case: twoball layup_glass+hold_high
+# camera: close pos=(-2.13,3.80,1.39) f=1379  rim box: Box(x=947.1, y=325.1, w=142.3, h=85.4)
+# noise: pBase=0.86 pNet=0.47 pRim=0.95 burst=0.013/0.57 jit=0.025/0.045 fps=23.7/10.0 fp=0.000
+# shot tag=1 group=X layup_glass stuck truth=MAKE release=3497 arrive=3498 window_end=8002 rimContacts=17 catch=bounce
+# event rebound:pass_out tag=1 group=X 7392..10992
+# event hold_high tag=2 group=B 3125..11875
+# full run: X layup_glass/stuck truth=MAKE: alone=[MAKE@5127("vanished into the net" tag=1 seg=flight)] with-other=[MAKE@5127("vanished into the net" tag=1 seg=flight), MISS@6760("came down beside the rim (not seen going up)" tag=2 seg=hold_high)] (layup_glass+hold_high)
+# minimal run: X layup_glass/stuck truth=MAKE: alone=[MAKE@4859("vanished into the net" tag=1 seg=flight)] with-other=[MAKE@4859("vanished into the net" tag=1 seg=flight), MISS@6726("came down beside the rim (not seen going up)" tag=2 seg=hold_high)] (layup_glass+hold_high)
+# full frames: 290, minimal frames: 11 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4092 947.1 325.1 142.3 85.4 | 994.0 334.2 71.6 68.4 0.84   # X1
+4126 947.1 325.1 142.3 85.4 | 1009.3 348.4 68.5 65.2 0.71   # X1
+4193 947.1 325.1 142.3 85.4 |    # 
+4492 947.1 325.1 142.3 85.4 |    # 
+4591 947.1 325.1 142.3 85.4 |    # 
+4859 947.1 325.1 142.3 85.4 |    # 
+4960 947.1 325.1 142.3 85.4 |    # 
+5193 947.1 325.1 142.3 85.4 |    # 
+6626 947.1 325.1 142.3 85.4 | 871.1 517.4 78.1 87.3 0.87   # B2
+6659 947.1 325.1 142.3 85.4 | 878.4 548.8 84.1 100.0 0.84   # B2
+6726 947.1 325.1 142.3 85.4 | 875.3 635.5 79.1 93.8 0.77   # B2

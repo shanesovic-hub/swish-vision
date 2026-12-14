@@ -1,0 +1,16 @@
+# invariant: I1_one_result_per_shot   why: in front of the rim
+# seed: 29105  (reproduce: ./run.sh repro 29105)
+# case: twoball jump+pass
+# camera: front_diag pos=(-3.47,6.18,1.43) f=1501  rim box: Box(x=1245.5, y=244.4, w=107.1, h=64.3)
+# noise: pBase=0.87 pNet=0.40 pRim=0.80 burst=0.006/0.33 jit=0.040/0.048 fps=26.2/10.9 fp=0.019
+# shot tag=1 group=X jump rim_in truth=MAKE release=3040 arrive=3734 window_end=6410 rimContacts=2 catch=late
+# event rebound:carry_out tag=1 group=X 7410..15615
+# event pass tag=2 group=B 1624..6669
+# full run: shot jump/rim_in truth=MAKE calls=[MAKE@4215("reappeared under the net" tag=1 seg=flight), MISS@5677("in front of the rim" tag=1 seg=loose)]
+# minimal run: shot jump/rim_in truth=MAKE calls=[MISS@4382("crossed outside the ring" tag=1 seg=flight), MISS@5677("in front of the rim" tag=1 seg=loose)]
+# full frames: 250, minimal frames: 4 (shrunk in 13 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4340 1245.5 244.4 107.1 64.3 | 1362.9 199.9 41.6 41.3 0.42   # env-2
+4382 1245.5 244.4 107.1 64.3 | 1303.8 392.4 52.4 52.0 0.88   # X1
+5594 1245.5 244.4 107.1 64.3 | 1313.4 159.3 82.4 90.1 0.32   # env-1
+5677 1245.5 244.4 107.1 64.3 | 1295.5 595.0 53.6 55.0 0.86   # X1

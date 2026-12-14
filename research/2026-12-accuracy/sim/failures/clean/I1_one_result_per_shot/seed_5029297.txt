@@ -1,0 +1,23 @@
+# invariant: I1_one_result_per_shot   why: reappeared under the net
+# seed: 5029297  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5029297)
+# case: stale shots3>layup_glass gap=3806
+# camera: front pos=(0.64,7.78,1.42) f=1308  rim box: Box(x=985.8, y=336.6, w=79.8, h=47.9)
+# noise: pBase=0.85 pNet=0.53 pRim=0.99 burst=0.007/0.40 jit=0.037/0.036 fps=23.7/11.1 fp=0.000
+# shot tag=1 group=E three rim_in truth=MAKE release=4811 arrive=5902 window_end=8372 rimContacts=2 catch=bounce
+# shot tag=2 group=E layup_glass bank_in truth=MAKE release=12182 arrive=12198 window_end=16382 rimContacts=10 catch=late
+# shot tag=3 group=E jump back_rim truth=MISS release=20825 arrive=21617 window_end=24339 rimContacts=1 catch=bounce
+# shot tag=4 group=X layup_glass stuck truth=MAKE release=30896 arrive=30897 window_end=36389 rimContacts=25 catch=timeout
+# event rebound:pass_out tag=1 group=E 7611..9316
+# event rebound:pass_out tag=2 group=E 17382..19117
+# event rebound:pass_out tag=3 group=E 23730..25735
+# event rebound:overhead_out tag=4 group=X 39896..47991
+# full run: shot layup_glass/stuck truth=MAKE calls=[MAKE@32171("vanished over the opening" tag=4 seg=flight), MAKE@34165("reappeared under the net" tag=4 seg=flight)]
+# minimal run: shot layup_glass/stuck truth=MAKE calls=[MAKE@32372("vanished over the opening" tag=4 seg=flight), MAKE@34298("reappeared under the net" tag=4 seg=flight)]
+# full frames: 785, minimal frames: 6 (shrunk in 8 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+31473 985.8 336.6 79.8 47.9 | 1058.1 316.9 37.9 41.3 0.94   # X4
+31505 985.8 336.6 79.8 47.9 | 1054.9 326.6 38.2 39.7 0.9   # X4
+32372 985.8 336.6 79.8 47.9 |    # 
+33631 985.8 336.6 79.8 47.9 | 1048.2 334.4 40.2 41.7 0.91   # X4
+34265 985.8 336.6 79.8 47.9 | 1015.5 417.0 29.2 36.7 0.73   # X4
+34298 985.8 336.6 79.8 47.9 | 1018.2 428.8 34.7 20.2 0.73   # X4

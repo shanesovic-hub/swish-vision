@@ -1,0 +1,19 @@
+# invariant: I5b_second_shot_changes_result   why: in front of the rim
+# seed: 13120  (reproduce: ./run.sh repro 13120)
+# case: twoball three+other_shot
+# camera: side pos=(5.68,-0.02,1.55) f=1337  rim box: Box(x=938.0, y=210.1, w=112.2, h=67.3)
+# noise: pBase=0.89 pNet=0.69 pRim=0.95 burst=0.008/0.63 jit=0.035/0.036 fps=29.3/11.8 fp=0.014
+# shot tag=1 group=X three rim_in truth=MAKE release=3338 arrive=4529 window_end=6869 rimContacts=1 catch=floor
+# shot tag=2 group=B floater rim_in truth=MAKE release=4610 arrive=5363 window_end=8080 rimContacts=2 catch=late
+# event rebound:dribble_out tag=1 group=X 11348..16733
+# event rebound:dribble_out tag=2 group=B 9060..15555
+# full run: X three/rim_in truth=MAKE: alone=[MISS@4801("in front of the rim" tag=1 seg=flight)] with-other=[] (three+other_shot)
+# minimal run: X three/rim_in truth=MAKE: alone=[MISS@5032("in front of the rim" tag=1 seg=flight)] with-other=[] (three+other_shot)
+# full frames: 313, minimal frames: 6 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3933 938.0 210.1 112.2 67.3 | 1050.6 126.1 32.2 33.3 0.74   # X1
+3966 938.0 210.1 112.2 67.3 | 1050.5 113.9 33.5 34.7 0.87   # X1
+4566 938.0 210.1 112.2 67.3 | 1013.3 132.4 55.0 53.6 0.78   # X1
+4599 938.0 210.1 112.2 67.3 | 1122.0 324.8 76.6 77.2 0.81   # B2
+4999 938.0 210.1 112.2 67.3 | 952.3 458.1 56.2 58.3 0.93   # X1
+5032 938.0 210.1 112.2 67.3 | 952.2 492.2 57.0 57.7 0.97   # X1

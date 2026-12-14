@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: dropped outside the net
+# seed: 5096550  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5096550)
+# case: twoball layup_glass+loose_bounce
+# camera: close pos=(-2.71,2.99,1.37) f=1427  rim box: Box(x=1038.7, y=317.9, w=160.9, h=96.5)
+# noise: pBase=0.91 pNet=0.53 pRim=0.95 burst=0.006/0.55 jit=0.049/0.030 fps=15.1/10.6 fp=0.000
+# shot tag=1 group=X layup_glass front_rim truth=MISS release=4164 arrive=4165 window_end=7262 rimContacts=2 catch=floor
+# event rebound:dribble_out tag=1 group=X 11724..16329
+# event loose_bounce tag=2 group=B 4018..11918
+# full run: phantom MISS@5034("dropped outside the net" tag=2 seg=loose) during loose_bounce (case twoball layup_glass+loose_bounce)
+# minimal run: phantom MISS@5034("dropped outside the net" tag=2 seg=loose) during loose_bounce (case twoball layup_glass+loose_bounce)
+# full frames: 241, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4834 1038.7 317.9 160.9 96.5 | 1101.7 296.6 74.1 76.0 0.84   # X1
+4967 1038.7 317.9 160.9 96.5 | 1106.6 366.4 73.9 72.6 0.73   # X1
+5034 1038.7 317.9 160.9 96.5 | 969.9 920.0 108.9 90.0 0.7   # B2

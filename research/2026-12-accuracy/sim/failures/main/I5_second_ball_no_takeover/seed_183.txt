@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: crossed outside the ring
+# seed: 183  (reproduce: ./run.sh repro 183)
+# case: twoball jump+hold_high
+# camera: low pos=(2.98,6.17,0.32) f=1304  rim box: Box(x=632.3, y=303.6, w=90.9, h=54.5)
+# noise: pBase=0.96 pNet=0.22 pRim=0.87 burst=0.004/0.53 jit=0.046/0.027 fps=12.7/12.9 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=4986 arrive=6014 window_end=8463 rimContacts=2 catch=floor
+# event rebound:carry_out tag=1 group=X 12956..19931
+# event hold_high tag=3 group=B 4341..12211
+# fake net_swing tag=2 6516..7839
+# full run: X jump/rim_in truth=MAKE: alone=[MAKE@6599("reappeared under the net" tag=1 seg=flight)] with-other=[MISS@6097("crossed outside the ring" tag=3 seg=carry), MAKE@7469("first seen falling through the net" tag=3 seg=hold_high)] (jump+hold_high)
+# minimal run: X jump/rim_in truth=MAKE: alone=[] with-other=[MISS@6097("crossed outside the ring" tag=3 seg=carry)] (jump+hold_high)
+# full frames: 316, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5932 632.3 303.6 90.9 54.5 | 882.7 181.5 44.8 41.0 0.74   # X1
+6031 632.3 303.6 90.9 54.5 | 800.3 230.2 45.7 45.4 0.77   # X1
+6097 632.3 303.6 90.9 54.5 | 668.7 592.2 77.0 75.7 0.9   # B3

@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: first seen falling through the net
+# seed: 5218079  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5218079)
+# case: twoball jump+hold_high
+# camera: close pos=(-4.54,0.33,1.16) f=1492  rim box: Box(x=789.1, y=209.0, w=152.6, h=91.6)
+# noise: pBase=0.88 pNet=0.77 pRim=0.87 burst=0.012/0.37 jit=0.042/0.033 fps=12.2/12.1 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=2594 arrive=3277 window_end=5730 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 10214..14709
+# event hold_high tag=2 group=B 1466..8056
+# full run: X jump/rim_in truth=MAKE: alone=[MAKE@3700("first seen falling through the net" tag=1 seg=flight)] with-other=[] (jump+hold_high)
+# minimal run: X jump/rim_in truth=MAKE: alone=[MAKE@3700("first seen falling through the net" tag=1 seg=flight)] with-other=[] (jump+hold_high)
+# full frames: 228, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3434 789.1 209.0 152.6 91.6 | 865.8 390.5 81.4 75.9 0.97   # B2
+3534 789.1 209.0 152.6 91.6 | 887.5 241.9 70.2 46.8 0.73   # X1
+3600 789.1 209.0 152.6 91.6 | 875.8 292.2 58.1 51.0 0.72   # X1
+3700 789.1 209.0 152.6 91.6 | 876.4 358.7 71.4 58.7 0.63   # X1

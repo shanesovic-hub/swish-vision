@@ -1,0 +1,12 @@
+# invariant: Ix_other_phantom   why: went through the ring
+# seed: 119005  (reproduce: ./run.sh repro 119005)
+# case: nonshot floor_rest
+# camera: front pos=(-2.38,6.54,1.80) f=1567  rim box: Box(x=1190.6, y=204.6, w=115.2, h=69.1)
+# noise: pBase=0.90 pNet=0.28 pRim=0.96 burst=0.013/0.62 jit=0.018/0.025 fps=10.8/16.0 fp=0.008
+# event floor_rest tag=1 group=E 1526..11601
+# full run: phantom MAKE@1598("went through the ring" tag=1 seg=rest) during floor_rest (case nonshot floor_rest)
+# minimal run: phantom MAKE@2728("went through the ring" tag=1 seg=rest) during floor_rest (case nonshot floor_rest)
+# full frames: 253, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2596 1190.6 204.6 115.2 69.1 | 1219.5 127.6 44.7 45.3 0.45   # env-2
+2728 1190.6 204.6 115.2 69.1 | 1310.3 682.0 25.5 18.0 0.63   # E1

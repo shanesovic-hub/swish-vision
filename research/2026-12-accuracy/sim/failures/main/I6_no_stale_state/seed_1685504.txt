@@ -1,0 +1,19 @@
+# invariant: I6_no_stale_state   why: fell past the net
+# seed: 1685504  (reproduce: ./run.sh repro 1685504)
+# case: stale shot_cut>bank gap=519
+# camera: front_diag pos=(-6.69,5.83,1.04) f=1446  rim box: Box(x=595.8, y=405.5, w=84.1, h=50.5)
+# noise: pBase=0.87 pNet=0.39 pRim=0.81 burst=0.010/0.34 jit=0.046/0.045 fps=29.6/14.0 fp=0.000
+# shot tag=1 group=E floater front_rim truth=MISS release=4570 arrive=5061 window_end=7520 rimContacts=1 catch=bounce
+# shot tag=2 group=X bank front_rim truth=MISS release=6724 arrive=7594 window_end=10060 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=2 group=X 9404..14534
+# full run: X bank/front_rim truth=MISS: alone=[MISS@7991("fell past the net" tag=2 seg=flight)] with-other=[] (shot_cut>bank gap=519)
+# minimal run: X bank/front_rim truth=MISS: alone=[MISS@7991("fell past the net" tag=2 seg=flight)] with-other=[] (shot_cut>bank gap=519)
+# full frames: 289, minimal frames: 7 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5668 595.8 405.5 84.1 50.5 | 549.5 415.7 39.2 41.5 0.89   # E1
+5711 595.8 405.5 84.1 50.5 | 546.1 428.7 40.1 41.1 0.88   # E1
+6991 595.8 405.5 84.1 50.5 |    # 
+7658 595.8 405.5 84.1 50.5 | 601.4 381.0 43.1 41.6 0.74   # X2
+7782 595.8 405.5 84.1 50.5 | 626.9 424.3 34.4 37.5 0.7   # X2
+7950 595.8 405.5 84.1 50.5 | 574.0 461.8 40.3 41.0 0.7   # X2
+7991 595.8 405.5 84.1 50.5 | 563.3 480.5 39.7 41.2 0.88   # X2

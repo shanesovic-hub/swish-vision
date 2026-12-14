@@ -1,0 +1,17 @@
+# invariant: Ix_false_detection_phantom   why: bounced off the rim
+# seed: 38482  (reproduce: ./run.sh repro 38482)
+# case: stale shot>ft gap=1046
+# camera: close pos=(4.61,1.51,1.01) f=1435  rim box: Box(x=903.4, y=224.3, w=136.0, h=81.6)
+# noise: HARD pBase=0.83 pNet=0.30 pRim=0.85 burst=0.037/0.34 jit=0.032/0.031 fps=29.7/10.7 fp=0.016
+# shot tag=1 group=E three front_rim truth=MISS release=3352 arrive=4538 window_end=7260 rimContacts=1 catch=floor
+# shot tag=2 group=X ft stuck truth=MISS release=17843 arrive=18734 window_end=23131 rimContacts=16 catch=bounce
+# event rebound:pass_out tag=1 group=E 11707..14782
+# event rebound:dribble_out tag=2 group=X 22613..27498
+# full run: phantom MISS@5092("bounced off the rim" tag=-1 seg=-) during random_fp (case stale shot>ft gap=1046)
+# minimal run: phantom MISS@5092("bounced off the rim" tag=-1 seg=-) during random_fp (case stale shot>ft gap=1046)
+# full frames: 472, minimal frames: 4 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4562 903.4 224.3 136.0 81.6 | 945.2 46.9 75.0 93.9 0.74   # E1
+4661 903.4 224.3 136.0 81.6 | 938.5 160.9 77.3 84.7 0.7   # E1
+5025 903.4 224.3 136.0 81.6 | 844.5 111.6 75.1 79.5 0.88   # E1
+5092 903.4 224.3 136.0 81.6 | 582.6 351.8 39.1 90.2 0.45   # env-1

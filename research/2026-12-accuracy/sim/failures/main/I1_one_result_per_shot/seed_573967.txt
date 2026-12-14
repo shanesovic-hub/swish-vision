@@ -1,0 +1,17 @@
+# invariant: I1_one_result_per_shot   why: bounced off the rim
+# seed: 573967  (reproduce: ./run.sh repro 573967)
+# case: single ft
+# camera: far pos=(-0.19,11.70,1.51) f=1382  rim box: Box(x=726.0, y=341.1, w=59.0, h=35.4)
+# noise: pBase=0.95 pNet=0.37 pRim=0.95 burst=0.008/0.57 jit=0.017/0.031 fps=28.3/15.1 fp=0.000
+# shot tag=1 group=X ft back_rim truth=MISS release=4010 arrive=4874 window_end=7659 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 11390..17675
+# full run: shot ft/back_rim truth=MISS calls=[MISS@3963("crossed outside the ring" tag=1 seg=lift), MISS@5673("bounced off the rim" tag=1 seg=flight)]
+# minimal run: shot ft/back_rim truth=MISS calls=[MISS@3963("crossed outside the ring" tag=1 seg=lift), MISS@5673("bounced off the rim" tag=1 seg=flight)]
+# full frames: 363, minimal frames: 6 (shrunk in 44 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3896 726.0 341.1 59.0 35.4 | 795.7 276.8 20.8 20.1 0.31   # env-2
+3963 726.0 341.1 59.0 35.4 | 772.6 449.1 45.6 46.7 0.73   # X1
+5169 726.0 341.1 59.0 35.4 | 736.8 317.3 27.8 28.2 0.86   # X1
+5203 726.0 341.1 59.0 35.4 | 727.2 314.4 28.5 27.2 0.75   # X1
+5538 726.0 341.1 59.0 35.4 | 627.4 344.5 30.0 30.7 0.81   # X1
+5673 726.0 341.1 59.0 35.4 | 589.9 394.8 23.9 29.5 0.76   # X1

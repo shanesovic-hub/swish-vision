@@ -1,0 +1,19 @@
+# invariant: I5_second_ball_no_takeover   why: vanished over the opening
+# seed: 2143  (reproduce: ./run.sh repro 2143)
+# case: twoball jump+pass
+# camera: front pos=(-1.63,7.99,1.30) f=1581  rim box: Box(x=931.1, y=267.6, w=94.6, h=56.7)
+# noise: pBase=0.97 pNet=0.65 pRim=0.87 burst=0.012/0.43 jit=0.030/0.023 fps=14.5/11.3 fp=0.000
+# shot tag=1 group=X jump stuck truth=MAKE release=3445 arrive=4346 window_end=9817 rimContacts=31 catch=late
+# event rebound:pass_out tag=1 group=X 10810..14875
+# event pass tag=3 group=B 3613..7383
+# fake net_swing tag=2 7920..9157
+# full run: X jump/stuck truth=MAKE: alone=[MAKE@5893("vanished over the opening" tag=1 seg=flight)] with-other=[] (jump+pass)
+# minimal run: X jump/stuck truth=MAKE: alone=[MAKE@5893("vanished over the opening" tag=1 seg=flight)] with-other=[] (jump+pass)
+# full frames: 245, minimal frames: 6 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4196 931.1 267.6 94.6 56.7 | 737.1 450.4 80.6 76.2 0.95   # B3
+4262 931.1 267.6 94.6 56.7 | 863.1 58.9 54.2 37.9 0.75   # X1
+4363 931.1 267.6 94.6 56.7 | 908.5 127.7 50.5 51.2 0.82   # X1
+5126 931.1 267.6 94.6 56.7 | 1009.6 245.8 46.4 47.6 0.96   # X1
+5193 931.1 267.6 94.6 56.7 | 1003.0 250.8 48.2 47.1 0.72   # X1
+5893 931.1 267.6 94.6 56.7 |    # 

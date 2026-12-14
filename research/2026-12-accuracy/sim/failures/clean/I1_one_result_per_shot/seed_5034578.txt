@@ -1,0 +1,21 @@
+# invariant: I1_one_result_per_shot   why: came out under the net
+# seed: 5034578  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5034578)
+# case: single bank
+# camera: low pos=(3.25,4.21,0.48) f=1393  rim box: Box(x=1217.4, y=267.1, w=123.4, h=74.1)
+# noise: pBase=0.95 pNet=0.70 pRim=0.98 burst=0.004/0.65 jit=0.038/0.024 fps=25.9/15.9 fp=0.000
+# shot tag=1 group=X bank stuck truth=MAKE release=3908 arrive=4709 window_end=10645 rimContacts=31 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 10178..20133
+# full run: shot bank/stuck truth=MAKE calls=[MAKE@5957("vanished over the opening" tag=1 seg=flight), MAKE@8685("came out under the net" tag=1 seg=flight)]
+# minimal run: shot bank/stuck truth=MAKE calls=[MAKE@5990("vanished over the opening" tag=1 seg=flight), MAKE@8953("came out under the net" tag=1 seg=loose)]
+# full frames: 456, minimal frames: 10 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4859 1217.4 267.1 123.4 74.1 | 1290.9 216.6 58.8 60.9 0.83   # X1
+4892 1217.4 267.1 123.4 74.1 | 1269.7 258.8 58.2 59.4 0.74   # X1
+5192 1217.4 267.1 123.4 74.1 | 1275.7 231.7 60.0 61.0 0.93   # X1
+5358 1217.4 267.1 123.4 74.1 | 1281.1 237.4 61.5 61.3 0.93   # X1
+5658 1217.4 267.1 123.4 74.1 |    # 
+5692 1217.4 267.1 123.4 74.1 |    # 
+5990 1217.4 267.1 123.4 74.1 |    # 
+8453 1217.4 267.1 123.4 74.1 | 1277.5 273.7 51.7 33.5 0.57   # X1
+8487 1217.4 267.1 123.4 74.1 | 1277.0 297.9 58.3 26.2 0.7   # X1
+8953 1217.4 267.1 123.4 74.1 | 1292.2 719.2 67.8 41.6 0.62   # X1

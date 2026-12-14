@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: vanished into the net
+# seed: 371178  (reproduce: ./run.sh repro 371178)
+# case: stale lift_walk>jump gap=2411
+# camera: low pos=(1.45,4.29,0.55) f=1337  rim box: Box(x=777.5, y=275.6, w=131.7, h=79.0)
+# noise: pBase=0.98 pNet=0.41 pRim=0.87 burst=0.005/0.62 jit=0.019/0.026 fps=25.6/12.4 fp=0.014
+# shot tag=2 group=X jump front_rim truth=MISS release=12899 arrive=13974 window_end=16706 rimContacts=1 catch=bounce
+# event lift_walk tag=1 group=E 1623..9673
+# event rebound:hold_near_rim tag=2 group=X 16139..22964
+# full run: phantom MAKE@6282("vanished into the net" tag=1 seg=carry) during lift_walk (case stale lift_walk>jump gap=2411)
+# minimal run: phantom MAKE@7047("vanished into the net" tag=1 seg=carry) during lift_walk (case stale lift_walk>jump gap=2411)
+# full frames: 392, minimal frames: 3 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5584 777.5 275.6 131.7 79.0 | 481.9 238.3 65.4 69.0 0.36   # env-1
+5649 777.5 275.6 131.7 79.0 | 993.0 326.8 96.9 106.3 0.76   # E1
+7047 777.5 275.6 131.7 79.0 |    # 

@@ -1,0 +1,18 @@
+# invariant: I5b_second_shot_changes_result   why: expanded in free fall beside the net
+# seed: 414758  (reproduce: ./run.sh repro 414758)
+# case: twoball jump+other_shot
+# camera: far pos=(-10.59,5.90,1.12) f=1409  rim box: Box(x=736.7, y=248.8, w=58.7, h=35.2)
+# noise: pBase=0.86 pNet=0.49 pRim=0.95 burst=0.014/0.37 jit=0.023/0.026 fps=26.4/13.5 fp=0.000
+# shot tag=1 group=X jump front_rim truth=MISS release=3747 arrive=4469 window_end=7009 rimContacts=1 catch=bounce
+# shot tag=2 group=B layup rim_in truth=MAKE release=4090 arrive=4091 window_end=6823 rimContacts=2 catch=floor
+# event rebound:carry_out tag=1 group=X 6487..12837
+# event rebound:dribble_out tag=2 group=B 11305..15540
+# full run: X jump/front_rim truth=MISS: alone=[MISS@5071("expanded in free fall beside the net" tag=1 seg=flight)] with-other=[] (jump+other_shot)
+# minimal run: X jump/front_rim truth=MISS: alone=[MISS@5071("expanded in free fall beside the net" tag=1 seg=flight)] with-other=[] (jump+other_shot)
+# full frames: 309, minimal frames: 5 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4838 736.7 248.8 58.7 35.2 | 767.1 330.8 28.8 29.0 0.91   # B2
+4903 736.7 248.8 58.7 35.2 | 762.8 251.9 30.1 31.7 0.76; 767.1 352.1 27.4 29.0 0.8   # X1,B2
+4936 736.7 248.8 58.7 35.2 | 760.6 258.4 29.3 34.2 0.88   # X1
+5037 736.7 248.8 58.7 35.2 | 750.5 292.8 33.0 34.7 0.8   # X1
+5071 736.7 248.8 58.7 35.2 | 748.7 308.2 34.0 35.0 0.7   # X1

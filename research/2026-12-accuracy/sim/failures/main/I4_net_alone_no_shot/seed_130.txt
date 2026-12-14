@@ -1,0 +1,16 @@
+# invariant: I4_net_alone_no_shot   why: vanished into the net
+# seed: 130  (reproduce: ./run.sh repro 130)
+# case: stale net_swing>bank gap=1706
+# camera: low pos=(4.17,0.35,0.56) f=1349  rim box: Box(x=1026.6, y=270.9, w=141.5, h=84.9)
+# noise: pBase=0.91 pNet=0.56 pRim=0.89 burst=0.013/0.58 jit=0.016/0.043 fps=29.3/11.6 fp=0.013
+# shot tag=2 group=X bank back_rim truth=MISS release=9943 arrive=10781 window_end=13229 rimContacts=1 catch=air
+# event net_swing tag=1 group=E 2305..6372
+# event rebound:dribble_out tag=2 group=X 11428..17418
+# fake net_swing tag=1 2305..6372
+# full run: phantom MAKE@5141("vanished into the net" tag=1 seg=-) during net_swing (case stale net_swing>bank gap=1706)
+# minimal run: phantom MAKE@7272("vanished into the net" tag=1 seg=-) during net_swing (case stale net_swing>bank gap=1706)
+# full frames: 281, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3207 1026.6 270.9 141.5 84.9 | 874.0 39.1 98.7 78.1 0.37   # env-1
+3307 1026.6 270.9 141.5 84.9 | 1095.1 327.9 51.6 49.0 0.39   # E1
+7272 1026.6 270.9 141.5 84.9 |    # 

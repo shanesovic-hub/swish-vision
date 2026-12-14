@@ -1,0 +1,14 @@
+# invariant: I4_net_alone_no_shot   why: vanished into the net
+# seed: 867  (reproduce: ./run.sh repro 867)
+# case: nonshot net_swing
+# camera: low pos=(-5.84,1.41,0.56) f=1372  rim box: Box(x=655.1, y=184.5, w=113.3, h=68.0)
+# noise: pBase=0.88 pNet=0.38 pRim=0.91 burst=0.006/0.54 jit=0.019/0.056 fps=20.9/11.2 fp=0.000
+# event net_swing tag=1 group=E 1786..4237
+# fake net_swing tag=1 1786..4237
+# full run: phantom MAKE@4833("vanished into the net" tag=1 seg=-) during net_swing (case nonshot net_swing)
+# minimal run: phantom MAKE@5430("vanished into the net" tag=1 seg=-) during net_swing (case nonshot net_swing)
+# full frames: 102, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4133 655.1 184.5 113.3 68.0 | 532.0 1.4 59.6 2.8 0.48   # env-2
+4200 655.1 184.5 113.3 68.0 | 709.7 217.8 42.5 45.3 0.44   # E1
+5430 655.1 184.5 113.3 68.0 |    # 

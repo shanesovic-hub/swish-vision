@@ -1,0 +1,24 @@
+# invariant: I1_one_result_per_shot   why: bounced off the rim
+# seed: 2083669  (reproduce: ./run.sh repro 2083669)
+# case: stale shots3>three gap=1500
+# camera: far pos=(7.81,7.54,1.12) f=1584  rim box: Box(x=665.6, y=374.0, w=73.7, h=44.2)
+# noise: pBase=0.88 pNet=0.70 pRim=0.83 burst=0.012/0.38 jit=0.037/0.034 fps=28.1/13.3 fp=0.004
+# shot tag=1 group=E ft roll_in truth=MAKE release=2392 arrive=3445 window_end=6815 rimContacts=3 catch=bounce
+# shot tag=2 group=E jump front_rim truth=MISS release=9671 arrive=10485 window_end=13062 rimContacts=1 catch=air
+# shot tag=3 group=E jump swish truth=MAKE release=14960 arrive=15806 window_end=18197 rimContacts=0 catch=late
+# shot tag=4 group=X three back_rim truth=MISS release=24675 arrive=25818 window_end=28548 rimContacts=1 catch=floor
+# event rebound:pass_out tag=1 group=E 6237..7872
+# event rebound:pass_out tag=2 group=E 11261..12951
+# event rebound:pass_out tag=3 group=E 19180..21190
+# event rebound:carry_out tag=4 group=X 32995..41940
+# full run: shot jump/front_rim truth=MISS calls=[MISS@11218("came down beside the rim" tag=2 seg=flight), MISS@12913("bounced off the rim" tag=2 seg=pass)]
+# minimal run: shot jump/front_rim truth=MISS calls=[MISS@11285("came down beside the rim (not seen going up)" tag=2 seg=retrieve), MISS@12913("bounced off the rim" tag=2 seg=pass)]
+# full frames: 752, minimal frames: 7 (shrunk in 26 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+11218 665.6 374.0 73.7 44.2 | 767.2 431.5 38.8 41.6 0.86   # E2
+11252 665.6 374.0 73.7 44.2 | 773.2 452.4 41.9 42.2 0.76   # E2
+11285 665.6 374.0 73.7 44.2 | 776.7 464.4 39.3 41.3 0.76   # E2
+12513 665.6 374.0 73.7 44.2 | 682.8 369.5 60.9 62.2 0.79   # E2
+12579 665.6 374.0 73.7 44.2 | 665.5 349.1 70.0 61.5 0.85   # E2
+12812 665.6 374.0 73.7 44.2 | 548.9 352.7 96.7 97.5 0.76   # E2
+12913 665.6 374.0 73.7 44.2 | 503.7 435.9 45.5 114.1 0.59   # E2

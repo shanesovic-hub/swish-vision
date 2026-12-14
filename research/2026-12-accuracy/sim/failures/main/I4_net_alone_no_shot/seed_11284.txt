@@ -1,0 +1,16 @@
+# invariant: I4_net_alone_no_shot   why: vanished over the opening
+# seed: 11284  (reproduce: ./run.sh repro 11284)
+# case: stale net_swing>ft gap=1610
+# camera: side pos=(5.04,0.36,1.67) f=1314  rim box: Box(x=752.2, y=260.6, w=129.6, h=77.8)
+# noise: pBase=0.97 pNet=0.41 pRim=0.85 burst=0.005/0.48 jit=0.046/0.023 fps=24.3/13.5 fp=0.015
+# shot tag=2 group=X ft front_rim truth=MISS release=7315 arrive=8282 window_end=11004 rimContacts=1 catch=bounce
+# event net_swing tag=1 group=E 2068..4075
+# event rebound:dribble_out tag=2 group=X 10605..15555
+# fake net_swing tag=1 2068..4075
+# full run: phantom MAKE@4674("vanished over the opening" tag=1 seg=-) during net_swing (case stale net_swing>ft gap=1610)
+# minimal run: phantom MAKE@3240("vanished over the opening" tag=1 seg=-) during net_swing (case stale net_swing>ft gap=1610)
+# full frames: 273, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2138 752.2 260.6 129.6 77.8 | 1158.9 154.0 66.7 70.8 0.29   # env-2
+2205 752.2 260.6 129.6 77.8 | 825.5 299.8 65.4 45.2 0.42   # E1
+3240 752.2 260.6 129.6 77.8 |    # 

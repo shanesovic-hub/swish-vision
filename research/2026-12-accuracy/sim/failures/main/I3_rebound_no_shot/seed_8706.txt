@@ -1,0 +1,22 @@
+# invariant: I3_rebound_no_shot   why: vanished over the opening
+# seed: 8706  (reproduce: ./run.sh repro 8706)
+# case: stale shots3>ft gap=878
+# camera: far pos=(-11.29,6.23,1.05) f=1549  rim box: Box(x=1244.1, y=357.4, w=62.6, h=37.6)
+# noise: pBase=0.93 pNet=0.51 pRim=0.89 burst=0.008/0.50 jit=0.023/0.053 fps=23.9/12.3 fp=0.000
+# shot tag=1 group=E layup swish truth=MAKE release=3570 arrive=3622 window_end=6238 rimContacts=0 catch=bounce
+# shot tag=2 group=E jump swish truth=MAKE release=9866 arrive=10905 window_end=13235 rimContacts=0 catch=bounce
+# shot tag=3 group=E three rim_in truth=MAKE release=16645 arrive=17842 window_end=20124 rimContacts=1 catch=bounce
+# shot tag=4 group=X ft rim_in truth=MAKE release=24358 arrive=25343 window_end=27682 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 5635..7055
+# event rebound:pass_out tag=2 group=E 12596..14261
+# event rebound:pass_out tag=3 group=E 19490..21805
+# event rebound:dribble_out tag=4 group=X 27018..31003
+# full run: phantom MAKE@22426("vanished over the opening" tag=3 seg=-) during rebound:pass_out (case stale shots3>ft gap=878)
+# minimal run: phantom MAKE@22595("vanished over the opening" tag=3 seg=-) during rebound:pass_out (case stale shots3>ft gap=878)
+# full frames: 594, minimal frames: 5 (shrunk in 11 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+21494 1244.1 357.4 62.6 37.6 | 1142.9 456.1 18.8 19.9 0.51   # env-2
+21529 1244.1 357.4 62.6 37.6 | 1143.4 455.8 18.9 18.7 0.53   # env-2
+21692 1244.1 357.4 62.6 37.6 | 1300.7 242.3 73.8 70.6 0.69   # E3
+21793 1244.1 357.4 62.6 37.6 | 1300.7 386.3 89.0 91.2 0.96   # E3
+22595 1244.1 357.4 62.6 37.6 |    # 

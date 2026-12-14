@@ -1,0 +1,18 @@
+# invariant: I1_one_result_per_shot   why: first seen falling through the net
+# seed: 5029302  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5029302)
+# case: twoball layup_glass+loose_roll
+# camera: low pos=(-3.81,6.20,0.38) f=1473  rim box: Box(x=865.3, y=416.7, w=93.4, h=56.0)
+# noise: pBase=0.95 pNet=0.54 pRim=0.84 burst=0.008/0.34 jit=0.032/0.024 fps=23.3/11.9 fp=0.000
+# shot tag=1 group=X layup_glass stuck truth=MISS release=3875 arrive=3932 window_end=9026 rimContacts=23 catch=bounce
+# event rebound:carry_out tag=1 group=X 8470..17050
+# event loose_roll tag=2 group=B 3205..9125
+# full run: shot layup_glass/stuck truth=MISS calls=[MAKE@5539("vanished over the opening" tag=1 seg=flight), MAKE@7041("first seen falling through the net" tag=1 seg=flight)]
+# minimal run: shot layup_glass/stuck truth=MISS calls=[MAKE@5080("vanished over the opening" tag=1 seg=flight), MAKE@7125("first seen falling through the net" tag=1 seg=flight)]
+# full frames: 288, minimal frames: 6 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4414 865.3 416.7 93.4 56.0 | 928.4 404.8 44.9 44.5 0.81   # X1
+4455 865.3 416.7 93.4 56.0 | 930.5 412.3 44.7 44.3 0.77   # X1
+5080 865.3 416.7 93.4 56.0 |    # 
+6958 865.3 416.7 93.4 56.0 | 895.0 431.2 47.7 48.5 0.76   # X1
+7082 865.3 416.7 93.4 56.0 | 898.4 505.1 49.9 50.6 0.72   # X1
+7125 865.3 416.7 93.4 56.0 | 897.0 539.4 50.1 53.6 0.92   # X1

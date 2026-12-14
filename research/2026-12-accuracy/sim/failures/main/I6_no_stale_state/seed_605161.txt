@@ -1,0 +1,22 @@
+# invariant: I6_no_stale_state   why: came out the side of the net
+# seed: 605161  (reproduce: ./run.sh repro 605161)
+# case: stale dribble_under>bank gap=4821
+# camera: front_diag pos=(4.30,2.66,1.18) f=1317  rim box: Box(x=650.6, y=234.0, w=128.4, h=77.0)
+# noise: pBase=0.86 pNet=0.45 pRim=0.89 burst=0.013/0.48 jit=0.040/0.033 fps=25.3/12.2 fp=0.016
+# shot tag=2 group=X bank front_rim truth=MISS release=22921 arrive=23711 window_end=26250 rimContacts=1 catch=bounce
+# event dribble_under tag=1 group=E 2655..17205
+# event rebound:pass_out tag=2 group=X 25671..29291
+# full run: X bank/front_rim truth=MISS: alone=[MISS@24169("in front of the rim" tag=2 seg=flight)] with-other=[MAKE@24202("came out the side of the net" tag=2 seg=flight)] (dribble_under>bank gap=4821)
+# minimal run: X bank/front_rim truth=MISS: alone=[MISS@24169("in front of the rim" tag=2 seg=flight)] with-other=[MAKE@24202("came out the side of the net" tag=2 seg=flight)] (dribble_under>bank gap=4821)
+# full frames: 459, minimal frames: 10 (shrunk in 9 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+12163 650.6 234.0 128.4 77.0 | 1060.1 77.3 39.1 40.0 0.47   # env-2
+13128 650.6 234.0 128.4 77.0 | 875.0 525.1 52.7 53.4 0.84; 1060.4 78.2 39.1 40.9 0.26   # E1,env-2
+16029 650.6 234.0 128.4 77.0 | 1060.0 80.2 40.0 39.9 0.4   # env-2
+18725 650.6 234.0 128.4 77.0 | 1061.7 78.6 39.3 41.2 0.55   # env-2
+21195 650.6 234.0 128.4 77.0 | 1058.3 80.8 42.7 42.0 0.29   # env-2
+23869 650.6 234.0 128.4 77.0 | 707.0 241.0 57.9 56.3 0.74   # X2
+24002 650.6 234.0 128.4 77.0 | 729.8 280.6 54.2 58.7 0.87   # X2
+24034 650.6 234.0 128.4 77.0 | 739.7 285.7 44.2 41.5 0.62   # X2
+24169 650.6 234.0 128.4 77.0 | 793.9 350.1 56.5 57.9 0.76   # X2
+24202 650.6 234.0 128.4 77.0 | 809.4 366.4 60.2 57.3 0.88   # X2

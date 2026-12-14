@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: dropped outside the net
+# seed: 5266  (reproduce: ./run.sh repro 5266)
+# case: single layup_glass
+# camera: front_diag pos=(3.46,4.83,1.06) f=1364  rim box: Box(x=1097.0, y=250.9, w=103.4, h=62.1)
+# noise: pBase=0.97 pNet=0.58 pRim=0.92 burst=0.010/0.61 jit=0.028/0.030 fps=20.7/12.8 fp=0.019
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=3882 arrive=3883 window_end=7129 rimContacts=2 catch=late
+# event rebound:dribble_out tag=1 group=X 8132..12792
+# full run: phantom MISS@4866("dropped outside the net" tag=-1 seg=-) during random_fp (case single layup_glass)
+# minimal run: phantom MISS@4866("dropped outside the net" tag=-1 seg=-) during random_fp (case single layup_glass)
+# full frames: 238, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4665 1097.0 250.9 103.4 62.1 | 1141.0 242.8 53.0 50.7 0.96   # X1
+4799 1097.0 250.9 103.4 62.1 | 1153.4 268.8 46.0 23.8 0.64   # X1
+4866 1097.0 250.9 103.4 62.1 | 1045.9 361.1 70.4 51.8 0.3   # env-1

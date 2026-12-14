@@ -1,0 +1,16 @@
+# invariant: Ix_false_detection_phantom   why: lost beside the rim
+# seed: 2357  (reproduce: ./run.sh repro 2357)
+# case: twoball layup+dribble_under
+# camera: front_diag pos=(-6.45,3.33,1.77) f=1533  rim box: Box(x=621.7, y=356.3, w=104.8, h=62.9)
+# noise: pBase=0.85 pNet=0.49 pRim=0.83 burst=0.006/0.39 jit=0.042/0.048 fps=25.4/16.0 fp=0.020
+# shot tag=1 group=X layup rim_in truth=MAKE release=4149 arrive=4242 window_end=7112 rimContacts=2 catch=bounce
+# event rebound:carry_out tag=1 group=X 6504..14689
+# event dribble_under tag=2 group=B 4152..12022
+# full run: phantom MISS@5909("lost beside the rim" tag=-1 seg=-) during dribble_under (case twoball layup+dribble_under)
+# minimal run: phantom MISS@5909("lost beside the rim" tag=-1 seg=-) during dribble_under (case twoball layup+dribble_under)
+# full frames: 306, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4867 621.7 356.3 104.8 62.9 | 682.5 370.7 49.5 49.9 0.95   # X1
+4950 621.7 356.3 104.8 62.9 | 682.1 397.0 34.2 22.2 0.69   # X1
+4992 621.7 356.3 104.8 62.9 | 779.7 314.7 42.5 35.4 0.31   # env-1
+5909 621.7 356.3 104.8 62.9 |    # 

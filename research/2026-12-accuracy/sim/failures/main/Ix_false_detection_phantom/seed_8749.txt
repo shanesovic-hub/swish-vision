@@ -1,0 +1,15 @@
+# invariant: Ix_false_detection_phantom   why: one sighting under the net
+# seed: 8749  (reproduce: ./run.sh repro 8749)
+# case: single floater
+# camera: side pos=(6.87,0.28,1.50) f=1422  rim box: Box(x=958.0, y=229.7, w=100.9, h=60.6)
+# noise: pBase=0.91 pNet=0.35 pRim=0.85 burst=0.003/0.65 jit=0.046/0.043 fps=29.1/11.2 fp=0.017
+# shot tag=1 group=X floater stuck truth=MISS release=3775 arrive=4468 window_end=9350 rimContacts=22 catch=bounce
+# event rebound:carry_out tag=1 group=X 8880..15075
+# full run: phantom MAKE@7188("one sighting under the net" tag=-1 seg=-) during random_fp (case single floater)
+# minimal run: phantom MAKE@7188("one sighting under the net" tag=-1 seg=-) during random_fp (case single floater)
+# full frames: 260, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6153 958.0 229.7 100.9 60.6 | 1033.3 225.5 48.4 51.2 0.86   # X1
+6187 958.0 229.7 100.9 60.6 | 1036.8 231.2 45.6 42.5 0.81   # X1
+6687 958.0 229.7 100.9 60.6 | 983.7 548.6 60.6 61.8 0.26   # env-1
+7188 958.0 229.7 100.9 60.6 |    # 

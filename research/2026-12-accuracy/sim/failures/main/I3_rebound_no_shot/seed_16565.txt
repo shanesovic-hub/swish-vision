@@ -1,0 +1,14 @@
+# invariant: I3_rebound_no_shot   why: stayed beside the net after a gap
+# seed: 16565  (reproduce: ./run.sh repro 16565)
+# case: single floater
+# camera: low pos=(-0.29,4.07,0.34) f=1326  rim box: Box(x=790.4, y=212.3, w=135.0, h=81.0)
+# noise: pBase=0.91 pNet=0.23 pRim=0.99 burst=0.008/0.62 jit=0.021/0.041 fps=28.7/10.0 fp=0.014
+# shot tag=1 group=X floater back_rim truth=MISS release=4344 arrive=4955 window_end=7818 rimContacts=2 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 7344..16174
+# full run: phantom MISS@10210("stayed beside the net after a gap" tag=1 seg=retrieve) during rebound:hold_near_rim (case single floater)
+# minimal run: phantom MISS@10210("stayed beside the net after a gap" tag=1 seg=retrieve) during rebound:hold_near_rim (case single floater)
+# full frames: 269, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9943 790.4 212.3 135.0 81.0 | 910.3 32.5 87.7 65.0 0.26   # env-1
+10177 790.4 212.3 135.0 81.0 | 903.3 397.3 75.0 79.4 0.92   # X1
+10210 790.4 212.3 135.0 81.0 | 904.4 429.0 74.5 76.6 0.74   # X1

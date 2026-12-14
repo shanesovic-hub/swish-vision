@@ -1,0 +1,17 @@
+# invariant: I2_dribble_carry_no_shot   why: first seen falling through the net
+# seed: 183  (reproduce: ./run.sh repro 183)
+# case: twoball jump+hold_high
+# camera: low pos=(2.98,6.17,0.32) f=1304  rim box: Box(x=632.3, y=303.6, w=90.9, h=54.5)
+# noise: pBase=0.96 pNet=0.22 pRim=0.87 burst=0.004/0.53 jit=0.046/0.027 fps=12.7/12.9 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=4986 arrive=6014 window_end=8463 rimContacts=2 catch=floor
+# event rebound:carry_out tag=1 group=X 12956..19931
+# event hold_high tag=3 group=B 4341..12211
+# fake net_swing tag=2 6516..7839
+# full run: phantom MISS@6097("crossed outside the ring" tag=3 seg=carry) during hold_high (case twoball jump+hold_high)
+# full run: phantom MAKE@7469("first seen falling through the net" tag=3 seg=hold_high) during hold_high (case twoball jump+hold_high)
+# minimal run: phantom MAKE@7469("first seen falling through the net" tag=3 seg=hold_high) during hold_high (case twoball jump+hold_high)
+# full frames: 316, minimal frames: 3 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7301 632.3 303.6 90.9 54.5 | 680.1 334.6 27.5 34.7 0.34   # X2
+7402 632.3 303.6 90.9 54.5 | 694.4 385.0 48.8 51.1 0.85   # B3
+7469 632.3 303.6 90.9 54.5 | 696.6 423.9 47.9 51.7 0.67   # B3

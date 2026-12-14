@@ -1,0 +1,20 @@
+# invariant: I6_no_stale_state   why: crossed outside the ring
+# seed: 144818  (reproduce: ./run.sh repro 144818)
+# case: stale shot_quick>jump gap=464
+# camera: low pos=(-3.62,4.32,0.49) f=1446  rim box: Box(x=1077.1, y=416.5, w=112.5, h=67.5)
+# noise: pBase=0.94 pNet=0.36 pRim=0.86 burst=0.009/0.63 jit=0.030/0.023 fps=15.0/12.4 fp=0.000
+# shot tag=1 group=E jump rim_in truth=MAKE release=3583 arrive=4597 window_end=7217 rimContacts=1 catch=bounce
+# shot tag=2 group=X jump front_rim truth=MISS release=9887 arrive=10723 window_end=13090 rimContacts=1 catch=air
+# event rebound:pass_out tag=1 group=E 6393..7843
+# event rebound:carry_out tag=2 group=X 11287..17157
+# full run: X jump/front_rim truth=MISS: alone=[MISS@11259("crossed outside the ring" tag=2 seg=flight)] with-other=[] (shot_quick>jump gap=464)
+# minimal run: X jump/front_rim truth=MISS: alone=[MISS@11467("crossed outside the ring" tag=2 seg=retrieve)] with-other=[] (shot_quick>jump gap=464)
+# full frames: 270, minimal frames: 7 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7335 1077.1 416.5 112.5 67.5 | 1183.5 792.5 71.5 56.9 0.79   # E1
+7419 1077.1 416.5 112.5 67.5 | 1130.6 707.6 82.8 82.4 0.74   # E1
+7670 1077.1 416.5 112.5 67.5 | 842.5 381.2 94.9 150.8 0.79   # E1
+10674 1077.1 416.5 112.5 67.5 | 1172.0 165.4 67.1 38.9 0.77   # X2
+10758 1077.1 416.5 112.5 67.5 | 1139.0 256.7 59.8 67.4 0.8   # X2
+11091 1077.1 416.5 112.5 67.5 | 1013.4 483.2 52.1 53.2 0.87   # X2
+11467 1077.1 416.5 112.5 67.5 | 853.6 683.6 52.2 52.5 0.93   # X2

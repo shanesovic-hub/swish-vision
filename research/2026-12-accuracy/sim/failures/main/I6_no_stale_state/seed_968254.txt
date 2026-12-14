@@ -1,0 +1,20 @@
+# invariant: I6_no_stale_state   why: vanished over the opening
+# seed: 968254  (reproduce: ./run.sh repro 968254)
+# case: stale shot_cut>bank gap=2743
+# camera: far pos=(-5.34,9.37,1.03) f=1510  rim box: Box(x=969.3, y=261.2, w=68.4, h=41.0)
+# noise: pBase=0.95 pNet=0.38 pRim=0.97 burst=0.014/0.45 jit=0.036/0.022 fps=20.2/14.8 fp=0.017
+# shot tag=1 group=E bank stuck truth=MAKE release=3967 arrive=4528 window_end=6217 rimContacts=21 catch=bounce
+# shot tag=3 group=X bank stuck truth=MISS release=7745 arrive=8388 window_end=12427 rimContacts=18 catch=bounce
+# event rebound:hold_near_rim tag=3 group=X 11955..21595
+# fake net_swing tag=2 7321..8894
+# full run: X bank/stuck truth=MISS: alone=[MAKE@9619("vanished over the opening" tag=3 seg=flight)] with-other=[MAKE@9245("vanished over the opening" tag=3 seg=flight), MISS@10454("came down beside the rim (not seen going up)" tag=3 seg=flight)] (shot_cut>bank gap=2743)
+# minimal run: X bank/stuck truth=MISS: alone=[] with-other=[MAKE@9577("vanished over the opening" tag=3 seg=flight)] (shot_cut>bank gap=2743)
+# full frames: 404, minimal frames: 7 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+8411 969.3 261.2 68.4 41.0 | 1014.2 155.8 34.8 36.8 0.79   # X3
+8452 969.3 261.2 68.4 41.0 | 1015.5 174.0 33.5 38.3 0.82; 1007.8 279.7 18.0 30.2 0.52   # X3,E2
+8743 969.3 261.2 68.4 41.0 | 996.1 256.9 34.9 32.1 0.82   # X3
+8911 969.3 261.2 68.4 41.0 | 1001.6 257.0 34.2 34.1 0.97   # X3
+9203 969.3 261.2 68.4 41.0 | 1005.0 252.7 34.1 35.3 0.78   # X3
+9495 969.3 261.2 68.4 41.0 |    # 
+9577 969.3 261.2 68.4 41.0 |    # 

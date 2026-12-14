@@ -1,0 +1,18 @@
+# invariant: I3_rebound_no_shot   why: vanished into the net
+# seed: 5007191  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5007191)
+# case: stale shot_quick>floater gap=1533
+# camera: side pos=(8.07,2.85,1.29) f=1564  rim box: Box(x=891.9, y=255.8, w=88.8, h=53.3)
+# noise: pBase=0.94 pNet=0.53 pRim=0.91 burst=0.011/0.48 jit=0.048/0.057 fps=23.1/12.3 fp=0.000
+# shot tag=1 group=E layup swish truth=MAKE release=3965 arrive=3966 window_end=6873 rimContacts=0 catch=late
+# shot tag=2 group=X floater swish truth=MAKE release=13338 arrive=13854 window_end=16409 rimContacts=0 catch=late
+# event rebound:pass_out tag=1 group=E 7860..10035
+# event rebound:overhead_out tag=2 group=X 17398..25183
+# full run: phantom MAKE@10575("vanished into the net" tag=1 seg=-) during rebound:pass_out (case stale shot_quick>floater gap=1533)
+# minimal run: phantom MAKE@10575("vanished into the net" tag=1 seg=-) during rebound:pass_out (case stale shot_quick>floater gap=1533)
+# full frames: 429, minimal frames: 5 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9301 891.9 255.8 88.8 53.3 | 978.6 91.4 69.7 64.5 0.92   # E1
+9368 891.9 255.8 88.8 53.3 | 980.4 60.2 71.2 34.4 0.73   # E1
+9937 891.9 255.8 88.8 53.3 | 962.7 150.7 221.4 215.3 0.95   # E1
+9971 891.9 255.8 88.8 53.3 | 945.6 304.7 283.3 277.3 0.91   # E1
+10575 891.9 255.8 88.8 53.3 |    # 

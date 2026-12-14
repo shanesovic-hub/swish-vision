@@ -1,0 +1,16 @@
+# invariant: I4_net_alone_no_shot   why: stayed in the net
+# seed: 5988  (reproduce: ./run.sh repro 5988)
+# case: stale shot_cut>floater gap=766
+# camera: front_diag pos=(4.73,5.62,1.32) f=1316  rim box: Box(x=674.7, y=308.9, w=87.5, h=52.5)
+# noise: pBase=0.95 pNet=0.29 pRim=0.85 burst=0.006/0.42 jit=0.037/0.035 fps=23.5/14.6 fp=0.000
+# shot tag=1 group=E layup rim_in truth=MAKE release=3258 arrive=3259 window_end=5578 rimContacts=1 catch=bounce
+# shot tag=3 group=X floater swish truth=MAKE release=6204 arrive=6639 window_end=9427 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=3 group=X 8889..12819
+# fake net_swing tag=2 4237..5621
+# full run: phantom MAKE@5496("stayed in the net" tag=2 seg=-) during net_swing (case stale shot_cut>floater gap=766)
+# minimal run: phantom MAKE@5596("stayed in the net" tag=2 seg=-) during net_swing (case stale shot_cut>floater gap=766)
+# full frames: 290, minimal frames: 3 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3700 674.7 308.9 87.5 52.5 | 727.2 321.1 34.5 34.1 0.81   # E1
+3732 674.7 308.9 87.5 52.5 | 722.7 325.8 39.3 39.0 0.95   # E1
+5596 674.7 308.9 87.5 52.5 | 688.7 337.4 38.2 26.2 0.41   # E2

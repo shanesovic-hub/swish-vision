@@ -1,0 +1,23 @@
+# invariant: I1_one_result_per_shot   why: vanished over the opening
+# seed: 5008836  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5008836)
+# case: stale shots3>jump gap=3311
+# camera: close pos=(-1.60,4.73,1.51) f=1557  rim box: Box(x=585.8, y=253.9, w=154.6, h=92.8)
+# noise: pBase=0.92 pNet=0.43 pRim=0.89 burst=0.008/0.34 jit=0.046/0.029 fps=24.2/11.0 fp=0.000
+# shot tag=1 group=E jump stuck truth=MISS release=4073 arrive=4770 window_end=12011 rimContacts=53 catch=timeout
+# shot tag=2 group=E layup swish truth=MAKE release=18613 arrive=18656 window_end=21390 rimContacts=0 catch=late
+# shot tag=3 group=E layup_glass bank_in truth=MAKE release=26618 arrive=26619 window_end=29822 rimContacts=2 catch=bounce
+# shot tag=4 group=X jump rim_in truth=MAKE release=36194 arrive=36957 window_end=39332 rimContacts=1 catch=late
+# event rebound:pass_out tag=1 group=E 13073..15633
+# event rebound:pass_out tag=2 group=E 22378..24423
+# event rebound:pass_out tag=3 group=E 29103..31403
+# event rebound:dribble_out tag=4 group=X 40319..44914
+# full run: shot jump/stuck truth=MISS calls=[MAKE@6094("vanished over the opening" tag=1 seg=flight), MAKE@8819("vanished over the opening" tag=1 seg=flight)]
+# minimal run: shot jump/stuck truth=MISS calls=[MAKE@6596("vanished over the opening" tag=1 seg=flight), MAKE@9621("vanished over the opening" tag=1 seg=flight)]
+# full frames: 782, minimal frames: 6 (shrunk in 11 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5164 585.8 253.9 154.6 92.8 | 712.8 238.5 72.7 70.3 0.77   # E1
+5198 585.8 253.9 154.6 92.8 | 708.4 248.7 71.7 74.3 0.93   # E1
+6596 585.8 253.9 154.6 92.8 |    # 
+8918 585.8 253.9 154.6 92.8 | 655.5 224.3 73.4 75.8 0.7   # E1
+8952 585.8 253.9 154.6 92.8 | 664.5 232.4 73.7 74.5 0.7   # E1
+9621 585.8 253.9 154.6 92.8 |    # 

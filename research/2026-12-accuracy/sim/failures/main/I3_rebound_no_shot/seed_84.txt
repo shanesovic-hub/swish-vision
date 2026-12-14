@@ -1,0 +1,14 @@
+# invariant: I3_rebound_no_shot   why: went through the ring
+# seed: 84  (reproduce: ./run.sh repro 84)
+# case: single jump
+# camera: low pos=(6.60,2.34,0.43) f=1425  rim box: Box(x=1133.9, y=337.6, w=92.6, h=55.5)
+# noise: HARD pBase=0.79 pNet=0.26 pRim=0.77 burst=0.018/0.43 jit=0.041/0.038 fps=11.4/10.9 fp=0.008
+# shot tag=1 group=X jump back_rim truth=MISS release=3821 arrive=4854 window_end=7695 rimContacts=1 catch=floor
+# event rebound:hold_near_rim tag=1 group=X 12136..20516
+# full run: phantom MAKE@14529("went through the ring" tag=1 seg=retrieve) during rebound:hold_near_rim (case single jump)
+# minimal run: phantom MAKE@14529("went through the ring" tag=1 seg=retrieve) during rebound:hold_near_rim (case single jump)
+# full frames: 276, minimal frames: 3 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+14328 1133.9 337.6 92.6 55.5 | 1093.6 168.0 52.8 57.5 0.25   # env-2
+14429 1133.9 337.6 92.6 55.5 | 1093.9 166.6 59.1 61.6 0.55   # env-2
+14529 1133.9 337.6 92.6 55.5 | 1271.5 504.4 50.8 58.5 0.8   # X1

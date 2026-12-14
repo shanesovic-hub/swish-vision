@@ -1,0 +1,121 @@
+Picked up JAVA_TOOL_OPTIONS: 
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+basement_2026-10-01             133/145  extra 1 floor ok
+   110616850 manual: wanted MISS, got none
+   110654396 manual: wanted MISS, got none
+   110669821 manual: wanted MISS, got none
+   111134227 auto: wanted MAKE, got MISS (crossed outside the ring)
+   111138824 auto: wanted MAKE, got MISS (came down beside the rim)
+   111192195 auto: wanted none, got MISS (crossed outside the ring)
+   111210418 auto: wanted none, got MISS (came down beside the rim)
+   111227441 auto: wanted none, got MISS (crossed outside the ring)
+   111328118 auto: wanted MISS, got MAKE (went through the ring)
+   111360234 auto: wanted MISS, got MAKE (reappeared under the net)
+   111525341 auto: wanted MISS, got MAKE (vanished over the opening)
+   111617456 auto: wanted MISS, got MAKE (went through the ring)
+outdoor_layups_2026-10-01        63/68   extra 0 floor ok
+   119614351 auto: wanted MISS, got MAKE (came out under the net)
+   119622913 auto: wanted MISS, got MAKE (came out under the net)
+   119648665 auto: wanted MISS, got MAKE (came out under the net)
+   119688243 auto: wanted MISS, got MAKE (came out under the net)
+   119718859 auto: wanted MISS, got MAKE (came out under the net)
+dusk_layups_2026-10-01           84/94   extra 1 floor ok
+   127316550 manual: wanted MISS, got none
+   127366517 auto: wanted MISS, got MAKE (reappeared under the net)
+   127427129 manual: wanted MAKE, got none
+   127516025 auto: wanted MISS, got MAKE (went through the ring)
+   127545106 manual: wanted MISS, got none
+   127668573 manual: wanted MISS, got none
+   127718851 manual: wanted MISS, got none
+   127765748 auto: wanted MISS, got MAKE (went through the ring)
+   127782735 manual: wanted MISS, got none
+   128017139 manual: wanted MAKE, got none
+outdoor_ft_2026-10-02            47/50   extra 0 floor ok
+   201541270 auto: wanted MISS, got MAKE (went through the ring)
+   201889508 manual: wanted MISS, got none
+   201991518 auto: wanted MISS, got MAKE (reappeared under the net)
+night_ft_2026-10-02              91/98   extra 0 floor ok
+   215573472 auto: wanted MISS, got MAKE (went through the ring)
+   215600673 auto: wanted MISS, got MAKE (reappeared under the net)
+   215779351 auto: wanted MISS, got MAKE (went through the ring)
+   215874775 auto: wanted MAKE, got MISS (crossed outside the ring)
+   215893036 auto: wanted MISS, got MAKE (went through the ring)
+   215988094 auto: wanted MISS, got MAKE (went through the ring)
+   216210473 manual: wanted MISS, got none
+basement_mid_2026-10-03          93/104  extra 0 floor ok
+   288347131 auto: wanted MISS, got MAKE (went through the ring)
+   288430851 auto: wanted MAKE, got MISS (crossed outside the ring)
+   288493949 auto: wanted MAKE, got MISS (came down beside the rim)
+   288621178 auto: wanted MISS, got MAKE (reappeared under the net)
+   288628174 manual: wanted MISS, got none
+   288642499 auto: wanted MAKE, got MISS (in front of the rim)
+   288696003 auto: wanted none, got MISS (crossed outside the ring)
+   288752737 manual: wanted MAKE, got none
+   288859211 auto: wanted MISS, got MAKE (went through the ring)
+   288913581 manual: wanted MISS, got none
+   288948194 manual: wanted MISS, got none
+driveway_ft_v2_2026-10-04       137/145  extra 0 floor ok
+   384699783 manual: wanted MISS, got none
+   384791663 manual: wanted MAKE, got none
+   384911156 manual: wanted MAKE, got none
+   385061404 auto: wanted MISS, got MAKE (came out under the net)
+   385073863 manual: wanted MAKE, got none
+   385089455 manual: wanted MISS, got none
+   385474069 manual: wanted MISS, got none
+   385769754 auto: wanted MAKE, got MISS (crossed outside the ring)
+driveway_mixed_2026-10-05        18/19   extra 0 floor ok
+   459551390 auto: wanted MISS, got MAKE (went through the ring)
+driveway_threes_2026-10-05        8/10   extra 0 floor ok
+   460017709 manual: wanted MISS, got none
+   460044061 manual: wanted MISS, got none
+driveway_close_2026-10-06       162/171  extra 0 floor ok
+   555021183 auto: wanted MISS, got MAKE (came out under the net)
+   555153809 auto: wanted MAKE, got MISS (crossed outside the ring)
+   555266012 auto: wanted MISS, got MAKE (came out under the net)
+   555296895 auto: wanted MISS, got MAKE (reappeared under the net)
+   555472896 auto: wanted MISS, got MAKE (came out under the net)
+   555602456 manual: wanted MISS, got none
+   555738646 auto: wanted MISS, got MAKE (came out under the net)
+   555797114 auto: wanted MISS, got MAKE (went through the ring)
+   555848518 auto: wanted MISS, got MAKE (came out under the net)
+driveway_evening_2026-10-09     139/143  extra 0 floor ok
+   815510492 auto: wanted MISS, got MAKE (went through the ring)
+   816276916 auto: wanted MISS, got MAKE (went through the ring)
+   816299969 auto: wanted MISS, got MAKE (came out under the net)
+   816483900 auto: wanted MISS, got MAKE (reappeared under the net)
+driveway_v3_2026-10-13          153/159  extra 0 floor ok
+   1161868064 manual: wanted MISS, got none
+   1162373407 auto: wanted MAKE, got MISS (in front of the rim)
+   1162599511 auto: wanted MAKE, got MISS (crossed outside the ring)
+   1162707095 auto: wanted MISS, got MAKE (vanished over the opening)
+   1162922178 auto: wanted MISS, got MAKE (reappeared under the net)
+   1162965911 auto: wanted MISS, got MAKE (reappeared under the net)
+driveway_nov_2026-11-11_1624     43/43   extra 0 floor ok
+driveway_nov_2026-11-11_1654     95/95   extra 0 floor ok
+driveway_nov_2026-11-11_2007    187/190  extra 0 floor ok
+   618492667 auto: wanted MISS, got MAKE (came out under the net)
+   618926249 auto: wanted MISS, got MAKE (came out under the net)
+   619359030 auto: wanted MISS, got MAKE (went through the ring)
+driveway_nov_2026-11-12_1638    236/243  extra 0 floor ok
+   690204224 auto: wanted MAKE, got MISS (came down beside the rim)
+   690279182 auto: wanted MISS, got MAKE (reappeared under the net)
+   690360403 auto: wanted MISS, got MAKE (came out under the net)
+   690403012 auto: wanted MISS, got MAKE (came out the side of the net)
+   690419337 auto: wanted MAKE, got MISS (came down beside the rim)
+   691362208 auto: wanted MISS, got MAKE (came out under the net)
+   693441372 auto: wanted MISS, got MAKE (came out under the net)
+driveway_nov_2026-11-13_1546    157/161  extra 0 floor ok
+   775239792 auto: wanted MISS, got MAKE (came out under the net)
+   775255916 auto: wanted MISS, got MAKE (came out under the net)
+   775582733 auto: wanted MISS, got MAKE (reappeared under the net)
+   775714226 auto: wanted MAKE, got MISS (crossed outside the ring)
+driveway_two_2026-12-09         181/185  extra 1 floor ok
+   691632950 auto: wanted MISS, got MAKE (vanished over the opening)
+   691969362 auto: wanted MISS, got MAKE (went through the ring)
+   692246940 auto: wanted MAKE, got MISS (crossed outside the ring)
+   692314435 auto: wanted MISS, got MAKE (vanished over the opening)
+gym_test5                        27/30   extra 0 floor ok
+   60560 auto: wanted MISS, got MAKE (reappeared under the net)
+   64597 auto: wanted MISS, got MAKE (reappeared under the net)
+   87487 auto: wanted MISS, got MAKE (reappeared under the net)
+TOTAL official 2054 / copied 2054 of 2153

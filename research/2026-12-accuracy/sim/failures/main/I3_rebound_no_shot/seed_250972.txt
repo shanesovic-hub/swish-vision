@@ -1,0 +1,19 @@
+# invariant: I3_rebound_no_shot   why: one sighting under the net
+# seed: 250972  (reproduce: ./run.sh repro 250972)
+# case: single jump
+# camera: side pos=(-6.69,1.48,1.27) f=1398  rim box: Box(x=1251.1, y=252.7, w=105.8, h=63.5)
+# noise: HARD pBase=0.92 pNet=0.41 pRim=0.60 burst=0.033/0.43 jit=0.032/0.052 fps=21.0/14.5 fp=0.016
+# shot tag=1 group=X jump rim_in truth=MAKE release=4027 arrive=4923 window_end=7432 rimContacts=1 catch=late
+# event rebound:overhead_out tag=1 group=X 8432..16952
+# full run: phantom MAKE@10573("one sighting under the net" tag=1 seg=retrieve) during rebound:overhead_out (case single jump)
+# minimal run: phantom MAKE@9873("one sighting under the net" tag=1 seg=retrieve) during rebound:overhead_out (case single jump)
+# full frames: 317, minimal frames: 8 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+8908 1251.1 252.7 105.8 63.5 | 1330.9 163.9 69.6 73.0 0.28   # env-1
+9241 1251.1 252.7 105.8 63.5 | 1574.6 386.4 78.6 100.2 0.4   # env-1
+9307 1251.1 252.7 105.8 63.5 | 1253.9 624.1 48.5 19.7 0.66   # X1
+9642 1251.1 252.7 105.8 63.5 |    # 
+9873 1251.1 252.7 105.8 63.5 |    # 
+9973 1251.1 252.7 105.8 63.5 |    # 
+10273 1251.1 252.7 105.8 63.5 |    # 
+10573 1251.1 252.7 105.8 63.5 |    # 

@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: dropped outside the net
+# seed: 5204966  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5204966)
+# case: single bank
+# camera: far pos=(-7.02,7.33,1.58) f=1373  rim box: Box(x=721.0, y=318.1, w=69.8, h=41.9)
+# noise: pBase=0.88 pNet=0.37 pRim=0.93 burst=0.005/0.49 jit=0.036/0.058 fps=22.5/11.4 fp=0.000
+# shot tag=1 group=X bank front_rim truth=MISS release=3321 arrive=4249 window_end=6608 rimContacts=1 catch=floor
+# event rebound:pass_out tag=1 group=X 11066..15516
+# full run: phantom MISS@12938("dropped outside the net" tag=1 seg=pass) during rebound:pass_out (case single bank)
+# minimal run: phantom MISS@12938("dropped outside the net" tag=1 seg=pass) during rebound:pass_out (case single bank)
+# full frames: 267, minimal frames: 4 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+12840 721.0 318.1 69.8 41.9 | 695.2 283.3 53.6 57.9 0.7   # X1
+12874 721.0 318.1 69.8 41.9 | 737.5 313.7 55.6 57.8 0.81   # X1
+12906 721.0 318.1 69.8 41.9 | 787.3 342.3 64.3 58.5 0.92   # X1
+12938 721.0 318.1 69.8 41.9 | 830.1 372.1 60.9 61.3 0.89   # X1

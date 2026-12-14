@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: came down beside the rim (not seen going up)
+# seed: 5000823  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000823)
+# case: stale hold_high>bank gap=2271
+# camera: front pos=(0.71,8.31,1.76) f=1454  rim box: Box(x=897.6, y=259.3, w=88.5, h=53.1)
+# noise: pBase=0.96 pNet=0.42 pRim=0.84 burst=0.003/0.50 jit=0.017/0.026 fps=26.3/13.1 fp=0.000
+# shot tag=2 group=X bank bank_in truth=MAKE release=13192 arrive=13913 window_end=16592 rimContacts=0 catch=bounce
+# event hold_high tag=1 group=E 2556..9841
+# event rebound:pass_out tag=2 group=X 16002..20187
+# full run: phantom MISS@6738("came down beside the rim (not seen going up)" tag=1 seg=hold_high) during hold_high (case stale hold_high>bank gap=2271)
+# minimal run: phantom MISS@6805("came down beside the rim (not seen going up)" tag=1 seg=hold_high) during hold_high (case stale hold_high>bank gap=2271)
+# full frames: 396, minimal frames: 3 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6738 897.6 259.3 88.5 53.1 | 990.5 387.9 43.4 43.8 0.89   # E1
+6772 897.6 259.3 88.5 53.1 | 990.2 411.8 44.3 47.5 0.72   # E1
+6805 897.6 259.3 88.5 53.1 | 989.9 438.9 42.4 46.2 0.91   # E1

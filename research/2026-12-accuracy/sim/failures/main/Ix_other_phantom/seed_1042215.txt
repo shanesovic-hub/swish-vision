@@ -1,0 +1,14 @@
+# invariant: Ix_other_phantom   why: in front of the rim
+# seed: 1042215  (reproduce: ./run.sh repro 1042215)
+# case: twoball jump+rest
+# camera: close pos=(1.81,3.73,1.57) f=1448  rim box: Box(x=669.6, y=262.6, w=169.3, h=101.6)
+# noise: pBase=0.87 pNet=0.31 pRim=0.84 burst=0.003/0.46 jit=0.036/0.029 fps=22.0/12.8 fp=0.006
+# shot tag=1 group=X jump front_rim truth=MISS release=3663 arrive=4491 window_end=7128 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 6698..10243
+# event rest tag=2 group=B 500..12935
+# full run: phantom MISS@1499("in front of the rim" tag=2 seg=rest) during rest (case twoball jump+rest)
+# minimal run: phantom MISS@1499("in front of the rim" tag=2 seg=rest) during rest (case twoball jump+rest)
+# full frames: 234, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+1399 669.6 262.6 169.3 101.6 | 706.2 183.4 109.1 129.6 0.32   # env-1
+1499 669.6 262.6 169.3 101.6 | 741.6 1002.5 34.5 24.9 0.65   # B2

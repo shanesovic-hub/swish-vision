@@ -1,0 +1,13 @@
+# invariant: Ix_false_detection_phantom   why: crossed outside the ring
+# seed: 124  (reproduce: ./run.sh repro 124)
+# case: single jump
+# camera: side pos=(-7.51,1.37,1.40) f=1474  rim box: Box(x=1148.0, y=272.0, w=94.8, h=56.9)
+# noise: pBase=0.87 pNet=0.54 pRim=0.96 burst=0.011/0.35 jit=0.040/0.048 fps=26.0/11.7 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=2755 arrive=3550 window_end=6008 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=1 group=X 5245..13125
+# full run: phantom MISS@3633("crossed outside the ring" tag=-2 seg=-) during static_fp (case single jump)
+# minimal run: phantom MISS@3633("crossed outside the ring" tag=-2 seg=-) during static_fp (case single jump)
+# full frames: 234, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3567 1148.0 272.0 94.8 56.9 | 1120.1 180.0 41.9 47.8 0.97   # X1
+3633 1148.0 272.0 94.8 56.9 | 1405.1 379.5 25.2 22.8 0.35   # env-2

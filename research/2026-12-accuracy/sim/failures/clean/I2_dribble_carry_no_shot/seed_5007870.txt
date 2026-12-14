@@ -1,0 +1,16 @@
+# invariant: I2_dribble_carry_no_shot   why: in front of the rim
+# seed: 5007870  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5007870)
+# case: twoball floater+pass
+# camera: low pos=(3.74,4.64,0.60) f=1341  rim box: Box(x=875.6, y=377.1, w=97.0, h=58.2)
+# noise: pBase=0.97 pNet=0.76 pRim=0.87 burst=0.012/0.57 jit=0.047/0.051 fps=14.0/15.3 fp=0.000
+# shot tag=1 group=X floater front_rim truth=MISS release=3776 arrive=4537 window_end=6793 rimContacts=1 catch=air
+# event rebound:carry_out tag=1 group=X 4991..11196
+# event pass tag=2 group=B 3654..7274
+# full run: phantom MISS@4565("in front of the rim" tag=2 seg=pass) during pass (case twoball floater+pass)
+# minimal run: phantom MISS@4565("in front of the rim" tag=2 seg=pass) during pass (case twoball floater+pass)
+# full frames: 231, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3932 875.6 377.1 97.0 58.2 | 1077.2 203.6 64.1 61.0 0.82   # X1
+3999 875.6 377.1 97.0 58.2 | 1060.7 169.1 56.9 50.3 0.85   # X1
+4433 875.6 377.1 97.0 58.2 | 936.1 378.9 128.1 128.1 0.78   # B2
+4565 875.6 377.1 97.0 58.2 | 827.8 457.3 108.9 116.1 0.81   # B2

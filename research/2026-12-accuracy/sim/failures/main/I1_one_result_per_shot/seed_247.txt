@@ -1,0 +1,18 @@
+# invariant: I1_one_result_per_shot   why: crossed outside the ring
+# seed: 247  (reproduce: ./run.sh repro 247)
+# case: stale lift_walk>jump gap=2777
+# camera: front_diag pos=(6.11,6.36,1.46) f=1470  rim box: Box(x=713.7, y=270.8, w=81.4, h=48.8)
+# noise: pBase=0.87 pNet=0.71 pRim=0.94 burst=0.011/0.49 jit=0.040/0.031 fps=25.2/10.5 fp=0.000
+# shot tag=2 group=X jump rim_in truth=MAKE release=15112 arrive=16102 window_end=18714 rimContacts=1 catch=bounce
+# event lift_walk tag=1 group=E 2050..10095
+# event rebound:dribble_out tag=2 group=X 18132..23877
+# fake net_swing tag=3 16601..17284
+# full run: shot jump/rim_in truth=MAKE calls=[MISS@16470("came down beside the rim" tag=2 seg=flight), MISS@18008("crossed outside the ring" tag=2 seg=loose)]
+# minimal run: shot jump/rim_in truth=MAKE calls=[MISS@16503("stayed beside the net after a gap" tag=2 seg=flight), MISS@18008("crossed outside the ring" tag=2 seg=loose)]
+# full frames: 317, minimal frames: 5 (shrunk in 25 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+15806 713.7 270.8 81.4 48.8 | 686.7 136.2 47.6 46.9 0.41   # env-2
+16470 713.7 270.8 81.4 48.8 | 719.1 336.5 38.1 22.3 0.7   # X2
+16503 713.7 270.8 81.4 48.8 | 715.8 346.8 39.5 19.0 0.67   # X2
+17909 713.7 270.8 81.4 48.8 | 685.2 134.2 46.2 53.3 0.4   # env-2
+18008 713.7 270.8 81.4 48.8 | 813.2 552.4 41.9 21.2 0.63   # X2

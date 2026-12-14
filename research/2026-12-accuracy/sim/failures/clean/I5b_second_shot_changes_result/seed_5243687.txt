@@ -1,0 +1,16 @@
+# invariant: I5b_second_shot_changes_result   why: vanished into the net
+# seed: 5243687  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5243687)
+# case: twoball layup+other_shot
+# camera: far pos=(-3.06,10.16,1.73) f=1581  rim box: Box(x=1102.6, y=399.0, w=74.8, h=44.9)
+# noise: pBase=0.89 pNet=0.69 pRim=0.94 burst=0.011/0.44 jit=0.049/0.047 fps=25.6/12.8 fp=0.000
+# shot tag=1 group=X layup swish truth=MAKE release=3338 arrive=3339 window_end=6185 rimContacts=0 catch=late
+# shot tag=2 group=B bank front_rim truth=MISS release=3838 arrive=4413 window_end=6938 rimContacts=1 catch=air
+# event rebound:pass_out tag=1 group=X 7173..10978
+# event rebound:carry_out tag=2 group=B 5138..10288
+# full run: X layup/swish truth=MAKE: alone=[MAKE@4543("vanished into the net" tag=1 seg=loose)] with-other=[] (layup+other_shot)
+# minimal run: X layup/swish truth=MAKE: alone=[MAKE@4793("vanished into the net" tag=1 seg=loose)] with-other=[] (layup+other_shot)
+# full frames: 206, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3894 1102.6 399.0 74.8 44.9 | 1140.9 400.8 35.0 36.7 0.82   # X1
+3935 1102.6 399.0 74.8 44.9 | 1136.1 417.5 34.6 35.0 0.85   # X1
+4793 1102.6 399.0 74.8 44.9 | 1089.2 375.5 35.2 34.0 0.81   # B2

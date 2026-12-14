@@ -1,0 +1,17 @@
+# invariant: I1_one_result_per_shot   why: came out under the net
+# seed: 9363  (reproduce: ./run.sh repro 9363)
+# case: single three
+# camera: side pos=(5.86,0.36,1.12) f=1396  rim box: Box(x=831.2, y=226.4, w=111.9, h=67.1)
+# noise: pBase=0.95 pNet=0.51 pRim=0.94 burst=0.005/0.37 jit=0.024/0.033 fps=26.7/13.9 fp=0.013
+# shot tag=1 group=X three swish truth=MAKE release=2813 arrive=3969 window_end=6235 rimContacts=0 catch=floor
+# event rebound:pass_out tag=1 group=X 9643..13218
+# fake net_swing tag=2 4319..6599
+# full run: shot three/swish truth=MAKE calls=[MISS@2666("crossed outside the ring" tag=1 seg=lift), MAKE@4230("came out under the net" tag=1 seg=flight)]
+# minimal run: shot three/swish truth=MAKE calls=[MISS@2699("crossed outside the ring" tag=1 seg=lift), MAKE@4464("came out under the net" tag=1 seg=loose)]
+# full frames: 285, minimal frames: 5 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2599 831.2 226.4 111.9 67.1 | 915.4 234.3 54.1 45.1 0.3   # env-1
+2699 831.2 226.4 111.9 67.1 | 1023.7 619.9 26.8 27.6 0.74   # X1
+4097 831.2 226.4 111.9 67.1 | 909.5 240.2 54.7 56.3 0.81   # X1
+4131 831.2 226.4 111.9 67.1 | 903.4 270.4 42.5 35.8 0.71   # X1
+4464 831.2 226.4 111.9 67.1 | 873.1 562.6 63.2 70.0 0.9   # X1

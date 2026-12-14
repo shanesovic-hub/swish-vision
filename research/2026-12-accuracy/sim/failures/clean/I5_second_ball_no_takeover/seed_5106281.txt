@@ -1,0 +1,18 @@
+# invariant: I5_second_ball_no_takeover   why: bounced off the rim
+# seed: 5106281  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5106281)
+# case: twoball jump+pass
+# camera: front pos=(2.51,8.51,1.62) f=1477  rim box: Box(x=968.4, y=369.1, w=79.1, h=47.5)
+# noise: pBase=0.93 pNet=0.56 pRim=0.94 burst=0.003/0.30 jit=0.050/0.035 fps=26.8/15.3 fp=0.000
+# shot tag=1 group=X jump front_rim truth=MISS release=3517 arrive=4288 window_end=6618 rimContacts=1 catch=air
+# event rebound:dribble_out tag=1 group=X 4817..10182
+# event pass tag=2 group=B 3216..7216
+# full run: X jump/front_rim truth=MISS: alone=[MISS@4860("bounced off the rim" tag=1 seg=retrieve)] with-other=[] (jump+pass)
+# minimal run: X jump/front_rim truth=MISS: alone=[MISS@4860("bounced off the rim" tag=1 seg=retrieve)] with-other=[] (jump+pass)
+# full frames: 256, minimal frames: 6 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4165 968.4 369.1 79.1 47.5 | 992.3 488.4 53.9 54.7 0.75   # B2
+4198 968.4 369.1 79.1 47.5 | 1227.5 252.0 33.1 41.8 0.64   # X1
+4462 968.4 369.1 79.1 47.5 | 971.5 355.7 43.6 39.9 0.72   # X1
+4693 968.4 369.1 79.1 47.5 | 845.0 378.5 43.7 44.5 0.74   # X1
+4826 968.4 369.1 79.1 47.5 | 790.6 424.6 41.1 43.3 0.82   # X1
+4860 968.4 369.1 79.1 47.5 | 792.7 439.8 44.1 46.2 0.89   # X1

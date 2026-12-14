@@ -1,0 +1,28 @@
+# invariant: I1_one_result_per_shot   why: vanished over the opening
+# seed: 5281494  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5281494)
+# case: single ft
+# camera: front_diag pos=(-5.76,2.70,1.29) f=1358  rim box: Box(x=862.9, y=314.1, w=107.7, h=64.6)
+# noise: pBase=0.95 pNet=0.27 pRim=0.90 burst=0.008/0.34 jit=0.028/0.048 fps=29.7/11.5 fp=0.000
+# shot tag=1 group=X ft stuck truth=MISS release=3787 arrive=4698 window_end=10948 rimContacts=34 catch=bounce
+# event rebound:pass_out tag=1 group=X 10437..14102
+# full run: shot ft/stuck truth=MISS calls=[MAKE@6270("vanished over the opening" tag=1 seg=flight), MAKE@8295("vanished over the opening" tag=1 seg=flight)]
+# minimal run: shot ft/stuck truth=MISS calls=[MAKE@5598("vanished over the opening" tag=1 seg=flight), MAKE@8796("vanished over the opening" tag=1 seg=flight)]
+# full frames: 275, minimal frames: 17 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4801 862.9 314.1 107.7 64.6 | 865.5 257.1 48.6 52.4 0.74   # X1
+4866 862.9 314.1 107.7 64.6 | 906.6 286.5 59.0 57.6 0.8   # X1
+5298 862.9 314.1 107.7 64.6 |    # 
+5598 862.9 314.1 107.7 64.6 |    # 
+5700 862.9 314.1 107.7 64.6 |    # 
+5968 862.9 314.1 107.7 64.6 |    # 
+6101 862.9 314.1 107.7 64.6 |    # 
+6370 862.9 314.1 107.7 64.6 |    # 
+7591 862.9 314.1 107.7 64.6 | 877.5 300.3 49.9 48.8 0.85   # X1
+7625 862.9 314.1 107.7 64.6 | 874.1 305.9 51.9 48.1 0.78   # X1
+7724 862.9 314.1 107.7 64.6 |    # 
+7993 862.9 314.1 107.7 64.6 |    # 
+8060 862.9 314.1 107.7 64.6 | 872.8 298.2 49.0 52.5 0.79   # X1
+8093 862.9 314.1 107.7 64.6 | 871.7 299.8 49.1 46.0 0.95   # X1
+8361 862.9 314.1 107.7 64.6 |    # 
+8562 862.9 314.1 107.7 64.6 |    # 
+8796 862.9 314.1 107.7 64.6 |    # 

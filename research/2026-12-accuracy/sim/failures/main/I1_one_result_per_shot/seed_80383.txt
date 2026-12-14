@@ -1,0 +1,21 @@
+# invariant: I1_one_result_per_shot   why: lost beside the rim
+# seed: 80383  (reproduce: ./run.sh repro 80383)
+# case: twoball bank+other_shot
+# camera: side pos=(7.60,2.30,1.08) f=1508  rim box: Box(x=724.7, y=188.3, w=93.6, h=56.2)
+# noise: pBase=0.91 pNet=0.55 pRim=0.86 burst=0.004/0.63 jit=0.016/0.022 fps=28.1/12.6 fp=0.012
+# shot tag=1 group=X bank bank_in truth=MAKE release=2487 arrive=3099 window_end=5795 rimContacts=0 catch=bounce
+# shot tag=2 group=B jump back_rim truth=MISS release=3499 arrive=4544 window_end=7187 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 5037..12092
+# event rebound:carry_out tag=2 group=B 6629..10434
+# full run: shot jump/back_rim truth=MISS calls=[MISS@3570("fell past the net" tag=2 seg=flight), MISS@6106("lost beside the rim" tag=2 seg=loose)]
+# minimal run: shot jump/back_rim truth=MISS calls=[MISS@3570("fell past the net" tag=2 seg=flight), MISS@6040("lost beside the rim" tag=2 seg=loose)]
+# full frames: 256, minimal frames: 8 (shrunk in 10 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3404 724.7 188.3 93.6 56.2 | 766.0 193.5 47.3 48.7 0.86   # X1
+3504 724.7 188.3 93.6 56.2 | 799.7 245.4 32.8 37.2 0.71   # X1
+3570 724.7 188.3 93.6 56.2 | 1009.3 348.7 29.7 31.6 0.84   # B2
+4802 724.7 188.3 93.6 56.2 | 803.0 158.0 46.3 48.2 0.79   # B2
+4835 724.7 188.3 93.6 56.2 | 821.4 152.8 47.2 45.9 0.7   # B2
+5070 724.7 188.3 93.6 56.2 | 970.6 180.9 52.1 49.8 0.9   # B2
+5104 724.7 188.3 93.6 56.2 | 992.7 195.6 53.0 52.4 0.71   # B2
+6040 724.7 188.3 93.6 56.2 |    # 

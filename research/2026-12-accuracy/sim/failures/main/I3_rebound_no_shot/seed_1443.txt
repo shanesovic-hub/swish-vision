@@ -1,0 +1,14 @@
+# invariant: I3_rebound_no_shot   why: reappeared under the net
+# seed: 1443  (reproduce: ./run.sh repro 1443)
+# case: single layup
+# camera: close pos=(-3.52,1.83,1.42) f=1530  rim box: Box(x=581.5, y=262.3, w=189.6, h=113.8)
+# noise: pBase=0.87 pNet=0.66 pRim=0.85 burst=0.014/0.36 jit=0.036/0.032 fps=28.5/12.4 fp=0.004
+# shot tag=1 group=X layup rim_in truth=MAKE release=4262 arrive=4360 window_end=7140 rimContacts=1 catch=floor
+# event rebound:hold_near_rim tag=1 group=X 11632..21902
+# full run: phantom MAKE@14574("reappeared under the net" tag=1 seg=retrieve) during rebound:hold_near_rim (case single layup)
+# minimal run: phantom MAKE@14775("reappeared under the net" tag=1 seg=retrieve) during rebound:hold_near_rim (case single layup)
+# full frames: 396, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+14077 581.5 262.3 189.6 113.8 | 170.7 219.8 54.4 69.4 0.3   # env-1
+14742 581.5 262.3 189.6 113.8 | 634.8 953.2 93.1 104.0 0.66   # X1
+14775 581.5 262.3 189.6 113.8 | 640.0 970.3 100.5 96.8 0.84   # X1

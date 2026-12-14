@@ -1,0 +1,14 @@
+# invariant: I5_second_ball_no_takeover   why: in front of the rim
+# seed: 2962  (reproduce: ./run.sh repro 2962)
+# case: twoball floater+loose_bounce
+# camera: far pos=(6.34,8.18,1.27) f=1517  rim box: Box(x=1052.1, y=269.1, w=71.5, h=42.9)
+# noise: pBase=0.89 pNet=0.66 pRim=0.92 burst=0.007/0.66 jit=0.032/0.053 fps=25.7/13.5 fp=0.000
+# shot tag=1 group=X floater rim_in truth=MAKE release=2365 arrive=2895 window_end=5846 rimContacts=2 catch=bounce
+# event rebound:pass_out tag=1 group=X 5350..9450
+# event loose_bounce tag=2 group=B 2203..10103
+# full run: X floater/rim_in truth=MAKE: alone=[MAKE@3796("came out under the net" tag=1 seg=flight)] with-other=[MISS@2501("in front of the rim" tag=2 seg=loose)] (floater+loose_bounce)
+# minimal run: X floater/rim_in truth=MAKE: alone=[] with-other=[MISS@2543("in front of the rim" tag=2 seg=loose)] (floater+loose_bounce)
+# full frames: 222, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2417 1052.1 269.1 71.5 42.9 | 1080.8 275.3 48.8 57.0 0.96   # B2
+2543 1052.1 269.1 71.5 42.9 | 1143.0 362.1 49.8 52.2 0.86   # B2

@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: fell past the net
+# seed: 39583  (reproduce: ./run.sh repro 39583)
+# case: twoball jump+loose_bounce
+# camera: front_diag pos=(5.29,4.16,1.06) f=1582  rim box: Box(x=908.9, y=372.9, w=108.0, h=64.8)
+# noise: pBase=0.88 pNet=0.34 pRim=0.90 burst=0.011/0.57 jit=0.032/0.043 fps=21.0/11.4 fp=0.017
+# shot tag=1 group=X jump rim_in truth=MAKE release=4252 arrive=5153 window_end=7550 rimContacts=1 catch=late
+# event rebound:dribble_out tag=1 group=X 8542..13537
+# event loose_bounce tag=2 group=B 4284..12184
+# full run: phantom MISS@5499("fell past the net" tag=2 seg=loose) during loose_bounce (case twoball jump+loose_bounce)
+# minimal run: phantom MISS@5499("fell past the net" tag=2 seg=loose) during loose_bounce (case twoball jump+loose_bounce)
+# full frames: 220, minimal frames: 4 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5291 908.9 372.9 108.0 64.8 | 982.6 362.9 58.3 55.9 0.75   # X1
+5374 908.9 372.9 108.0 64.8 | 941.9 414.5 44.3 37.1 0.73   # X1
+5457 908.9 372.9 108.0 64.8 | 929.9 480.4 50.3 23.4 0.58   # X1
+5499 908.9 372.9 108.0 64.8 | 1001.2 633.7 72.5 71.5 0.84   # B2

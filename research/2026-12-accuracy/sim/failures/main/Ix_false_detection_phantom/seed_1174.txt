@@ -1,0 +1,19 @@
+# invariant: Ix_false_detection_phantom   why: came out the side of the net
+# seed: 1174  (reproduce: ./run.sh repro 1174)
+# case: stale floor_rest>floater gap=4656
+# camera: far pos=(7.91,10.11,1.50) f=1582  rim box: Box(x=836.1, y=294.9, w=62.0, h=37.2)
+# noise: HARD pBase=0.84 pNet=0.42 pRim=0.62 burst=0.020/0.32 jit=0.038/0.025 fps=12.8/15.8 fp=0.000
+# shot tag=2 group=X floater swish truth=MAKE release=24402 arrive=25135 window_end=27709 rimContacts=0 catch=floor
+# event floor_rest tag=1 group=E 2521..17901
+# event rebound:dribble_out tag=2 group=X 32207..37127
+# fake net_swing tag=3 25779..27370
+# full run: phantom MAKE@26272("came out the side of the net" tag=-2 seg=-) during static_fp (case stale floor_rest>floater gap=4656)
+# minimal run: phantom MAKE@26272("came out the side of the net" tag=-2 seg=-) during static_fp (case stale floor_rest>floater gap=4656)
+# full frames: 637, minimal frames: 6 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+25003 836.1 294.9 62.0 37.2 | 915.5 156.2 31.6 20.4 0.71   # X2
+25136 836.1 294.9 62.0 37.2 | 897.3 183.8 31.7 33.2 0.86   # X2
+25837 836.1 294.9 62.0 37.2 | 871.7 316.7 34.4 12.8 0.4   # X3
+25938 836.1 294.9 62.0 37.2 | 879.4 322.4 36.0 11.8 0.47   # X3
+26173 836.1 294.9 62.0 37.2 | 905.3 349.2 21.6 20.7 0.34   # env-2
+26272 836.1 294.9 62.0 37.2 | 905.2 350.4 22.9 20.6 0.36   # env-2

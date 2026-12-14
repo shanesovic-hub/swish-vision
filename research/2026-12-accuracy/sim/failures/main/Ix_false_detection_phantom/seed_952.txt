@@ -1,0 +1,16 @@
+# invariant: Ix_false_detection_phantom   why: lost beside the rim
+# seed: 952  (reproduce: ./run.sh repro 952)
+# case: stale toss>jump gap=2266
+# camera: far pos=(-10.55,5.08,1.21) f=1397  rim box: Box(x=1070.1, y=261.9, w=57.8, h=34.7)
+# noise: HARD pBase=0.85 pNet=0.46 pRim=0.66 burst=0.034/0.66 jit=0.040/0.024 fps=27.9/11.3 fp=0.014
+# shot tag=2 group=X jump front_rim truth=MISS release=10036 arrive=10825 window_end=13575 rimContacts=1 catch=floor
+# event toss tag=1 group=E 1910..5920
+# event rebound:carry_out tag=2 group=X 18016..36506
+# full run: phantom MISS@13373("lost beside the rim" tag=-1 seg=-) during random_fp (case stale toss>jump gap=2266)
+# minimal run: phantom MISS@13472("lost beside the rim" tag=-1 seg=-) during random_fp (case stale toss>jump gap=2266)
+# full frames: 463, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+11339 1070.1 261.9 57.8 34.7 | 1212.6 210.7 33.7 32.9 0.83   # X2
+11405 1070.1 261.9 57.8 34.7 | 1239.9 218.7 36.5 33.0 0.69   # X2
+12374 1070.1 261.9 57.8 34.7 | 1203.8 260.9 36.9 36.7 0.42   # env-1
+13472 1070.1 261.9 57.8 34.7 |    # 

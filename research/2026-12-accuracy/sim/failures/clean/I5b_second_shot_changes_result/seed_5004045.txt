@@ -1,0 +1,16 @@
+# invariant: I5b_second_shot_changes_result   why: lost beside the rim
+# seed: 5004045  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5004045)
+# case: twoball ft+other_shot
+# camera: close pos=(0.17,4.02,1.02) f=1532  rim box: Box(x=849.5, y=348.1, w=165.0, h=99.0)
+# noise: pBase=0.95 pNet=0.29 pRim=0.99 burst=0.004/0.54 jit=0.026/0.037 fps=20.0/15.3 fp=0.000
+# shot tag=1 group=X ft front_rim truth=MISS release=3618 arrive=4665 window_end=7288 rimContacts=1 catch=bounce
+# shot tag=2 group=B layup_glass bank_in truth=MAKE release=4686 arrive=4687 window_end=9421 rimContacts=15 catch=bounce
+# event rebound:carry_out tag=1 group=X 6708..13653
+# event rebound:overhead_out tag=2 group=B 8746..18461
+# full run: X ft/front_rim truth=MISS: alone=[MISS@6160("lost beside the rim" tag=1 seg=loose)] with-other=[] (ft+other_shot)
+# minimal run: X ft/front_rim truth=MISS: alone=[MISS@6426("lost beside the rim" tag=1 seg=loose)] with-other=[] (ft+other_shot)
+# full frames: 376, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4961 849.5 348.1 165.0 99.0 | 786.7 338.4 81.6 77.6 0.82   # X1
+5028 849.5 348.1 165.0 99.0 | 708.3 354.7 79.3 78.8 0.72   # X1
+6426 849.5 348.1 165.0 99.0 | 925.6 369.3 82.4 76.5 0.92   # B2

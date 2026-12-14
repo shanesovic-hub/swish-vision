@@ -1,0 +1,16 @@
+# invariant: Ix_other_phantom   why: came out under the net
+# seed: 1487504  (reproduce: ./run.sh repro 1487504)
+# case: twoball jump+rest
+# camera: close pos=(-2.22,4.33,1.27) f=1326  rim box: Box(x=582.7, y=190.5, w=137.6, h=82.5)
+# noise: pBase=0.90 pNet=0.64 pRim=0.85 burst=0.012/0.32 jit=0.018/0.024 fps=27.0/15.3 fp=0.017
+# shot tag=1 group=X jump rim_in truth=MAKE release=3777 arrive=4619 window_end=7048 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 11402..16017
+# event rest tag=3 group=B 1334..11364
+# fake net_swing tag=2 5177..6174
+# full run: phantom MAKE@4892("came out under the net" tag=3 seg=rest) during rest (case twoball jump+rest)
+# minimal run: phantom MAKE@4924("came out under the net" tag=3 seg=rest) during rest (case twoball jump+rest)
+# full frames: 301, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4791 582.7 190.5 137.6 82.5 | 666.8 183.3 65.7 70.3 0.85   # X1
+4825 582.7 190.5 137.6 82.5 | 686.2 228.0 45.3 43.9 0.65   # X1
+4924 582.7 190.5 137.6 82.5 | 650.9 817.9 26.6 14.2 0.59   # B3

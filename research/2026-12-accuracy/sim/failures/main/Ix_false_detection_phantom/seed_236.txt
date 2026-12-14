@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: crossed outside the ring
+# seed: 236  (reproduce: ./run.sh repro 236)
+# case: stale dribble_under>jump gap=1004
+# camera: low pos=(-4.34,4.22,0.59) f=1538  rim box: Box(x=559.2, y=322.6, w=114.2, h=68.5)
+# noise: pBase=0.86 pNet=0.62 pRim=0.93 burst=0.010/0.49 jit=0.050/0.022 fps=16.0/13.3 fp=0.006
+# shot tag=2 group=X jump front_rim truth=MISS release=17890 arrive=18875 window_end=21143 rimContacts=1 catch=air
+# event dribble_under tag=1 group=E 2216..15836
+# event rebound:carry_out tag=2 group=X 19340..25010
+# full run: phantom MISS@18983("crossed outside the ring" tag=-2 seg=-) during static_fp (case stale dribble_under>jump gap=1004)
+# minimal run: phantom MISS@18983("crossed outside the ring" tag=-2 seg=-) during static_fp (case stale dribble_under>jump gap=1004)
+# full frames: 391, minimal frames: 2 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+18848 559.2 322.6 114.2 68.5 | 521.0 93.3 69.6 74.7 0.68   # X2
+18983 559.2 322.6 114.2 68.5 | 516.0 664.4 45.5 44.7 0.25   # env-2

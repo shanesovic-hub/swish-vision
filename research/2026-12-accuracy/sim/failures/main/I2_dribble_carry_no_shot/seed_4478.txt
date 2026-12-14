@@ -1,0 +1,13 @@
+# invariant: I2_dribble_carry_no_shot   why: reappeared under the net
+# seed: 4478  (reproduce: ./run.sh repro 4478)
+# case: nonshot hold_high
+# camera: low pos=(4.33,0.82,0.35) f=1526  rim box: Box(x=1200.0, y=193.6, w=146.1, h=87.7)
+# noise: HARD pBase=0.86 pNet=0.31 pRim=0.72 burst=0.038/0.63 jit=0.015/0.033 fps=29.3/11.0 fp=0.012
+# event hold_high tag=1 group=E 2272..9922
+# full run: phantom MAKE@6632("reappeared under the net" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# minimal run: phantom MAKE@6764("reappeared under the net" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# full frames: 207, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5794 1200.0 193.6 146.1 87.7 | 1051.4 198.2 88.0 101.4 0.35   # env-1
+6731 1200.0 193.6 146.1 87.7 | 1305.6 479.0 81.0 95.8 0.87   # E1
+6764 1200.0 193.6 146.1 87.7 | 1310.7 537.2 86.9 90.0 0.72   # E1

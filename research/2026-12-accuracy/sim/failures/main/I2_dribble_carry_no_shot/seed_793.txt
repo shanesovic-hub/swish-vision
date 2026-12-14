@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: came down beside the rim (not seen going up)
+# seed: 793  (reproduce: ./run.sh repro 793)
+# case: twoball jump+dribble_under
+# camera: close pos=(1.02,4.09,1.27) f=1397  rim box: Box(x=1126.3, y=409.2, w=156.6, h=94.0)
+# noise: pBase=0.91 pNet=0.35 pRim=0.95 burst=0.012/0.62 jit=0.043/0.059 fps=28.1/13.7 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=2138 arrive=3024 window_end=5441 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=1 group=X 4903..10278
+# event dribble_under tag=2 group=B 2033..19268
+# full run: phantom MISS@9719("came down beside the rim (not seen going up)" tag=2 seg=dribble) during dribble_under (case twoball jump+dribble_under)
+# minimal run: phantom MISS@9652("came down beside the rim (not seen going up)" tag=2 seg=dribble) during dribble_under (case twoball jump+dribble_under)
+# full frames: 418, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9587 1126.3 409.2 156.6 94.0 | 1346.6 566.6 96.9 100.5 0.71   # B2
+9620 1126.3 409.2 156.6 94.0 | 1361.8 588.4 96.0 99.4 0.75   # B2
+9652 1126.3 409.2 156.6 94.0 | 1360.6 633.5 105.7 109.8 0.83   # B2

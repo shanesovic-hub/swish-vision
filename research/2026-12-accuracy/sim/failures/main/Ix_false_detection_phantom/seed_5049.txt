@@ -1,0 +1,17 @@
+# invariant: Ix_false_detection_phantom   why: one sighting under the net
+# seed: 5049  (reproduce: ./run.sh repro 5049)
+# case: stale shot_cut>jump gap=1936
+# camera: close pos=(3.12,2.88,1.27) f=1376  rim box: Box(x=1236.8, y=301.7, w=155.0, h=93.0)
+# noise: HARD pBase=0.84 pNet=0.36 pRim=0.62 burst=0.015/0.46 jit=0.032/0.047 fps=28.7/15.3 fp=0.017
+# shot tag=1 group=E jump rim_in truth=MAKE release=2922 arrive=3827 window_end=5962 rimContacts=3 catch=late
+# shot tag=2 group=X jump back_rim truth=MISS release=6773 arrive=7431 window_end=10344 rimContacts=2 catch=bounce
+# event rebound:dribble_out tag=2 group=X 9778..14383
+# full run: phantom MAKE@5762("one sighting under the net" tag=-2 seg=-) during static_fp (case stale shot_cut>jump gap=1936)
+# full run: phantom MAKE@7877("went through the ring" tag=-2 seg=-) during static_fp (case stale shot_cut>jump gap=1936)
+# minimal run: phantom MAKE@4897("one sighting under the net" tag=-2 seg=-) during static_fp (case stale shot_cut>jump gap=1936)
+# full frames: 332, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3996 1236.8 301.7 155.0 93.0 | 1340.8 295.0 72.4 79.1 0.87   # E1
+4029 1236.8 301.7 155.0 93.0 | 1312.4 309.7 78.8 77.4 0.92   # E1
+4330 1236.8 301.7 155.0 93.0 | 1340.1 723.2 49.8 51.1 0.51   # env-2
+4897 1236.8 301.7 155.0 93.0 |    # 

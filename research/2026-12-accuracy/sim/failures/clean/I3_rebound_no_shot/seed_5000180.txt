@@ -1,0 +1,18 @@
+# invariant: I3_rebound_no_shot   why: lost beside the rim
+# seed: 5000180  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000180)
+# case: stale shot_quick>three gap=1065
+# camera: front pos=(-0.73,6.69,1.53) f=1549  rim box: Box(x=645.6, y=385.1, w=107.2, h=64.3)
+# noise: pBase=0.89 pNet=0.51 pRim=0.97 burst=0.008/0.33 jit=0.016/0.022 fps=21.8/12.4 fp=0.000
+# shot tag=1 group=E ft swish truth=MAKE release=3761 arrive=4676 window_end=6999 rimContacts=0 catch=bounce
+# shot tag=2 group=X three swish truth=MAKE release=10116 arrive=11209 window_end=13468 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=E 6326..8051
+# event rebound:pass_out tag=2 group=X 12831..17326
+# full run: phantom MISS@15680("lost beside the rim" tag=2 seg=retrieve) during rebound:pass_out (case stale shot_quick>three gap=1065)
+# minimal run: phantom MISS@16264("lost beside the rim" tag=2 seg=retrieve) during rebound:pass_out (case stale shot_quick>three gap=1065)
+# full frames: 314, minimal frames: 5 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+14433 645.6 385.1 107.2 64.3 | 667.5 389.9 82.6 84.6 0.91   # X2
+14475 645.6 385.1 107.2 64.3 | 691.3 375.8 90.0 84.6 0.96   # X2
+14723 645.6 385.1 107.2 64.3 | 928.3 409.8 133.7 131.9 0.88   # X2
+14766 645.6 385.1 107.2 64.3 | 969.6 445.5 100.9 149.9 0.7   # X2
+16264 645.6 385.1 107.2 64.3 |    # 

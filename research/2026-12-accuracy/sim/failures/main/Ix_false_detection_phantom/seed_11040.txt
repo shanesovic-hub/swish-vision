@@ -1,0 +1,15 @@
+# invariant: Ix_false_detection_phantom   why: dropped outside the net
+# seed: 11040  (reproduce: ./run.sh repro 11040)
+# case: single floater
+# camera: close pos=(-2.80,3.83,1.01) f=1392  rim box: Box(x=785.5, y=351.1, w=134.9, h=80.9)
+# noise: pBase=0.94 pNet=0.58 pRim=0.88 burst=0.014/0.42 jit=0.022/0.042 fps=14.6/10.5 fp=0.000
+# shot tag=1 group=X floater rim_in truth=MAKE release=3639 arrive=4044 window_end=6785 rimContacts=1 catch=floor
+# event rebound:carry_out tag=1 group=X 11259..17729
+# fake net_swing tag=2 4909..5939
+# full run: phantom MISS@4750("dropped outside the net" tag=-2 seg=-) during static_fp (case single floater)
+# minimal run: phantom MISS@4750("dropped outside the net" tag=-2 seg=-) during static_fp (case single floater)
+# full frames: 245, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4542 785.5 351.1 134.9 80.9 | 863.8 359.7 59.7 65.5 0.84   # X1
+4625 785.5 351.1 134.9 80.9 | 845.9 377.6 44.8 59.2 0.79   # X1
+4750 785.5 351.1 134.9 80.9 | 990.4 488.0 34.6 30.4 0.46   # env-2

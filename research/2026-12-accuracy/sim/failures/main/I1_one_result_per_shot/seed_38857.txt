@@ -1,0 +1,23 @@
+# invariant: I1_one_result_per_shot   why: stayed beside the net after a gap
+# seed: 38857  (reproduce: ./run.sh repro 38857)
+# case: stale shots3>layup gap=2449
+# camera: close pos=(3.62,2.66,1.45) f=1525  rim box: Box(x=540.8, y=251.4, w=166.4, h=99.8)
+# noise: pBase=0.86 pNet=0.42 pRim=0.87 burst=0.013/0.44 jit=0.049/0.027 fps=28.2/14.6 fp=0.000
+# shot tag=1 group=E bank front_rim truth=MISS release=4234 arrive=4808 window_end=8084 rimContacts=9 catch=bounce
+# shot tag=2 group=E three airball_near truth=MISS release=11480 arrive=12605 window_end=14696 rimContacts=0 catch=bounce
+# shot tag=3 group=E jump front_rim truth=MISS release=17718 arrive=18534 window_end=21318 rimContacts=2 catch=bounce
+# shot tag=4 group=X layup swish truth=MAKE release=26647 arrive=26648 window_end=29533 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=E 7609..9564
+# event rebound:pass_out tag=2 group=E 14485..15840
+# event rebound:pass_out tag=3 group=E 20933..22708
+# event rebound:dribble_out tag=4 group=X 29022..34692
+# full run: shot three/airball_near truth=MISS calls=[MAKE@12792("came out under the net" tag=2 seg=flight), MISS@14314("stayed beside the net after a gap" tag=2 seg=loose)]
+# minimal run: shot three/airball_near truth=MISS calls=[MAKE@12792("came out under the net" tag=2 seg=flight), MISS@14314("stayed beside the net after a gap" tag=2 seg=loose)]
+# full frames: 714, minimal frames: 6 (shrunk in 12 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+12626 540.8 251.4 166.4 99.8 | 554.6 62.7 97.7 102.4 0.95   # E2
+12726 540.8 251.4 166.4 99.8 | 594.7 309.5 88.3 90.4 0.91   # E2
+12792 540.8 251.4 166.4 99.8 | 589.2 443.0 91.3 90.3 0.75   # E2
+13993 540.8 251.4 166.4 99.8 | 569.2 117.3 123.0 113.1 0.77   # E2
+14280 540.8 251.4 166.4 99.8 | 553.5 453.8 136.8 138.8 0.84   # E2
+14314 540.8 251.4 166.4 99.8 | 532.1 544.4 137.2 143.8 0.89   # E2

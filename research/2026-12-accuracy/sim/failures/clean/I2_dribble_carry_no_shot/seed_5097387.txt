@@ -1,0 +1,17 @@
+# invariant: I2_dribble_carry_no_shot   why: bounced off the rim
+# seed: 5097387  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5097387)
+# case: twoball bank+hold_high
+# camera: close pos=(3.14,2.77,1.45) f=1517  rim box: Box(x=987.0, y=177.2, w=181.1, h=108.6)
+# noise: pBase=0.93 pNet=0.30 pRim=0.90 burst=0.003/0.42 jit=0.028/0.020 fps=26.3/12.7 fp=0.000
+# shot tag=1 group=X bank back_rim truth=MISS release=3246 arrive=4017 window_end=6718 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 10766..15976
+# event hold_high tag=2 group=B 2626..10471
+# full run: phantom MISS@4793("bounced off the rim" tag=2 seg=carry) during hold_high (case twoball bank+hold_high)
+# minimal run: phantom MISS@4793("bounced off the rim" tag=2 seg=carry) during hold_high (case twoball bank+hold_high)
+# full frames: 324, minimal frames: 5 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4227 987.0 177.2 181.1 108.6 | 1028.5 160.3 81.8 79.9 0.92   # X1
+4261 987.0 177.2 181.1 108.6 | 1059.9 187.0 81.5 80.7 0.93   # X1
+4626 987.0 177.2 181.1 108.6 | 1442.1 190.5 96.5 94.3 0.81   # X1
+4727 987.0 177.2 181.1 108.6 | 1571.0 283.5 92.0 100.9 0.76   # X1
+4793 987.0 177.2 181.1 108.6 | 1581.8 919.9 70.3 87.3 0.75   # B2

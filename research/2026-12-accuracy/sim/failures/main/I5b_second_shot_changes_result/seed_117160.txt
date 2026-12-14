@@ -1,0 +1,16 @@
+# invariant: I5b_second_shot_changes_result   why: dropped outside the net
+# seed: 117160  (reproduce: ./run.sh repro 117160)
+# case: twoball bank+other_shot
+# camera: side pos=(6.40,-0.10,1.18) f=1546  rim box: Box(x=887.6, y=288.9, w=112.7, h=67.6)
+# noise: pBase=0.93 pNet=0.53 pRim=0.85 burst=0.008/0.34 jit=0.016/0.026 fps=26.1/13.9 fp=0.000
+# shot tag=1 group=X bank stuck truth=MISS release=3706 arrive=4241 window_end=8470 rimContacts=17 catch=air
+# shot tag=2 group=B jump front_rim truth=MISS release=5192 arrive=6120 window_end=8869 rimContacts=2 catch=bounce
+# event rebound:pass_out tag=1 group=X 6666..9836
+# event rebound:overhead_out tag=2 group=B 8262..15262
+# full run: X bank/stuck truth=MISS: alone=[] with-other=[MISS@6696("dropped outside the net" tag=1 seg=retrieve)] (bank+other_shot)
+# minimal run: X bank/stuck truth=MISS: alone=[] with-other=[MISS@6696("dropped outside the net" tag=1 seg=retrieve)] (bank+other_shot)
+# full frames: 368, minimal frames: 3 (shrunk in 13 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6562 887.6 288.9 112.7 67.6 | 890.6 266.2 57.6 57.6 0.91   # B2
+6595 887.6 288.9 112.7 67.6 | 1026.4 333.1 62.7 59.5 0.89   # X1
+6696 887.6 288.9 112.7 67.6 | 1035.3 394.3 57.7 59.4 0.76   # X1

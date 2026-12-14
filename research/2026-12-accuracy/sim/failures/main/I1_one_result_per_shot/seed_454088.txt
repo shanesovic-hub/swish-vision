@@ -1,0 +1,22 @@
+# invariant: I1_one_result_per_shot   why: vanished into the net
+# seed: 454088  (reproduce: ./run.sh repro 454088)
+# case: single jump
+# camera: front_diag pos=(-6.24,5.97,1.63) f=1333  rim box: Box(x=561.0, y=343.2, w=78.3, h=47.0)
+# noise: pBase=0.98 pNet=0.45 pRim=0.91 burst=0.009/0.31 jit=0.042/0.025 fps=27.4/13.6 fp=0.000
+# shot tag=1 group=X jump stuck truth=MAKE release=3849 arrive=4503 window_end=11172 rimContacts=51 catch=timeout
+# event rebound:dribble_out tag=1 group=X 12849..18629
+# full run: shot jump/stuck truth=MAKE calls=[MAKE@7164("vanished over the opening" tag=1 seg=flight), MAKE@9644("vanished into the net" tag=1 seg=loose)]
+# minimal run: shot jump/stuck truth=MAKE calls=[MAKE@7598("vanished over the opening" tag=1 seg=flight), MAKE@9610("vanished into the net" tag=1 seg=loose)]
+# full frames: 400, minimal frames: 11 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6467 561.0 343.2 78.3 47.0 |    # 
+6669 561.0 343.2 78.3 47.0 | 587.4 341.9 38.2 39.0 0.89   # X1
+6702 561.0 343.2 78.3 47.0 | 587.2 347.6 38.6 39.2 0.95   # X1
+6933 561.0 343.2 78.3 47.0 | 585.0 341.6 40.0 38.2 0.76   # X1
+6965 561.0 343.2 78.3 47.0 | 586.5 344.4 39.6 38.6 0.93   # X1
+7098 561.0 343.2 78.3 47.0 |    # 
+7331 561.0 343.2 78.3 47.0 |    # 
+7598 561.0 343.2 78.3 47.0 |    # 
+8928 561.0 343.2 78.3 47.0 | 587.5 352.5 39.7 37.9 0.78   # X1
+8961 561.0 343.2 78.3 47.0 | 587.1 358.4 31.0 35.6 0.67   # X1
+9610 561.0 343.2 78.3 47.0 |    # 

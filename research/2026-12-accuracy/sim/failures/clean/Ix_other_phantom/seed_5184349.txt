@@ -1,0 +1,14 @@
+# invariant: Ix_other_phantom   why: went through the ring
+# seed: 5184349  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5184349)
+# case: twoball ft+rest
+# camera: close pos=(2.09,3.71,1.40) f=1440  rim box: Box(x=900.8, y=233.1, w=155.9, h=93.6)
+# noise: pBase=0.94 pNet=0.22 pRim=0.83 burst=0.011/0.61 jit=0.038/0.023 fps=23.8/12.4 fp=0.000
+# shot tag=1 group=X ft rim_in truth=MAKE release=3592 arrive=4496 window_end=6947 rimContacts=2 catch=bounce
+# event rebound:pass_out tag=1 group=X 6287..10217
+# event rest tag=2 group=B 500..10725
+# full run: phantom MAKE@4811("went through the ring" tag=2 seg=rest) during rest (case twoball ft+rest)
+# minimal run: phantom MAKE@4845("went through the ring" tag=2 seg=rest) during rest (case twoball ft+rest)
+# full frames: 197, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4712 900.8 233.1 155.9 93.6 | 967.4 253.9 65.3 50.3 0.62   # X1
+4845 900.8 233.1 155.9 93.6 | 810.8 926.4 24.6 17.2 0.73   # B2

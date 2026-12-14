@@ -1,0 +1,26 @@
+# invariant: I1_one_result_per_shot   why: came out the side of the net
+# seed: 19111  (reproduce: ./run.sh repro 19111)
+# case: stale shots3>jump gap=3928
+# camera: low pos=(6.94,0.75,0.43) f=1414  rim box: Box(x=645.9, y=376.6, w=100.1, h=60.1)
+# noise: pBase=0.98 pNet=0.52 pRim=0.96 burst=0.003/0.51 jit=0.028/0.052 fps=29.7/13.8 fp=0.013
+# shot tag=1 group=E layup swish truth=MAKE release=4338 arrive=4339 window_end=7273 rimContacts=0 catch=late
+# shot tag=3 group=E layup_glass front_rim truth=MISS release=13282 arrive=13386 window_end=16121 rimContacts=1 catch=floor
+# shot tag=4 group=E bank front_rim truth=MISS release=23205 arrive=23987 window_end=26437 rimContacts=1 catch=floor
+# shot tag=5 group=X jump rim_in truth=MAKE release=37258 arrive=38090 window_end=40507 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 8258..10123
+# event rebound:pass_out tag=3 group=E 20572..22092
+# event rebound:pass_out tag=4 group=E 30900..32070
+# event rebound:pass_out tag=5 group=X 39953..44413
+# fake net_swing tag=2 5449..7217
+# fake net_swing tag=6 38645..40593
+# full run: shot jump/rim_in truth=MAKE calls=[MAKE@38512("came out under the net" tag=5 seg=flight), MAKE@40249("came out the side of the net" tag=5 seg=retrieve)]
+# minimal run: shot jump/rim_in truth=MAKE calls=[MAKE@38512("came out under the net" tag=5 seg=flight), MAKE@40249("came out the side of the net" tag=5 seg=retrieve)]
+# full frames: 735, minimal frames: 7 (shrunk in 28 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+38278 645.9 376.6 100.1 60.1 | 678.4 369.6 49.5 47.7 0.76   # X5
+38345 645.9 376.6 100.1 60.1 | 691.2 429.4 36.4 23.1 0.56   # X5
+38512 645.9 376.6 100.1 60.1 | 704.5 504.8 46.9 42.3 0.96   # X5
+39713 645.9 376.6 100.1 60.1 | 560.0 258.7 50.1 42.5 0.39   # env-1
+39814 645.9 376.6 100.1 60.1 | 704.4 395.9 46.7 33.0 0.54   # X6
+39882 645.9 376.6 100.1 60.1 | 741.1 727.8 46.6 16.5 0.69   # X5
+40249 645.9 376.6 100.1 60.1 |    # 

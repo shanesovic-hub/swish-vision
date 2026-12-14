@@ -1,0 +1,16 @@
+# invariant: Ix_other_phantom   why: came out the side of the net
+# seed: 5408121  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5408121)
+# case: twoball layup+rest
+# camera: close pos=(0.61,4.21,1.45) f=1555  rim box: Box(x=834.8, y=189.4, w=181.5, h=108.9)
+# noise: pBase=0.88 pNet=0.32 pRim=0.95 burst=0.010/0.38 jit=0.019/0.053 fps=26.8/13.3 fp=0.000
+# shot tag=1 group=X layup swish truth=MAKE release=3948 arrive=4027 window_end=6699 rimContacts=0 catch=floor
+# event rebound:carry_out tag=1 group=X 11173..16823
+# event rest tag=2 group=B 780..13550
+# full run: phantom MAKE@4685("came out the side of the net" tag=2 seg=rest) during rest (case twoball layup+rest)
+# minimal run: phantom MAKE@4685("came out the side of the net" tag=2 seg=rest) during rest (case twoball layup+rest)
+# full frames: 275, minimal frames: 4 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4485 834.8 189.4 181.5 108.9 | 936.9 171.2 90.5 93.3 0.84   # X1
+4585 834.8 189.4 181.5 108.9 | 969.9 276.1 73.7 64.4 0.63   # X1
+4652 834.8 189.4 181.5 108.9 | 1025.7 999.8 42.3 44.2 0.71   # B2
+4685 834.8 189.4 181.5 108.9 | 1028.0 999.9 41.1 37.5 0.91   # B2

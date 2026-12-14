@@ -1,0 +1,17 @@
+# invariant: I1_one_result_per_shot   why: went through the ring
+# seed: 840  (reproduce: ./run.sh repro 840)
+# case: twoball layup_glass+loose_bounce
+# camera: front pos=(-2.07,7.86,1.53) f=1440  rim box: Box(x=567.2, y=275.1, w=90.7, h=54.4)
+# noise: pBase=0.90 pNet=0.59 pRim=0.87 burst=0.010/0.68 jit=0.038/0.059 fps=28.3/15.8 fp=0.004
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=3460 arrive=3518 window_end=6376 rimContacts=1 catch=late
+# event rebound:pass_out tag=1 group=X 7345..11880
+# event loose_bounce tag=2 group=B 1347..9247
+# full run: shot layup_glass/bank_in truth=MAKE calls=[MAKE@4336("came out under the net" tag=1 seg=flight), MAKE@5767("went through the ring" tag=1 seg=loose)]
+# minimal run: shot layup_glass/bank_in truth=MAKE calls=[MAKE@4336("first seen falling through the net" tag=1 seg=flight), MAKE@5767("went through the ring" tag=1 seg=loose)]
+# full frames: 276, minimal frames: 5 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4235 567.2 275.1 90.7 54.4 | 615.9 300.7 29.9 34.7 0.63   # X1
+4303 567.2 275.1 90.7 54.4 | 617.5 335.7 37.4 43.2 0.69   # X1
+4336 567.2 275.1 90.7 54.4 | 616.8 356.7 39.7 22.6 0.56   # X1
+5667 567.2 275.1 90.7 54.4 | 600.5 131.0 26.0 20.7 0.3   # env-1
+5767 567.2 275.1 90.7 54.4 | 598.2 586.2 44.8 29.5 0.76   # X1

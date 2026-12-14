@@ -1,0 +1,19 @@
+# invariant: I5_second_ball_no_takeover   why: vanished into the net
+# seed: 561109  (reproduce: ./run.sh repro 561109)
+# case: twoball ft+dribble_under
+# camera: side pos=(6.45,2.20,1.09) f=1467  rim box: Box(x=1123.8, y=324.0, w=102.2, h=61.3)
+# noise: pBase=0.95 pNet=0.42 pRim=0.88 burst=0.004/0.39 jit=0.041/0.034 fps=14.2/10.7 fp=0.000
+# shot tag=1 group=X ft stuck truth=MISS release=3305 arrive=4207 window_end=8838 rimContacts=27 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 8375..20285
+# event dribble_under tag=2 group=B 2297..17027
+# full run: X ft/stuck truth=MISS: alone=[MAKE@5326("vanished into the net" tag=1 seg=flight), MISS@6991("came down beside the rim (not seen going up)" tag=1 seg=flight)] with-other=[MAKE@5326("vanished into the net" tag=1 seg=flight)] (ft+dribble_under)
+# minimal run: X ft/stuck truth=MISS: alone=[MAKE@5591("vanished into the net" tag=1 seg=flight), MISS@7090("came down beside the rim (not seen going up)" tag=1 seg=loose)] with-other=[MAKE@5591("vanished into the net" tag=1 seg=flight)] (ft+dribble_under)
+# full frames: 277, minimal frames: 7 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4295 1123.8 324.0 102.2 61.3 | 1226.1 233.6 52.9 53.3 0.71   # X1
+4428 1123.8 324.0 102.2 61.3 | 1165.0 341.5 49.6 48.8 0.93   # X1
+5591 1123.8 324.0 102.2 61.3 |    # 
+6924 1123.8 324.0 102.2 61.3 | 1273.5 474.0 57.1 55.5 0.77   # X1
+6991 1123.8 324.0 102.2 61.3 | 1279.5 538.9 56.9 58.0 0.7   # X1
+7024 1123.8 324.0 102.2 61.3 | 1376.9 520.0 49.1 51.0 0.87   # B2
+7090 1123.8 324.0 102.2 61.3 | 1290.7 661.3 56.8 59.4 0.92   # X1

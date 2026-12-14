@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: bounced off the rim
+# seed: 301  (reproduce: ./run.sh repro 301)
+# case: twoball three+loose_bounce
+# camera: front pos=(-1.78,6.25,1.60) f=1382  rim box: Box(x=968.4, y=319.8, w=105.8, h=63.5)
+# noise: pBase=0.89 pNet=0.64 pRim=0.99 burst=0.008/0.66 jit=0.020/0.031 fps=23.1/10.3 fp=0.014
+# shot tag=1 group=X three back_rim truth=MISS release=3612 arrive=4764 window_end=7546 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=1 group=X 6987..15372
+# event loose_bounce tag=2 group=B 4466..12366
+# full run: X three/back_rim truth=MISS: alone=[] with-other=[MISS@5509("bounced off the rim" tag=2 seg=loose)] (three+loose_bounce)
+# minimal run: X three/back_rim truth=MISS: alone=[] with-other=[MISS@5509("bounced off the rim" tag=2 seg=loose)] (three+loose_bounce)
+# full frames: 224, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4966 968.4 319.8 105.8 63.5 | 985.9 285.5 53.7 51.7 0.84   # X1
+5008 968.4 319.8 105.8 63.5 | 962.3 272.1 53.3 53.0 0.83   # X1
+5426 968.4 319.8 105.8 63.5 | 719.7 311.2 31.5 56.1 0.79   # X1
+5509 968.4 319.8 105.8 63.5 | 734.1 689.5 50.1 21.0 0.55   # B2

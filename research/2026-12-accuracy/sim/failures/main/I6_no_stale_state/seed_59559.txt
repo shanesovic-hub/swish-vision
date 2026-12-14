@@ -1,0 +1,19 @@
+# invariant: I6_no_stale_state   why: in front of the rim
+# seed: 59559  (reproduce: ./run.sh repro 59559)
+# case: stale carry_overhead>jump gap=1512
+# camera: front pos=(0.89,8.10,1.62) f=1300  rim box: Box(x=1229.7, y=363.8, w=84.6, h=50.7)
+# noise: pBase=0.95 pNet=0.55 pRim=0.97 burst=0.010/0.52 jit=0.024/0.055 fps=29.6/15.3 fp=0.002
+# shot tag=2 group=X jump rim_in truth=MAKE release=10246 arrive=11300 window_end=13823 rimContacts=1 catch=floor
+# event carry_overhead tag=1 group=E 2249..7124
+# event rebound:overhead_out tag=2 group=X 17796..25586
+# full run: X jump/rim_in truth=MAKE: alone=[MAKE@11606("came out under the net" tag=2 seg=flight)] with-other=[MISS@11564("in front of the rim" tag=2 seg=flight)] (carry_overhead>jump gap=1512)
+# minimal run: X jump/rim_in truth=MAKE: alone=[MAKE@11564("reappeared under the net" tag=2 seg=flight)] with-other=[MISS@11564("in front of the rim" tag=2 seg=flight)] (carry_overhead>jump gap=1512)
+# full frames: 500, minimal frames: 7 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2707 1229.7 363.8 84.6 50.7 | 1458.5 310.2 30.5 30.3 0.3   # env-2
+5116 1229.7 363.8 84.6 50.7 | 1448.6 484.9 43.0 40.5 0.7   # E1
+7779 1229.7 363.8 84.6 50.7 | 1459.9 310.1 28.9 28.7 0.31   # env-2
+7821 1229.7 363.8 84.6 50.7 | 1459.7 309.0 28.8 29.7 0.45   # env-2
+10650 1229.7 363.8 84.6 50.7 | 1459.4 309.5 30.7 29.9 0.49   # env-2
+11523 1229.7 363.8 84.6 50.7 | 1275.3 408.4 39.4 18.9 0.67   # X2
+11564 1229.7 363.8 84.6 50.7 | 1283.5 417.9 35.7 21.0 0.71   # X2

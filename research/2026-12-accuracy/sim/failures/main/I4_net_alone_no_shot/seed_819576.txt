@@ -1,0 +1,15 @@
+# invariant: I4_net_alone_no_shot   why: in front of the rim
+# seed: 819576  (reproduce: ./run.sh repro 819576)
+# case: nonshot net_swing
+# camera: far pos=(-7.45,6.77,1.61) f=1363  rim box: Box(x=609.9, y=286.3, w=71.3, h=42.8)
+# noise: pBase=0.95 pNet=0.42 pRim=0.88 burst=0.010/0.39 jit=0.027/0.039 fps=25.5/15.3 fp=0.000
+# event net_swing tag=1 group=E 1674..5478
+# fake net_swing tag=1 1674..5478
+# full run: phantom MISS@2132("in front of the rim" tag=1 seg=-) during net_swing (case nonshot net_swing)
+# minimal run: phantom MISS@2132("in front of the rim" tag=1 seg=-) during net_swing (case nonshot net_swing)
+# full frames: 153, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+1365 609.9 286.3 71.3 42.8 | 606.5 247.6 22.0 23.7 0.4   # env-2
+1631 609.9 286.3 71.3 42.8 | 605.5 246.7 22.9 21.9 0.5   # env-2
+1697 609.9 286.3 71.3 42.8 | 649.9 319.6 37.8 24.6 0.36   # E1
+2132 609.9 286.3 71.3 42.8 | 642.2 330.5 33.6 23.8 0.4   # E1

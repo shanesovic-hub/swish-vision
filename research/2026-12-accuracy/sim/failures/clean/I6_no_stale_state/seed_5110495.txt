@@ -1,0 +1,21 @@
+# invariant: I6_no_stale_state   why: went through the ring
+# seed: 5110495  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5110495)
+# case: stale shots3>jump gap=1213
+# camera: side pos=(-6.58,1.45,1.10) f=1585  rim box: Box(x=1217.8, y=319.0, w=121.3, h=72.8)
+# noise: pBase=0.91 pNet=0.45 pRim=0.86 burst=0.005/0.61 jit=0.033/0.030 fps=21.4/15.5 fp=0.000
+# shot tag=1 group=E jump front_rim truth=MISS release=3719 arrive=4637 window_end=7299 rimContacts=1 catch=bounce
+# shot tag=2 group=E layup_glass stuck truth=MAKE release=10640 arrive=10676 window_end=15170 rimContacts=14 catch=late
+# shot tag=3 group=E layup rim_in truth=MAKE release=20005 arrive=20006 window_end=22830 rimContacts=1 catch=bounce
+# shot tag=4 group=X jump rim_in truth=MAKE release=25588 arrive=26465 window_end=28814 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 6889..8369
+# event rebound:pass_out tag=2 group=E 16140..17415
+# event rebound:pass_out tag=3 group=E 22300..23965
+# event rebound:dribble_out tag=4 group=X 28378..32698
+# full run: X jump/rim_in truth=MAKE: alone=[MAKE@26864("went through the ring" tag=4 seg=flight)] with-other=[] (shots3>jump gap=1213)
+# minimal run: X jump/rim_in truth=MAKE: alone=[MAKE@26864("went through the ring" tag=4 seg=flight)] with-other=[] (shots3>jump gap=1213)
+# full frames: 623, minimal frames: 4 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+23525 1217.8 319.0 121.3 72.8 | 1160.9 301.4 97.2 92.3 0.95   # E3
+26661 1217.8 319.0 121.3 72.8 | 1289.5 327.7 47.9 25.2 0.66   # X4
+26796 1217.8 319.0 121.3 72.8 | 1285.5 434.6 46.4 33.9 0.69   # X4
+26864 1217.8 319.0 121.3 72.8 | 1283.0 493.3 55.1 55.5 0.77   # X4

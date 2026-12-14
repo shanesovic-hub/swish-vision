@@ -1,0 +1,13 @@
+# invariant: Ix_false_detection_phantom   why: vanished over the opening
+# seed: 13333  (reproduce: ./run.sh repro 13333)
+# case: nonshot carry
+# camera: front_diag pos=(4.55,5.55,1.17) f=1342  rim box: Box(x=750.4, y=309.0, w=86.1, h=51.6)
+# noise: pBase=0.88 pNet=0.73 pRim=0.93 burst=0.006/0.53 jit=0.029/0.055 fps=23.6/15.3 fp=0.017
+# event carry tag=1 group=E 1787..5562
+# full run: phantom MAKE@3372("vanished over the opening" tag=-1 seg=-) during carry (case nonshot carry)
+# minimal run: phantom MAKE@3707("vanished over the opening" tag=-1 seg=-) during carry (case nonshot carry)
+# full frames: 165, minimal frames: 3 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2622 750.4 309.0 86.1 51.6 | 962.7 126.8 48.9 37.4 0.42   # env-1
+2747 750.4 309.0 86.1 51.6 | 801.8 278.6 33.9 40.7 0.36   # env-1
+3707 750.4 309.0 86.1 51.6 |    # 

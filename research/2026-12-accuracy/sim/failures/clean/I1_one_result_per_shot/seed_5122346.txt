@@ -1,0 +1,25 @@
+# invariant: I1_one_result_per_shot   why: in front of the rim
+# seed: 5122346  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5122346)
+# case: twoball jump+other_shot
+# camera: front_diag pos=(4.39,4.22,1.27) f=1455  rim box: Box(x=1175.8, y=251.0, w=117.4, h=70.4)
+# noise: pBase=0.93 pNet=0.26 pRim=0.81 burst=0.011/0.45 jit=0.033/0.043 fps=20.3/14.7 fp=0.000
+# shot tag=1 group=X jump stuck truth=MISS release=3028 arrive=3694 window_end=11224 rimContacts=58 catch=air
+# shot tag=2 group=B bank stuck truth=MISS release=3686 arrive=4350 window_end=8249 rimContacts=11 catch=bounce
+# event rebound:pass_out tag=1 group=X 9423..13523
+# event rebound:overhead_out tag=2 group=B 7781..15446
+# full run: shot bank/stuck truth=MISS calls=[MAKE@6037("vanished over the opening" tag=2 seg=flight), MISS@7371("in front of the rim" tag=2 seg=loose)]
+# minimal run: shot bank/stuck truth=MISS calls=[MAKE@6037("vanished over the opening" tag=2 seg=flight), MISS@7371("in front of the rim" tag=2 seg=loose)]
+# full frames: 325, minimal frames: 12 (shrunk in 8 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4670 1175.8 251.0 117.4 70.4 | 1165.5 232.8 54.6 57.3 0.97   # B2
+4736 1175.8 251.0 117.4 70.4 | 1248.5 246.6 52.2 57.8 0.82   # X1
+4802 1175.8 251.0 117.4 70.4 |    # 
+5102 1175.8 251.0 117.4 70.4 |    # 
+5135 1175.8 251.0 117.4 70.4 |    # 
+5402 1175.8 251.0 117.4 70.4 | 1194.0 223.9 51.9 57.0 0.87   # B2
+5435 1175.8 251.0 117.4 70.4 | 1193.8 226.2 60.5 53.8 0.91   # B2
+5669 1175.8 251.0 117.4 70.4 |    # 
+5870 1175.8 251.0 117.4 70.4 |    # 
+6037 1175.8 251.0 117.4 70.4 |    # 
+7304 1175.8 251.0 117.4 70.4 | 1262.0 229.8 55.0 57.7 0.82   # X1
+7371 1175.8 251.0 117.4 70.4 | 1143.4 382.8 83.4 78.8 0.87   # B2

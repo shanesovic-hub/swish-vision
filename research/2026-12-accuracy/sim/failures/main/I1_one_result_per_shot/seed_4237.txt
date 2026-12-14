@@ -1,0 +1,23 @@
+# invariant: I1_one_result_per_shot   why: reappeared under the net
+# seed: 4237  (reproduce: ./run.sh repro 4237)
+# case: single bank
+# camera: front_diag pos=(-6.29,3.39,1.14) f=1328  rim box: Box(x=592.1, y=370.0, w=97.0, h=58.2)
+# noise: pBase=0.98 pNet=0.48 pRim=0.93 burst=0.008/0.54 jit=0.018/0.034 fps=25.4/12.1 fp=0.009
+# shot tag=1 group=X bank stuck truth=MISS release=4890 arrive=5647 window_end=9773 rimContacts=13 catch=bounce
+# event rebound:pass_out tag=1 group=X 9210..12440
+# full run: shot bank/stuck truth=MISS calls=[MISS@7261("lost beside the rim" tag=1 seg=flight), MAKE@8964("reappeared under the net" tag=1 seg=loose)]
+# minimal run: shot bank/stuck truth=MISS calls=[MISS@7294("lost beside the rim" tag=1 seg=flight), MAKE@8964("reappeared under the net" tag=1 seg=loose)]
+# full frames: 265, minimal frames: 12 (shrunk in 13 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6026 592.1 370.0 97.0 58.2 |    # 
+6126 592.1 370.0 97.0 58.2 | 703.2 360.1 45.4 40.3 0.96   # X1
+6160 592.1 370.0 97.0 58.2 | 701.8 367.7 46.1 42.5 0.97   # X1
+6292 592.1 370.0 97.0 58.2 |    # 
+6560 592.1 370.0 97.0 58.2 |    # 
+6626 592.1 370.0 97.0 58.2 |    # 
+6893 592.1 370.0 97.0 58.2 |    # 
+7027 592.1 370.0 97.0 58.2 |    # 
+7294 592.1 370.0 97.0 58.2 |    # 
+8632 592.1 370.0 97.0 58.2 | 482.3 153.8 35.4 33.6 0.32   # env-1
+8897 592.1 370.0 97.0 58.2 | 626.9 586.7 63.0 61.6 0.71   # X1
+8964 592.1 370.0 97.0 58.2 | 620.7 603.9 64.1 62.0 0.76   # X1

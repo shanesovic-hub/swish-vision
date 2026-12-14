@@ -1,0 +1,16 @@
+# invariant: I5b_second_shot_changes_result   why: reappeared under the net
+# seed: 762  (reproduce: ./run.sh repro 762)
+# case: twoball ft+other_shot
+# camera: front_diag pos=(-4.33,7.37,1.37) f=1318  rim box: Box(x=1121.8, y=388.0, w=78.7, h=47.2)
+# noise: pBase=0.95 pNet=0.54 pRim=0.80 burst=0.010/0.43 jit=0.029/0.024 fps=22.6/13.5 fp=0.016
+# shot tag=1 group=X ft rim_in truth=MAKE release=2556 arrive=3453 window_end=5949 rimContacts=1 catch=floor
+# shot tag=2 group=B layup swish truth=MAKE release=3860 arrive=3861 window_end=6766 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=X 8946..13091
+# event rebound:carry_out tag=2 group=B 6095..13150
+# full run: X ft/rim_in truth=MAKE: alone=[MAKE@4005("reappeared under the net" tag=1 seg=flight)] with-other=[] (ft+other_shot)
+# minimal run: X ft/rim_in truth=MAKE: alone=[MAKE@4238("reappeared under the net" tag=1 seg=loose)] with-other=[] (ft+other_shot)
+# full frames: 242, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3670 1121.8 388.0 78.7 47.2 | 1164.1 398.0 38.9 36.4 0.73   # X1
+4138 1121.8 388.0 78.7 47.2 | 1177.7 584.9 39.4 40.0 0.7; 1126.9 338.8 38.2 36.6 0.89   # X1,B2
+4238 1121.8 388.0 78.7 47.2 | 1174.4 656.0 39.2 30.1 0.76; 1135.3 334.6 38.6 38.1 0.9   # X1,B2

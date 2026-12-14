@@ -1,0 +1,14 @@
+# invariant: I3_rebound_no_shot   why: dropped outside the net
+# seed: 132750  (reproduce: ./run.sh repro 132750)
+# case: single jump
+# camera: low pos=(-2.82,6.09,0.30) f=1497  rim box: Box(x=591.0, y=203.2, w=107.6, h=64.5)
+# noise: HARD pBase=0.80 pNet=0.42 pRim=0.81 burst=0.019/0.68 jit=0.024/0.055 fps=24.4/14.7 fp=0.013
+# shot tag=1 group=X jump front_rim truth=MISS release=4674 arrive=5518 window_end=8096 rimContacts=2 catch=air
+# event rebound:hold_near_rim tag=1 group=X 6294..16444
+# full run: phantom MISS@10138("dropped outside the net" tag=1 seg=retrieve) during rebound:hold_near_rim (case single jump)
+# minimal run: phantom MISS@9679("dropped outside the net" tag=1 seg=retrieve) during rebound:hold_near_rim (case single jump)
+# full frames: 338, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9554 591.0 203.2 107.6 64.5 | 612.1 37.8 50.4 60.5 0.28   # env-1
+9596 591.0 203.2 107.6 64.5 | 629.0 219.9 28.9 26.2 0.38   # env-1
+9679 591.0 203.2 107.6 64.5 | 556.7 351.9 55.4 55.7 0.8   # X1

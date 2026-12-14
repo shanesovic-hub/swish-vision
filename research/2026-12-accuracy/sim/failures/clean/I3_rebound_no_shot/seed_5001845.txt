@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: came down beside the rim (not seen going up)
+# seed: 5001845  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5001845)
+# case: stale carry>floater gap=1861
+# camera: front_diag pos=(5.16,6.80,1.58) f=1532  rim box: Box(x=797.6, y=389.4, w=90.9, h=54.5)
+# noise: pBase=0.90 pNet=0.38 pRim=0.93 burst=0.015/0.52 jit=0.028/0.027 fps=25.9/12.6 fp=0.000
+# shot tag=2 group=X floater swish truth=MAKE release=11576 arrive=12077 window_end=14544 rimContacts=0 catch=bounce
+# event carry tag=1 group=E 1800..7665
+# event rebound:hold_near_rim tag=2 group=X 13886..26746
+# full run: phantom MISS@17680("came down beside the rim (not seen going up)" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale carry>floater gap=1861)
+# minimal run: phantom MISS@17680("came down beside the rim (not seen going up)" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale carry>floater gap=1861)
+# full frames: 424, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+17580 797.6 389.4 90.9 54.5 | 926.4 519.9 44.2 45.4 0.76   # X2
+17646 797.6 389.4 90.9 54.5 | 925.1 568.9 42.9 44.7 0.94   # X2
+17680 797.6 389.4 90.9 54.5 | 925.7 599.2 44.1 43.3 0.83   # X2

@@ -1,0 +1,17 @@
+# invariant: I4_net_alone_no_shot   why: came out under the net
+# seed: 4889  (reproduce: ./run.sh repro 4889)
+# case: twoball ft+loose_bounce
+# camera: close pos=(-2.62,3.27,1.37) f=1423  rim box: Box(x=921.8, y=338.0, w=154.5, h=92.7)
+# noise: HARD pBase=0.89 pNet=0.20 pRim=0.63 burst=0.023/0.43 jit=0.032/0.035 fps=29.3/12.6 fp=0.000
+# shot tag=1 group=X ft rim_in truth=MAKE release=3121 arrive=4159 window_end=6765 rimContacts=2 catch=bounce
+# event rebound:dribble_out tag=1 group=X 6076..11446
+# event loose_bounce tag=3 group=B 3273..11173
+# fake net_swing tag=2 4675..7123
+# full run: phantom MAKE@4734("came out under the net" tag=2 seg=-) during loose_bounce (case twoball ft+loose_bounce)
+# minimal run: phantom MAKE@4734("came out under the net" tag=2 seg=-) during loose_bounce (case twoball ft+loose_bounce)
+# full frames: 200, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4334 921.8 338.0 154.5 92.7 | 1037.8 347.0 82.1 102.6 0.74   # X1
+4366 921.8 338.0 154.5 92.7 | 1009.1 361.4 79.2 67.4 0.78   # X1
+4567 921.8 338.0 154.5 92.7 | 959.3 463.3 70.5 39.4 0.57   # X1
+4734 921.8 338.0 154.5 92.7 | 1013.7 386.0 85.5 30.5 0.26   # X2

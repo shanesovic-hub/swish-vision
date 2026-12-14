@@ -1,0 +1,16 @@
+# invariant: I1_one_result_per_shot   why: in front of the rim
+# seed: 5062012  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5062012)
+# case: stale dribble_under>three gap=3663
+# camera: low pos=(0.31,6.97,0.26) f=1452  rim box: Box(x=696.1, y=407.9, w=94.1, h=56.4)
+# noise: pBase=0.91 pNet=0.59 pRim=0.93 burst=0.010/0.67 jit=0.037/0.038 fps=21.7/16.0 fp=0.000
+# shot tag=2 group=X three airball_near truth=MISS release=20014 arrive=21168 window_end=23237 rimContacts=0 catch=bounce
+# event dribble_under tag=1 group=E 2636..14891
+# event rebound:dribble_out tag=2 group=X 22964..26869
+# full run: shot three/airball_near truth=MISS calls=[MISS@21378("fell past the net" tag=2 seg=flight), MISS@22751("in front of the rim" tag=2 seg=loose)]
+# minimal run: shot three/airball_near truth=MISS calls=[MISS@21378("crossed outside the ring" tag=2 seg=flight), MISS@22751("in front of the rim" tag=2 seg=loose)]
+# full frames: 528, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+21253 696.1 407.9 94.1 56.4 | 718.3 407.6 52.5 47.3 0.96   # X2
+21378 696.1 407.9 94.1 56.4 | 720.9 562.8 51.2 54.9 0.87   # X2
+22667 696.1 407.9 94.1 56.4 | 754.6 415.5 61.8 65.8 0.77   # X2
+22751 696.1 407.9 94.1 56.4 | 756.6 473.4 60.7 65.7 0.83   # X2

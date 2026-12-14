@@ -1,0 +1,12 @@
+# invariant: Ix_other_phantom   why: in front of the rim
+# seed: 845594  (reproduce: ./run.sh repro 845594)
+# case: nonshot floor_rest
+# camera: front_diag pos=(-3.70,3.90,1.78) f=1569  rim box: Box(x=909.6, y=237.7, w=137.7, h=82.6)
+# noise: pBase=0.90 pNet=0.67 pRim=0.82 burst=0.008/0.57 jit=0.039/0.029 fps=15.0/15.2 fp=0.000
+# event floor_rest tag=1 group=E 2521..15886
+# full run: phantom MISS@8102("in front of the rim" tag=1 seg=rest) during floor_rest (case nonshot floor_rest)
+# minimal run: phantom MISS@8102("in front of the rim" tag=1 seg=rest) during floor_rest (case nonshot floor_rest)
+# full frames: 297, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+8002 909.6 237.7 137.7 82.6 | 940.3 43.1 84.3 86.2 0.39   # env-2
+8102 909.6 237.7 137.7 82.6 | 1147.1 802.8 25.7 25.7 0.91   # E1

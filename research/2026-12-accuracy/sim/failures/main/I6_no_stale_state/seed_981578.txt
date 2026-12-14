@@ -1,0 +1,18 @@
+# invariant: I6_no_stale_state   why: one sighting under the net
+# seed: 981578  (reproduce: ./run.sh repro 981578)
+# case: stale shot_cut>jump gap=2081
+# camera: side pos=(-7.75,-0.09,1.42) f=1520  rim box: Box(x=621.2, y=329.9, w=100.7, h=60.4)
+# noise: pBase=0.90 pNet=0.32 pRim=0.87 burst=0.011/0.67 jit=0.030/0.038 fps=11.8/11.3 fp=0.000
+# shot tag=1 group=E floater rim_in truth=MAKE release=4780 arrive=5569 window_end=7475 rimContacts=2 catch=bounce
+# shot tag=2 group=X jump swish truth=MAKE release=9826 arrive=10842 window_end=13251 rimContacts=0 catch=bounce
+# event rebound:hold_near_rim tag=2 group=X 12656..22556
+# full run: X jump/swish truth=MAKE: alone=[] with-other=[MAKE@11930("one sighting under the net" tag=2 seg=loose)] (shot_cut>jump gap=2081)
+# minimal run: X jump/swish truth=MAKE: alone=[] with-other=[MAKE@11930("one sighting under the net" tag=2 seg=loose)] (shot_cut>jump gap=2081)
+# full frames: 288, minimal frames: 6 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5639 621.2 329.9 100.7 60.4 | 638.4 224.8 46.3 45.7 0.78   # E1
+5740 621.2 329.9 100.7 60.4 | 618.2 290.7 70.5 67.2 0.47   # env-2
+8054 621.2 329.9 100.7 60.4 | 616.7 289.8 73.7 68.8 0.28   # env-2
+10954 621.2 329.9 100.7 60.4 | 645.2 275.3 44.7 44.4 0.97   # X2
+11354 621.2 329.9 100.7 60.4 | 699.0 521.1 50.1 46.9 0.75   # X2
+11930 621.2 329.9 100.7 60.4 |    # 

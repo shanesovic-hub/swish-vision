@@ -1,0 +1,17 @@
+# invariant: I6_no_stale_state   why: fell past the net
+# seed: 30825  (reproduce: ./run.sh repro 30825)
+# case: stale lift_walk>three gap=1426
+# camera: low pos=(0.10,5.98,0.38) f=1566  rim box: Box(x=724.7, y=413.9, w=116.3, h=69.8)
+# noise: pBase=0.95 pNet=0.22 pRim=0.98 burst=0.003/0.48 jit=0.030/0.020 fps=14.0/12.3 fp=0.005
+# shot tag=2 group=X three swish truth=MAKE release=11793 arrive=12921 window_end=15252 rimContacts=0 catch=floor
+# event lift_walk tag=1 group=E 1942..9462
+# event rebound:dribble_out tag=2 group=X 18658..23858
+# full run: X three/swish truth=MAKE: alone=[MISS@13413("fell past the net" tag=2 seg=flight)] with-other=[] (lift_walk>three gap=1426)
+# minimal run: X three/swish truth=MAKE: alone=[MISS@13413("fell past the net" tag=2 seg=flight)] with-other=[] (lift_walk>three gap=1426)
+# full frames: 365, minimal frames: 5 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5568 724.7 413.9 116.3 69.8 | 905.1 261.7 96.4 92.2 0.82   # E1
+13014 724.7 413.9 116.3 69.8 | 779.3 363.7 62.3 70.1 0.71   # X2
+13080 724.7 413.9 116.3 69.8 | 816.5 464.8 57.9 60.2 0.68   # X2
+13347 724.7 413.9 116.3 69.8 | 837.8 651.8 55.3 62.4 0.71   # X2
+13413 724.7 413.9 116.3 69.8 | 836.6 713.8 56.6 63.6 0.82   # X2

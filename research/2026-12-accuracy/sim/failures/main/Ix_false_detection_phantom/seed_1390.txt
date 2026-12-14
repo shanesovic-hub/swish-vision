@@ -1,0 +1,13 @@
+# invariant: Ix_false_detection_phantom   why: in front of the rim
+# seed: 1390  (reproduce: ./run.sh repro 1390)
+# case: single ft
+# camera: front_diag pos=(-3.91,5.93,1.60) f=1341  rim box: Box(x=959.0, y=390.8, w=93.9, h=56.3)
+# noise: pBase=0.94 pNet=0.22 pRim=0.95 burst=0.015/0.66 jit=0.035/0.060 fps=28.2/11.6 fp=0.008
+# shot tag=1 group=X ft front_rim truth=MISS release=3134 arrive=4113 window_end=6802 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 11254..16174
+# full run: phantom MISS@8975("in front of the rim" tag=-2 seg=-) during static_fp (case single ft)
+# minimal run: phantom MISS@8975("in front of the rim" tag=-2 seg=-) during static_fp (case single ft)
+# full frames: 272, minimal frames: 2 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+8874 959.0 390.8 93.9 56.3 | 741.8 281.6 28.2 20.0 0.26   # env-1
+8975 959.0 390.8 93.9 56.3 | 1131.3 477.9 60.3 58.1 0.42   # env-2

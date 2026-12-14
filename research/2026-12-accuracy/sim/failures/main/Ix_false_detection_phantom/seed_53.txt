@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: vanished into the net
+# seed: 53  (reproduce: ./run.sh repro 53)
+# case: single three
+# camera: close pos=(-4.21,0.04,1.30) f=1512  rim box: Box(x=815.8, y=223.0, w=172.1, h=103.3)
+# noise: pBase=0.92 pNet=0.23 pRim=0.88 burst=0.012/0.41 jit=0.045/0.026 fps=29.9/12.8 fp=0.006
+# shot tag=1 group=X three front_rim truth=MISS release=4918 arrive=5851 window_end=8578 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 8058..14413
+# full run: phantom MAKE@7161("vanished into the net" tag=-1 seg=-) during random_fp (case single three)
+# minimal run: phantom MAKE@9494("vanished into the net" tag=-1 seg=-) during rebound:dribble_out (case single three)
+# full frames: 281, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6460 815.8 223.0 172.1 103.3 | 426.2 177.4 82.3 90.0 0.74   # X1
+6559 815.8 223.0 172.1 103.3 | 1158.4 295.7 68.2 82.0 0.43   # env-1
+9494 815.8 223.0 172.1 103.3 |    # 

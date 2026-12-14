@@ -1,0 +1,18 @@
+# invariant: I3_rebound_no_shot   why: expanded in free fall beside the net
+# seed: 1320962  (reproduce: ./run.sh repro 1320962)
+# case: single bank
+# camera: low pos=(-0.15,5.31,0.26) f=1572  rim box: Box(x=1203.3, y=278.7, w=131.2, h=78.7)
+# noise: pBase=0.88 pNet=0.42 pRim=0.98 burst=0.012/0.48 jit=0.032/0.041 fps=21.3/14.9 fp=0.010
+# shot tag=1 group=X bank stuck truth=MISS release=2135 arrive=2872 window_end=7423 rimContacts=24 catch=air
+# event rebound:carry_out tag=1 group=X 5620..12700
+# full run: second call during retrieve after shot bank/stuck: [MAKE@4166("vanished over the opening" tag=1 seg=flight), MISS@5770("expanded in free fall beside the net" tag=1 seg=retrieve)]
+# minimal run: second call during retrieve after shot bank/stuck: [MAKE@4166("vanished over the opening" tag=1 seg=flight), MISS@5770("expanded in free fall beside the net" tag=1 seg=retrieve)]
+# full frames: 283, minimal frames: 7 (shrunk in 14 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2967 1203.3 278.7 131.2 78.7 | 1350.6 192.7 71.0 67.1 0.69   # X1
+3067 1203.3 278.7 131.2 78.7 | 1263.1 296.2 64.5 63.3 0.95   # X1
+4166 1203.3 278.7 131.2 78.7 |    # 
+5635 1203.3 278.7 131.2 78.7 | 1298.8 289.8 69.6 77.0 0.9   # X1
+5668 1203.3 278.7 131.2 78.7 | 1304.3 312.2 72.3 75.4 0.69   # X1
+5736 1203.3 278.7 131.2 78.7 | 1303.1 362.0 68.9 76.2 0.74   # X1
+5770 1203.3 278.7 131.2 78.7 | 1307.2 389.2 75.8 77.2 0.83   # X1

@@ -1,0 +1,24 @@
+# invariant: I1_one_result_per_shot   why: came down beside the rim
+# seed: 5000472  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000472)
+# case: stale dribble_under>floater gap=4524
+# camera: front pos=(0.05,7.25,1.20) f=1568  rim box: Box(x=847.4, y=338.2, w=105.2, h=63.1)
+# noise: pBase=0.89 pNet=0.31 pRim=0.91 burst=0.014/0.50 jit=0.032/0.031 fps=13.5/13.3 fp=0.000
+# shot tag=2 group=X floater stuck truth=MISS release=19499 arrive=20347 window_end=29208 rimContacts=46 catch=air
+# event dribble_under tag=1 group=E 2595..13060
+# event rebound:overhead_out tag=2 group=X 27404..36564
+# full run: shot floater/stuck truth=MISS calls=[MAKE@21791("vanished over the opening" tag=2 seg=flight), MISS@27333("came down beside the rim" tag=2 seg=flight)]
+# minimal run: shot floater/stuck truth=MISS calls=[MAKE@21167("vanished over the opening" tag=2 seg=flight), MISS@27333("came down beside the rim" tag=2 seg=flight)]
+# full frames: 523, minimal frames: 12 (shrunk in 29 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+20458 847.4 338.2 105.2 63.1 | 948.0 244.3 49.4 50.5 0.92   # X2
+20540 847.4 338.2 105.2 63.1 | 921.0 308.9 50.8 52.6 0.73   # X2
+20790 847.4 338.2 105.2 63.1 |    # 
+21041 847.4 338.2 105.2 63.1 |    # 
+21167 847.4 338.2 105.2 63.1 |    # 
+21249 847.4 338.2 105.2 63.1 |    # 
+21498 847.4 338.2 105.2 63.1 |    # 
+21791 847.4 338.2 105.2 63.1 |    # 
+21875 847.4 338.2 105.2 63.1 |    # 
+27165 847.4 338.2 105.2 63.1 | 942.2 338.1 55.0 56.0 0.8   # X2
+27291 847.4 338.2 105.2 63.1 | 959.4 398.0 55.4 53.7 0.74   # X2
+27333 847.4 338.2 105.2 63.1 | 966.0 426.2 56.0 54.9 0.96   # X2

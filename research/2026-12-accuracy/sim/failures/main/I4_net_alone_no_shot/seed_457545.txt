@@ -1,0 +1,20 @@
+# invariant: I4_net_alone_no_shot   why: one sighting under the net
+# seed: 457545  (reproduce: ./run.sh repro 457545)
+# case: stale shot_cut>floater gap=1282
+# camera: side pos=(-5.77,2.00,1.21) f=1449  rim box: Box(x=565.3, y=257.5, w=119.9, h=72.0)
+# noise: pBase=0.97 pNet=0.48 pRim=0.87 burst=0.004/0.70 jit=0.047/0.041 fps=25.1/13.4 fp=0.000
+# shot tag=1 group=E three swish truth=MAKE release=3388 arrive=4604 window_end=6553 rimContacts=0 catch=air
+# shot tag=3 group=X floater front_rim truth=MISS release=6500 arrive=7058 window_end=9946 rimContacts=4 catch=bounce
+# event rebound:dribble_out tag=3 group=X 9510..14630
+# fake net_swing tag=2 5014..6986
+# full run: phantom MAKE@5972("one sighting under the net" tag=2 seg=-) during net_swing (case stale shot_cut>floater gap=1282)
+# minimal run: phantom MAKE@5972("one sighting under the net" tag=2 seg=-) during net_swing (case stale shot_cut>floater gap=1282)
+# full frames: 278, minimal frames: 7 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4704 565.3 257.5 119.9 72.0 | 630.7 230.0 59.7 65.0 0.86   # E1
+5037 565.3 257.5 119.9 72.0 | 630.2 304.1 35.4 37.8 0.34   # E2
+5071 565.3 257.5 119.9 72.0 | 636.5 311.5 33.7 38.8 0.43   # E2
+5237 565.3 257.5 119.9 72.0 | 646.2 320.3 35.1 41.8 0.42   # E2
+5372 565.3 257.5 119.9 72.0 | 644.6 328.4 36.4 42.7 0.32   # E2
+5471 565.3 257.5 119.9 72.0 | 637.4 332.1 36.2 35.6 0.59   # E2
+5972 565.3 257.5 119.9 72.0 |    # 

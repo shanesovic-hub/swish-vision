@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: one sighting under the net
+# seed: 311919  (reproduce: ./run.sh repro 311919)
+# case: twoball ft+hold_high
+# camera: side pos=(-7.67,0.79,1.66) f=1355  rim box: Box(x=835.9, y=203.5, w=86.5, h=51.9)
+# noise: pBase=0.97 pNet=0.24 pRim=0.88 burst=0.010/0.47 jit=0.039/0.023 fps=23.4/14.5 fp=0.010
+# shot tag=1 group=X ft rim_in truth=MAKE release=3852 arrive=4668 window_end=7301 rimContacts=1 catch=floor
+# event rebound:carry_out tag=1 group=X 11807..20002
+# event hold_high tag=2 group=B 3714..9884
+# full run: X ft/rim_in truth=MAKE: alone=[MAKE@5991("one sighting under the net" tag=1 seg=loose)] with-other=[] (ft+hold_high)
+# minimal run: X ft/rim_in truth=MAKE: alone=[MAKE@6722("one sighting under the net" tag=1 seg=loose)] with-other=[] (ft+hold_high)
+# full frames: 341, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4783 835.9 203.5 86.5 51.9 | 837.9 156.7 43.2 45.4 0.91   # X1
+4817 835.9 203.5 86.5 51.9 | 865.7 184.6 43.5 43.1 0.85   # X1
+5470 835.9 203.5 86.5 51.9 | 881.0 423.8 43.8 43.8 0.97   # X1
+6722 835.9 203.5 86.5 51.9 | 788.5 433.6 39.2 42.9 0.7   # B2

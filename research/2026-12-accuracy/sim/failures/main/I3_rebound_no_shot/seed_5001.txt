@@ -1,0 +1,17 @@
+# invariant: I3_rebound_no_shot   why: came out the side of the net
+# seed: 5001  (reproduce: ./run.sh repro 5001)
+# case: twoball layup_glass+other_shot
+# camera: low pos=(0.11,4.15,0.53) f=1547  rim box: Box(x=1105.5, y=302.7, w=166.6, h=100.0)
+# noise: HARD pBase=0.82 pNet=0.47 pRim=0.90 burst=0.039/0.63 jit=0.049/0.056 fps=13.8/12.8 fp=0.000
+# shot tag=1 group=X layup_glass board_miss truth=MISS release=4737 arrive=4738 window_end=7589 rimContacts=0 catch=bounce
+# shot tag=2 group=B ft swish truth=MAKE release=6193 arrive=7268 window_end=9582 rimContacts=0 catch=floor
+# event rebound:dribble_out tag=1 group=X 7087..12432
+# event rebound:overhead_out tag=2 group=B 14053..24783
+# full run: phantom MAKE@7903("came out the side of the net" tag=1 seg=retrieve) during rebound:dribble_out (case twoball layup_glass+other_shot)
+# minimal run: phantom MAKE@7603("came out the side of the net" tag=1 seg=retrieve) during rebound:dribble_out (case twoball layup_glass+other_shot)
+# full frames: 396, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7401 1105.5 302.7 166.6 100.0 | 1168.9 245.3 81.4 88.9 0.75   # B2
+7469 1105.5 302.7 166.6 100.0 | 1209.0 391.3 62.1 47.1 0.69   # B2
+7537 1105.5 302.7 166.6 100.0 | 1070.5 969.5 91.4 59.1 0.72   # X1
+7603 1105.5 302.7 166.6 100.0 | 1056.9 963.0 95.5 72.0 0.64   # X1

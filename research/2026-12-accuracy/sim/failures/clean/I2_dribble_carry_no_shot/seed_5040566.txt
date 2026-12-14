@@ -1,0 +1,13 @@
+# invariant: I2_dribble_carry_no_shot   why: first seen falling through the net
+# seed: 5040566  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5040566)
+# case: nonshot hold_high
+# camera: low pos=(-1.20,5.50,0.53) f=1348  rim box: Box(x=764.0, y=375.9, w=109.6, h=65.8)
+# noise: pBase=0.87 pNet=0.30 pRim=0.90 burst=0.010/0.32 jit=0.032/0.054 fps=20.3/11.6 fp=0.000
+# event hold_high tag=1 group=E 2863..10518
+# full run: phantom MAKE@5806("first seen falling through the net" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# minimal run: phantom MAKE@5806("first seen falling through the net" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# full frames: 205, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5704 764.0 375.9 109.6 65.8 | 840.5 412.1 60.3 56.2 0.78   # E1
+5772 764.0 375.9 109.6 65.8 | 834.2 433.3 63.4 65.5 0.85   # E1
+5806 764.0 375.9 109.6 65.8 | 833.1 466.6 61.4 66.1 0.83   # E1

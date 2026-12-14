@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: reappeared under the net
+# seed: 10452  (reproduce: ./run.sh repro 10452)
+# case: twoball bank+loose_bounce
+# camera: front_diag pos=(5.56,6.27,1.28) f=1573  rim box: Box(x=1228.5, y=215.1, w=94.8, h=56.9)
+# noise: pBase=0.97 pNet=0.61 pRim=0.96 burst=0.002/0.54 jit=0.033/0.020 fps=21.5/11.0 fp=0.000
+# shot tag=1 group=X bank front_rim truth=MISS release=4244 arrive=4931 window_end=7419 rimContacts=3 catch=air
+# event rebound:dribble_out tag=1 group=X 5619..11044
+# event loose_bounce tag=2 group=B 4822..12722
+# full run: X bank/front_rim truth=MISS: alone=[MISS@6137("crossed outside the ring" tag=1 seg=retrieve)] with-other=[MAKE@6237("reappeared under the net" tag=2 seg=loose)] (bank+loose_bounce)
+# minimal run: X bank/front_rim truth=MISS: alone=[] with-other=[MAKE@6372("reappeared under the net" tag=2 seg=loose)] (bank+loose_bounce)
+# full frames: 203, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5568 1228.5 215.1 94.8 56.9 | 1386.5 211.3 50.0 47.9 0.97   # X1
+5601 1228.5 215.1 94.8 56.9 | 1397.0 220.0 51.7 48.9 0.85   # X1
+6137 1228.5 215.1 94.8 56.9 | 1317.2 466.8 48.4 49.1 0.96   # B2
+6372 1228.5 215.1 94.8 56.9 | 1235.9 547.5 51.4 41.0 0.83   # B2

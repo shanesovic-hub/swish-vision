@@ -1,0 +1,15 @@
+# invariant: Ix_false_detection_phantom   why: came down beside the rim (not seen going up)
+# seed: 1197052  (reproduce: ./run.sh repro 1197052)
+# case: stale dribble_under>jump gap=4200
+# camera: low pos=(-2.34,6.39,0.52) f=1434  rim box: Box(x=744.4, y=372.2, w=102.0, h=61.2)
+# noise: HARD pBase=0.75 pNet=0.46 pRim=0.74 burst=0.021/0.52 jit=0.043/0.025 fps=11.2/12.1 fp=0.000
+# shot tag=2 group=X jump airball_near truth=MISS release=19843 arrive=20844 window_end=22966 rimContacts=0 catch=floor
+# event dribble_under tag=1 group=E 2893..13728
+# event rebound:carry_out tag=2 group=X 27373..34373
+# full run: phantom MISS@21320("came down beside the rim (not seen going up)" tag=-2 seg=-) during static_fp (case stale dribble_under>jump gap=4200)
+# minimal run: phantom MISS@21320("came down beside the rim (not seen going up)" tag=-2 seg=-) during static_fp (case stale dribble_under>jump gap=4200)
+# full frames: 449, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+20988 744.4 372.2 102.0 61.2 | 736.6 401.6 48.4 60.5 0.68   # X2
+21188 744.4 372.2 102.0 61.2 | 701.2 657.2 55.0 65.8 0.68   # X2
+21320 744.4 372.2 102.0 61.2 | 746.6 680.6 43.2 40.2 0.5   # env-2

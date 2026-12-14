@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: lost beside the rim
+# seed: 9968  (reproduce: ./run.sh repro 9968)
+# case: nonshot carry_overhead
+# camera: front pos=(-1.55,6.55,1.65) f=1386  rim box: Box(x=678.2, y=347.3, w=101.8, h=61.1)
+# noise: pBase=0.92 pNet=0.53 pRim=0.90 burst=0.011/0.46 jit=0.036/0.043 fps=24.6/14.8 fp=0.015
+# event carry_overhead tag=1 group=E 2994..11674
+# full run: phantom MISS@8960("lost beside the rim" tag=1 seg=carry) during carry_overhead (case nonshot carry_overhead)
+# minimal run: phantom MISS@8960("lost beside the rim" tag=1 seg=carry) during carry_overhead (case nonshot carry_overhead)
+# full frames: 259, minimal frames: 5 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6797 678.2 347.3 101.8 61.1 | 442.0 277.8 36.0 106.8 0.62   # E1
+7422 678.2 347.3 101.8 61.1 | 782.2 296.1 102.8 107.2 0.69   # E1
+7839 678.2 347.3 101.8 61.1 | 998.4 299.1 71.2 96.0 0.63   # E1
+7880 678.2 347.3 101.8 61.1 | 1012.0 310.2 44.0 100.5 0.54   # E1
+8960 678.2 347.3 101.8 61.1 |    # 

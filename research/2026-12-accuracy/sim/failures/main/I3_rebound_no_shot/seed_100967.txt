@@ -1,0 +1,21 @@
+# invariant: I3_rebound_no_shot   why: vanished into the net
+# seed: 100967  (reproduce: ./run.sh repro 100967)
+# case: stale shots3>ft gap=2885
+# camera: far pos=(-1.69,11.79,1.03) f=1460  rim box: Box(x=825.9, y=378.6, w=59.3, h=35.6)
+# noise: pBase=0.91 pNet=0.40 pRim=0.91 burst=0.010/0.35 jit=0.022/0.022 fps=25.3/15.8 fp=0.020
+# shot tag=1 group=E jump swish truth=MAKE release=2883 arrive=3869 window_end=6263 rimContacts=0 catch=late
+# shot tag=2 group=E three front_rim truth=MISS release=12490 arrive=13580 window_end=16297 rimContacts=1 catch=bounce
+# shot tag=3 group=E jump rim_in truth=MAKE release=20018 arrive=20852 window_end=23314 rimContacts=1 catch=bounce
+# shot tag=4 group=X ft front_rim truth=MISS release=29213 arrive=30188 window_end=32780 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 7253..9803
+# event rebound:pass_out tag=2 group=E 15665..17875
+# event rebound:pass_out tag=3 group=E 22583..24558
+# event rebound:dribble_out tag=4 group=X 32173..36303
+# full run: phantom MAKE@18139("vanished into the net" tag=2 seg=-) during rebound:pass_out (case stale shots3>ft gap=2885)
+# full run: phantom MISS@23622("crossed outside the ring" tag=3 seg=pass) during rebound:pass_out (case stale shots3>ft gap=2885)
+# minimal run: phantom MAKE@18206("vanished into the net" tag=2 seg=-) during rebound:pass_out (case stale shots3>ft gap=2885)
+# full frames: 676, minimal frames: 3 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+17128 825.9 378.6 59.3 35.6 | 994.3 344.3 15.3 17.2 0.29   # env-2
+17194 825.9 378.6 59.3 35.6 | 836.6 391.9 44.4 44.0 0.91   # E2
+18206 825.9 378.6 59.3 35.6 |    # 

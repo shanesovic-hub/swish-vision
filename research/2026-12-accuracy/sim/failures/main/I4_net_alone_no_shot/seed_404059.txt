@@ -1,0 +1,15 @@
+# invariant: I4_net_alone_no_shot   why: stayed beside the net after a gap
+# seed: 404059  (reproduce: ./run.sh repro 404059)
+# case: single layup
+# camera: far pos=(7.93,8.62,1.75) f=1440  rim box: Box(x=592.3, y=385.8, w=58.4, h=35.0)
+# noise: HARD pBase=0.85 pNet=0.20 pRim=0.70 burst=0.017/0.46 jit=0.022/0.025 fps=28.2/13.6 fp=0.000
+# shot tag=1 group=X layup rim_in truth=MAKE release=4557 arrive=4558 window_end=7406 rimContacts=1 catch=late
+# event rebound:dribble_out tag=1 group=X 8382..13687
+# fake net_swing tag=2 5434..7872
+# full run: phantom MISS@5667("stayed beside the net after a gap" tag=2 seg=-) during net_swing (case single layup)
+# minimal run: phantom MISS@5667("stayed beside the net after a gap" tag=2 seg=-) during net_swing (case single layup)
+# full frames: 251, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5168 592.3 385.8 58.4 35.0 | 633.1 387.4 30.7 35.3 0.93   # X1
+5633 592.3 385.8 58.4 35.0 | 639.3 413.0 27.7 25.7 0.29   # X2
+5667 592.3 385.8 58.4 35.0 | 639.3 421.9 26.0 26.7 0.53   # X2

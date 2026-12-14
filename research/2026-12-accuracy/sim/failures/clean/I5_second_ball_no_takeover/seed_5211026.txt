@@ -1,0 +1,15 @@
+# invariant: I5_second_ball_no_takeover   why: vanished over the opening
+# seed: 5211026  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5211026)
+# case: twoball three+pass
+# camera: far pos=(3.73,9.70,1.31) f=1598  rim box: Box(x=727.1, y=404.4, w=77.1, h=46.3)
+# noise: pBase=0.98 pNet=0.77 pRim=0.95 burst=0.015/0.69 jit=0.022/0.034 fps=21.7/15.7 fp=0.000
+# shot tag=1 group=X three back_rim truth=MISS release=4064 arrive=5202 window_end=7743 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 7259..11864
+# event pass tag=2 group=B 4380..7870
+# full run: X three/back_rim truth=MISS: alone=[MAKE@6208("vanished over the opening" tag=1 seg=loose)] with-other=[] (three+pass)
+# minimal run: X three/back_rim truth=MISS: alone=[MAKE@6375("vanished over the opening" tag=1 seg=loose)] with-other=[] (three+pass)
+# full frames: 240, minimal frames: 3 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5257 727.1 404.4 77.1 46.3 | 725.9 338.8 38.4 37.6 0.72   # X1
+5298 727.1 404.4 77.1 46.3 | 757.9 373.3 38.3 39.3 0.77   # X1
+6375 727.1 404.4 77.1 46.3 | 595.8 654.9 123.6 52.2 0.63   # B2

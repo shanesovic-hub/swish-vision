@@ -1,0 +1,23 @@
+# invariant: I3_rebound_no_shot   why: came down beside the rim
+# seed: 1284  (reproduce: ./run.sh repro 1284)
+# case: stale shots3>ft gap=2702
+# camera: far pos=(-2.34,9.91,1.67) f=1455  rim box: Box(x=1254.1, y=274.5, w=73.5, h=44.1)
+# noise: HARD pBase=0.78 pNet=0.21 pRim=0.69 burst=0.021/0.38 jit=0.041/0.048 fps=24.6/14.0 fp=0.000
+# shot tag=1 group=E jump front_rim truth=MISS release=4755 arrive=5641 window_end=8489 rimContacts=2 catch=floor
+# shot tag=2 group=E floater swish truth=MAKE release=16297 arrive=17006 window_end=19435 rimContacts=0 catch=floor
+# shot tag=4 group=E layup rim_in truth=MAKE release=27956 arrive=27957 window_end=30792 rimContacts=1 catch=floor
+# shot tag=6 group=X ft rim_in truth=MAKE release=41503 arrive=42578 window_end=45078 rimContacts=3 catch=bounce
+# event rebound:pass_out tag=1 group=E 12925..15365
+# event rebound:pass_out tag=2 group=E 23912..25612
+# event rebound:pass_out tag=4 group=E 35266..37096
+# event rebound:pass_out tag=6 group=X 44588..48998
+# fake net_swing tag=3 17640..19436
+# fake net_swing tag=5 28858..30546
+# full run: phantom MISS@36947("came down beside the rim" tag=4 seg=pass) during rebound:pass_out (case stale shots3>ft gap=2702)
+# minimal run: phantom MISS@36979("came down beside the rim" tag=4 seg=pass) during rebound:pass_out (case stale shots3>ft gap=2702)
+# full frames: 908, minimal frames: 4 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+36583 1254.1 274.5 73.5 44.1 | 1416.5 218.7 59.0 62.2 0.9   # E4
+36781 1254.1 274.5 73.5 44.1 | 1419.6 227.4 70.2 78.4 0.77   # E4
+36914 1254.1 274.5 73.5 44.1 | 1416.6 311.7 91.3 95.1 0.77   # E4
+36979 1254.1 274.5 73.5 44.1 | 1416.8 397.1 105.7 98.9 0.78   # E4

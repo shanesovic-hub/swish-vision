@@ -1,0 +1,18 @@
+# invariant: I1_one_result_per_shot   why: expanded in free fall beside the net
+# seed: 564574  (reproduce: ./run.sh repro 564574)
+# case: single layup_glass
+# camera: front pos=(2.41,9.25,1.39) f=1377  rim box: Box(x=657.0, y=386.1, w=70.7, h=42.4)
+# noise: pBase=0.90 pNet=0.24 pRim=0.83 burst=0.007/0.47 jit=0.029/0.042 fps=15.4/11.3 fp=0.000
+# shot tag=1 group=X layup_glass stuck truth=MISS release=4714 arrive=4715 window_end=10523 rimContacts=25 catch=timeout
+# event rebound:carry_out tag=1 group=X 13714..21559
+# full run: shot layup_glass/stuck truth=MISS calls=[MAKE@6400("vanished over the opening" tag=1 seg=flight), MISS@8599("expanded in free fall beside the net" tag=1 seg=flight)]
+# minimal run: shot layup_glass/stuck truth=MISS calls=[MAKE@6400("vanished over the opening" tag=1 seg=flight), MISS@8599("expanded in free fall beside the net" tag=1 seg=flight)]
+# full frames: 313, minimal frames: 7 (shrunk in 12 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5366 657.0 386.1 70.7 42.4 | 678.7 352.2 34.9 38.0 0.77   # X1
+5501 657.0 386.1 70.7 42.4 | 667.2 371.8 37.3 34.1 0.74   # X1
+6400 657.0 386.1 70.7 42.4 |    # 
+8333 657.0 386.1 70.7 42.4 | 686.8 379.9 36.3 35.7 0.72   # X1
+8467 657.0 386.1 70.7 42.4 | 673.6 420.8 37.2 35.7 0.85   # X1
+8533 657.0 386.1 70.7 42.4 | 664.9 450.0 35.6 39.7 0.82   # X1
+8599 657.0 386.1 70.7 42.4 | 657.4 488.7 39.6 39.5 0.94   # X1

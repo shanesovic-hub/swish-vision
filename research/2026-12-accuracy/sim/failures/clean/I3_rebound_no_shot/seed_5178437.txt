@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: bounced off the rim
+# seed: 5178437  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5178437)
+# case: single layup
+# camera: front_diag pos=(-3.66,7.34,1.52) f=1524  rim box: Box(x=561.1, y=296.4, w=89.7, h=53.8)
+# noise: pBase=0.89 pNet=0.61 pRim=0.91 burst=0.015/0.53 jit=0.021/0.022 fps=27.0/16.0 fp=0.000
+# shot tag=1 group=X layup rim_in truth=MAKE release=4017 arrive=4018 window_end=6782 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=X 6232..10442
+# full run: phantom MISS@7971("bounced off the rim" tag=1 seg=pass) during rebound:pass_out (case single layup)
+# minimal run: phantom MISS@7971("bounced off the rim" tag=1 seg=pass) during rebound:pass_out (case single layup)
+# full frames: 283, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7569 561.1 296.4 89.7 53.8 | 556.8 269.9 73.8 77.8 0.85   # X1
+7602 561.1 296.4 89.7 53.8 | 553.1 253.8 77.3 78.9 0.91   # X1
+7904 561.1 296.4 89.7 53.8 | 403.6 276.9 135.2 139.5 0.84   # X1
+7971 561.1 296.4 89.7 53.8 | 375.5 366.9 79.1 179.8 0.69   # X1

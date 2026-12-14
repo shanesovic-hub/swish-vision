@@ -1,0 +1,16 @@
+# invariant: Ix_other_phantom   why: came down beside the rim
+# seed: 393154  (reproduce: ./run.sh repro 393154)
+# case: twoball three+rest
+# camera: front_diag pos=(-2.54,4.51,1.70) f=1352  rim box: Box(x=847.2, y=236.7, w=126.5, h=75.9)
+# noise: HARD pBase=0.82 pNet=0.47 pRim=0.70 burst=0.036/0.50 jit=0.029/0.021 fps=21.6/11.5 fp=0.002
+# shot tag=1 group=X three rim_in truth=MAKE release=3440 arrive=4608 window_end=7100 rimContacts=1 catch=late
+# event rebound:overhead_out tag=1 group=X 8100..18095
+# event rest tag=2 group=B 871..12991
+# full run: phantom MISS@4932("came down beside the rim" tag=2 seg=rest) during rest (case twoball three+rest)
+# minimal run: phantom MISS@4932("came down beside the rim" tag=2 seg=rest) during rest (case twoball three+rest)
+# full frames: 299, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4698 847.2 236.7 126.5 75.9 | 950.9 185.9 71.6 77.6 0.72   # X1
+4798 847.2 236.7 126.5 75.9 | 877.7 300.0 59.8 61.1 0.82   # X1
+4865 847.2 236.7 126.5 75.9 | 1110.7 750.9 21.8 16.2 0.79   # B2
+4932 847.2 236.7 126.5 75.9 | 1110.4 750.6 22.2 16.9 0.71   # B2

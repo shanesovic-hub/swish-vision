@@ -1,0 +1,18 @@
+# invariant: I6_no_stale_state   why: vanished into the net
+# seed: 68159  (reproduce: ./run.sh repro 68159)
+# case: stale shot_cut>jump gap=870
+# camera: low pos=(-0.09,5.42,0.60) f=1314  rim box: Box(x=1127.7, y=384.0, w=112.4, h=67.4)
+# noise: pBase=0.95 pNet=0.53 pRim=0.97 burst=0.006/0.55 jit=0.035/0.028 fps=29.3/14.1 fp=0.000
+# shot tag=1 group=E jump rim_in truth=MAKE release=3377 arrive=4180 window_end=6212 rimContacts=1 catch=late
+# shot tag=3 group=X jump back_rim truth=MISS release=6412 arrive=7049 window_end=9990 rimContacts=2 catch=bounce
+# event rebound:hold_near_rim tag=3 group=X 9552..19692
+# fake net_swing tag=2 4706..6982
+# full run: X jump/back_rim truth=MISS: alone=[MISS@7966("came down beside the rim" tag=3 seg=flight)] with-other=[MAKE@6403("vanished into the net" tag=2 seg=-), MISS@7966("came down beside the rim" tag=3 seg=flight)] (shot_cut>jump gap=870)
+# minimal run: X jump/back_rim truth=MISS: alone=[] with-other=[MAKE@6470("vanished into the net" tag=2 seg=-)] (shot_cut>jump gap=870)
+# full frames: 400, minimal frames: 5 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4299 1127.7 384.0 112.4 67.4 | 1220.6 318.2 54.4 57.1 0.71   # E1
+4333 1127.7 384.0 112.4 67.4 | 1196.6 350.0 56.4 59.1 0.86   # E1
+4734 1127.7 384.0 112.4 67.4 | 1187.2 423.0 42.6 46.0 0.54   # E2
+5066 1127.7 384.0 112.4 67.4 | 1193.1 437.7 43.7 45.9 0.29   # E2
+6470 1127.7 384.0 112.4 67.4 |    # 

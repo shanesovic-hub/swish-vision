@@ -1,0 +1,13 @@
+# invariant: I3_rebound_no_shot   why: went through the ring
+# seed: 5003457  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5003457)
+# case: nonshot loose_bounce
+# camera: far pos=(5.79,9.08,1.29) f=1395  rim box: Box(x=718.7, y=213.9, w=69.6, h=41.8)
+# noise: pBase=0.88 pNet=0.54 pRim=0.98 burst=0.006/0.41 jit=0.042/0.045 fps=13.8/15.4 fp=0.000
+# event loose_bounce tag=1 group=E 2845..10745
+# full run: phantom MAKE@3138("went through the ring" tag=1 seg=loose) during loose_bounce (case nonshot loose_bounce)
+# minimal run: phantom MAKE@3138("went through the ring" tag=1 seg=loose) during loose_bounce (case nonshot loose_bounce)
+# full frames: 222, minimal frames: 3 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2871 718.7 213.9 69.6 41.8 | 706.6 162.3 52.7 48.0 0.85   # E1
+3070 718.7 213.9 69.6 41.8 | 776.6 260.6 47.2 51.5 0.7   # E1
+3138 718.7 213.9 69.6 41.8 | 803.7 305.8 50.3 50.3 0.87   # E1

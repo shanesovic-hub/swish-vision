@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: crossed outside the ring
+# seed: 201  (reproduce: ./run.sh repro 201)
+# case: stale net_swing>jump gap=1930
+# camera: front pos=(-0.25,9.56,1.58) f=1362  rim box: Box(x=878.0, y=389.9, w=69.8, h=41.9)
+# noise: pBase=0.90 pNet=0.49 pRim=0.94 burst=0.012/0.50 jit=0.018/0.024 fps=21.7/12.7 fp=0.013
+# shot tag=2 group=X jump swish truth=MAKE release=9833 arrive=10677 window_end=13152 rimContacts=0 catch=late
+# event net_swing tag=1 group=E 1953..6253
+# event rebound:hold_near_rim tag=2 group=X 14148..25103
+# fake net_swing tag=1 1953..6253
+# full run: phantom MISS@17750("crossed outside the ring" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale net_swing>jump gap=1930)
+# minimal run: phantom MISS@17126("crossed outside the ring" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale net_swing>jump gap=1930)
+# full frames: 379, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+17043 878.0 389.9 69.8 41.9 | 1053.4 305.9 19.5 23.7 0.33   # env-1
+17126 878.0 389.9 69.8 41.9 | 940.3 516.1 35.8 37.1 0.7   # X2

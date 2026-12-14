@@ -1,0 +1,17 @@
+# invariant: I6_no_stale_state   why: dropped outside the net
+# seed: 2092841  (reproduce: ./run.sh repro 2092841)
+# case: stale shot_cut>layup_glass gap=446
+# camera: far pos=(0.69,12.49,1.35) f=1370  rim box: Box(x=818.0, y=271.2, w=51.3, h=30.8)
+# noise: pBase=0.87 pNet=0.20 pRim=0.92 burst=0.009/0.41 jit=0.035/0.050 fps=12.5/11.5 fp=0.000
+# shot tag=1 group=E floater swish truth=MAKE release=3496 arrive=4067 window_end=5986 rimContacts=0 catch=late
+# shot tag=3 group=X layup_glass bank_in truth=MAKE release=5937 arrive=5944 window_end=9335 rimContacts=2 catch=late
+# event rebound:carry_out tag=3 group=X 10312..16782
+# fake net_swing tag=2 4664..6719
+# full run: X layup_glass/bank_in truth=MAKE: alone=[MAKE@7439("reappeared under the net" tag=3 seg=flight)] with-other=[MISS@5742("dropped outside the net" tag=3 seg=lift), MAKE@7439("reappeared under the net" tag=3 seg=flight)] (shot_cut>layup_glass gap=446)
+# minimal run: X layup_glass/bank_in truth=MAKE: alone=[] with-other=[MISS@5742("dropped outside the net" tag=3 seg=lift)] (shot_cut>layup_glass gap=446)
+# full frames: 240, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4165 818.0 271.2 51.3 30.8 | 873.0 207.0 27.9 27.9 0.97   # E1
+4842 818.0 271.2 51.3 30.8 | 852.9 281.7 19.3 10.9 0.5   # E2
+4942 818.0 271.2 51.3 30.8 | 851.2 289.9 17.1 10.6 0.31   # E2
+5742 818.0 271.2 51.3 30.8 | 794.7 452.8 25.3 18.5 0.61   # X3

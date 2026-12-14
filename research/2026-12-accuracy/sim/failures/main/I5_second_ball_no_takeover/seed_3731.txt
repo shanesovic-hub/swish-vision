@@ -1,0 +1,15 @@
+# invariant: I5_second_ball_no_takeover   why: came down beside the rim (not seen going up)
+# seed: 3731  (reproduce: ./run.sh repro 3731)
+# case: twoball bank+hold_high
+# camera: far pos=(-4.50,9.93,1.17) f=1453  rim box: Box(x=695.7, y=221.0, w=65.4, h=39.2)
+# noise: pBase=0.92 pNet=0.43 pRim=0.96 burst=0.009/0.57 jit=0.016/0.058 fps=28.2/11.9 fp=0.000
+# shot tag=1 group=X bank stuck truth=MISS release=2836 arrive=3518 window_end=7659 rimContacts=13 catch=bounce
+# event rebound:dribble_out tag=1 group=X 7191..13096
+# event hold_high tag=2 group=B 3240..10785
+# full run: X bank/stuck truth=MISS: alone=[MISS@5663("came down beside the rim (not seen going up)" tag=1 seg=flight)] with-other=[] (bank+hold_high)
+# minimal run: X bank/stuck truth=MISS: alone=[MISS@5864("came down beside the rim (not seen going up)" tag=1 seg=loose)] with-other=[] (bank+hold_high)
+# full frames: 281, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5730 695.7 221.0 65.4 39.2 | 813.1 315.9 34.9 32.5 0.89; 690.3 339.4 35.2 39.1 0.88   # X1,B2
+5831 695.7 221.0 65.4 39.2 | 822.9 379.0 33.3 34.9 0.8   # X1
+5864 695.7 221.0 65.4 39.2 | 826.6 403.0 32.1 34.3 0.92   # X1

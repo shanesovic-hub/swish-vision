@@ -1,0 +1,16 @@
+# invariant: I5b_second_shot_changes_result   why: vanished into the net
+# seed: 5281969  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5281969)
+# case: twoball floater+other_shot
+# camera: front pos=(2.22,6.91,1.23) f=1320  rim box: Box(x=925.6, y=368.7, w=84.4, h=50.6)
+# noise: pBase=0.93 pNet=0.39 pRim=0.87 burst=0.015/0.47 jit=0.025/0.046 fps=20.2/13.2 fp=0.000
+# shot tag=1 group=X floater rim_in truth=MAKE release=3726 arrive=4467 window_end=7421 rimContacts=3 catch=late
+# shot tag=2 group=B floater rim_in truth=MAKE release=4536 arrive=5190 window_end=7645 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=1 group=X 8401..14641
+# event rebound:pass_out tag=2 group=B 7041..10421
+# full run: X floater/rim_in truth=MAKE: alone=[MAKE@5816("vanished into the net" tag=1 seg=loose)] with-other=[] (floater+other_shot)
+# minimal run: X floater/rim_in truth=MAKE: alone=[MAKE@5816("vanished into the net" tag=1 seg=loose)] with-other=[] (floater+other_shot)
+# full frames: 263, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5169 925.6 368.7 84.4 50.6 | 959.9 376.5 42.0 38.1 0.7   # X1
+5210 925.6 368.7 84.4 50.6 | 961.3 383.1 29.4 35.5 0.63   # X1
+5816 925.6 368.7 84.4 50.6 | 940.3 587.9 45.9 51.1 0.95   # B2

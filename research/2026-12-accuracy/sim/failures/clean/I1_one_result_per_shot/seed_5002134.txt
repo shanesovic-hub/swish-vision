@@ -1,0 +1,21 @@
+# invariant: I1_one_result_per_shot   why: first seen falling through the net
+# seed: 5002134  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5002134)
+# case: stale shot>bank gap=1745
+# camera: front_diag pos=(6.30,5.58,1.25) f=1330  rim box: Box(x=564.8, y=397.8, w=83.1, h=49.9)
+# noise: pBase=0.98 pNet=0.61 pRim=0.94 burst=0.011/0.46 jit=0.024/0.023 fps=20.5/10.8 fp=0.000
+# shot tag=1 group=E jump swish truth=MAKE release=4732 arrive=5528 window_end=7904 rimContacts=0 catch=air
+# shot tag=2 group=X bank stuck truth=MISS release=21342 arrive=21919 window_end=27990 rimContacts=34 catch=bounce
+# event rebound:hold_near_rim tag=1 group=E 6997..18272
+# event rebound:dribble_out tag=2 group=X 27582..32357
+# full run: shot bank/stuck truth=MISS calls=[MAKE@23256("vanished over the opening" tag=2 seg=flight), MAKE@26003("first seen falling through the net" tag=2 seg=flight)]
+# minimal run: shot bank/stuck truth=MISS calls=[MAKE@24547("vanished over the opening" tag=2 seg=flight), MAKE@26045("first seen falling through the net" tag=2 seg=flight)]
+# full frames: 479, minimal frames: 8 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+22083 564.8 397.8 83.1 49.9 | 571.6 337.8 41.1 41.0 0.83   # X2
+22167 564.8 397.8 83.1 49.9 | 556.2 383.0 38.9 40.3 0.97   # X2
+23672 564.8 397.8 83.1 49.9 | 625.1 393.6 40.3 39.9 0.95   # X2
+23754 564.8 397.8 83.1 49.9 | 623.6 395.3 39.3 39.4 0.92   # X2
+24547 564.8 397.8 83.1 49.9 |    # 
+25921 564.8 397.8 83.1 49.9 | 596.9 427.2 42.0 41.2 0.93   # X2
+26003 564.8 397.8 83.1 49.9 | 588.3 465.8 42.5 41.4 0.77   # X2
+26045 564.8 397.8 83.1 49.9 | 587.5 492.5 42.3 43.3 0.95   # X2

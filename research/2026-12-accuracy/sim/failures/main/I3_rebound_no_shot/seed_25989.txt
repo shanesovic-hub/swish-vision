@@ -1,0 +1,18 @@
+# invariant: I3_rebound_no_shot   why: first seen falling through the net
+# seed: 25989  (reproduce: ./run.sh repro 25989)
+# case: twoball jump+other_shot
+# camera: far pos=(5.62,10.53,1.66) f=1535  rim box: Box(x=852.6, y=353.9, w=65.2, h=39.1)
+# noise: pBase=0.95 pNet=0.49 pRim=0.93 burst=0.007/0.58 jit=0.041/0.046 fps=20.4/12.2 fp=0.016
+# shot tag=1 group=X jump swish truth=MAKE release=3423 arrive=4105 window_end=6749 rimContacts=0 catch=late
+# shot tag=2 group=B jump front_rim truth=MISS release=4537 arrive=5615 window_end=8914 rimContacts=5 catch=air
+# event rebound:pass_out tag=1 group=X 7753..10863
+# event rebound:dribble_out tag=2 group=B 7112..13267
+# full run: second call during retrieve after shot jump/front_rim: [MAKE@4404("went through the ring" tag=2 seg=lift), MAKE@7164("first seen falling through the net" tag=2 seg=retrieve)]
+# minimal run: second call during retrieve after shot jump/front_rim: [MISS@4404("in front of the rim" tag=2 seg=lift), MAKE@7164("first seen falling through the net" tag=2 seg=retrieve)]
+# full frames: 243, minimal frames: 5 (shrunk in 12 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4336 852.6 353.9 65.2 39.1 | 898.5 360.2 32.2 31.3 0.77   # X1
+4404 852.6 353.9 65.2 39.1 | 847.4 493.6 43.8 47.1 0.68   # B2
+6998 852.6 353.9 65.2 39.1 | 895.0 376.5 30.4 32.7 0.82   # B2
+7098 852.6 353.9 65.2 39.1 | 898.9 410.9 32.4 30.1 0.87   # B2
+7164 852.6 353.9 65.2 39.1 | 899.6 431.4 28.8 31.0 0.86   # B2

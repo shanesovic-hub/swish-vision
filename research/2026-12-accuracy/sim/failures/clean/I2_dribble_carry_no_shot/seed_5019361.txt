@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: dropped outside the net
+# seed: 5019361  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5019361)
+# case: twoball floater+hold_high
+# camera: side pos=(-5.33,0.35,1.11) f=1306  rim box: Box(x=1024.0, y=206.0, w=116.7, h=70.0)
+# noise: pBase=0.88 pNet=0.49 pRim=0.82 burst=0.004/0.51 jit=0.030/0.028 fps=27.2/12.7 fp=0.000
+# shot tag=1 group=X floater swish truth=MAKE release=3131 arrive=3830 window_end=6460 rimContacts=0 catch=late
+# event rebound:carry_out tag=1 group=X 7461..13826
+# event hold_high tag=2 group=B 2366..9421
+# full run: phantom MISS@4140("dropped outside the net" tag=2 seg=hold_high) during hold_high (case twoball floater+hold_high)
+# minimal run: phantom MISS@4173("dropped outside the net" tag=2 seg=hold_high) during hold_high (case twoball floater+hold_high)
+# full frames: 299, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4041 1024.0 206.0 116.7 70.0 | 1063.7 175.7 55.3 57.3 0.72   # X1
+4107 1024.0 206.0 116.7 70.0 | 1096.0 226.6 41.7 31.9 0.65   # X1
+4173 1024.0 206.0 116.7 70.0 | 968.4 402.9 56.3 60.4 0.73   # B2

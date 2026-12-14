@@ -1,0 +1,18 @@
+# invariant: I1_one_result_per_shot   why: came down beside the rim
+# seed: 4670  (reproduce: ./run.sh repro 4670)
+# case: single layup
+# camera: close pos=(4.43,2.15,1.11) f=1582  rim box: Box(x=1003.2, y=244.1, w=153.3, h=92.0)
+# noise: pBase=0.97 pNet=0.34 pRim=0.96 burst=0.010/0.48 jit=0.016/0.029 fps=25.0/13.1 fp=0.013
+# shot tag=1 group=X layup swish truth=MAKE release=3482 arrive=3491 window_end=6501 rimContacts=0 catch=bounce
+# event rebound:dribble_out tag=1 group=X 5917..11532
+# fake net_swing tag=2 4334..6556
+# full run: shot layup/swish truth=MAKE calls=[MAKE@4233("went through the ring" tag=1 seg=flight), MISS@5852("came down beside the rim" tag=1 seg=loose)]
+# minimal run: shot layup/swish truth=MAKE calls=[MAKE@4299("went through the ring" tag=1 seg=flight), MISS@5852("came down beside the rim" tag=1 seg=loose)]
+# full frames: 220, minimal frames: 6 (shrunk in 10 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4098 1003.2 244.1 153.3 92.0 | 1075.4 261.6 71.3 78.3 0.76   # X1
+4233 1003.2 244.1 153.3 92.0 | 1064.8 343.4 52.4 59.9 0.69   # X1
+4299 1003.2 244.1 153.3 92.0 | 1064.6 385.3 55.7 47.9 0.63   # X1
+5719 1003.2 244.1 153.3 92.0 | 1364.5 116.4 95.2 70.1 0.35   # env-1
+5785 1003.2 244.1 153.3 92.0 | 1078.6 329.7 47.9 23.1 0.4   # X2
+5852 1003.2 244.1 153.3 92.0 | 1125.9 831.4 80.5 82.4 0.75   # X1

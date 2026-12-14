@@ -1,0 +1,19 @@
+# invariant: I1_one_result_per_shot   why: stayed beside the net after a gap
+# seed: 5221269  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5221269)
+# case: twoball jump+other_shot
+# camera: low pos=(0.57,5.98,0.54) f=1500  rim box: Box(x=557.3, y=356.7, w=123.5, h=74.1)
+# noise: pBase=0.98 pNet=0.56 pRim=0.87 burst=0.012/0.48 jit=0.047/0.044 fps=10.1/14.6 fp=0.000
+# shot tag=1 group=X jump front_rim truth=MISS release=4805 arrive=5693 window_end=9561 rimContacts=9 catch=bounce
+# shot tag=2 group=B layup swish truth=MAKE release=5378 arrive=5379 window_end=8231 rimContacts=0 catch=bounce
+# event rebound:carry_out tag=1 group=X 8950..15400
+# event rebound:carry_out tag=2 group=B 7573..14628
+# full run: shot jump/front_rim truth=MISS calls=[MAKE@6117("went through the ring" tag=1 seg=flight), MISS@7684("stayed beside the net after a gap" tag=1 seg=flight)]
+# minimal run: shot jump/front_rim truth=MISS calls=[MAKE@6117("went through the ring" tag=1 seg=flight), MISS@7684("stayed beside the net after a gap" tag=1 seg=flight)]
+# full frames: 266, minimal frames: 6 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5915 557.3 356.7 123.5 74.1 | 628.1 303.2 56.1 55.8 0.72   # X1
+6016 557.3 356.7 123.5 74.1 | 624.7 432.0 51.1 24.6 0.72   # B2
+6117 557.3 356.7 123.5 74.1 | 586.7 309.8 53.1 57.4 0.97   # X1
+7350 557.3 356.7 123.5 74.1 | 633.0 340.9 56.9 62.3 0.92   # X1
+7585 557.3 356.7 123.5 74.1 | 671.9 456.0 69.0 66.1 0.77   # X1
+7684 557.3 356.7 123.5 74.1 | 694.5 550.4 64.0 68.9 0.85   # X1

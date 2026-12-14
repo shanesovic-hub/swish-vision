@@ -1,0 +1,8 @@
+look=800 model=gbm wrong=69 of 2122
+  th=0.3 flips= 24 fix=  7 break= 17 net=-10 sessions_negative=5
+  th=0.4 flips= 14 fix=  6 break=  8 net=-2 sessions_negative=4
+  th=0.5 flips= 10 fix=  4 break=  6 net=-2 sessions_negative=3
+  th=0.6 flips=  9 fix=  4 break=  5 net=-1 sessions_negative=2
+  th=0.7 flips=  5 fix=  3 break=  2 net=+1 sessions_negative=0
+  th=0.8 flips=  1 fix=  1 break=  0 net=+1 sessions_negative=0
+  th=0.9 flips=  0 fix=  0 break=  0 net=+0 sessions_negative=0

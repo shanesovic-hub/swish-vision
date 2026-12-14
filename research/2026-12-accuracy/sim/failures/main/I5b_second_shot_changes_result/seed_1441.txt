@@ -1,0 +1,17 @@
+# invariant: I5b_second_shot_changes_result   why: came down beside the rim (not seen going up)
+# seed: 1441  (reproduce: ./run.sh repro 1441)
+# case: twoball jump+other_shot
+# camera: far pos=(12.72,0.18,1.56) f=1412  rim box: Box(x=1170.2, y=356.7, w=54.7, h=32.8)
+# noise: pBase=0.90 pNet=0.57 pRim=0.97 burst=0.012/0.32 jit=0.029/0.038 fps=26.7/10.3 fp=0.003
+# shot tag=1 group=X jump stuck truth=MISS release=3881 arrive=4897 window_end=8758 rimContacts=13 catch=timeout
+# shot tag=2 group=B bank back_rim truth=MISS release=5149 arrive=5789 window_end=8429 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 12881..16761
+# event rebound:dribble_out tag=2 group=B 7924..12784
+# full run: X jump/stuck truth=MISS: alone=[MISS@6729("came down beside the rim (not seen going up)" tag=1 seg=flight)] with-other=[] (jump+other_shot)
+# minimal run: X jump/stuck truth=MISS: alone=[MISS@6762("came down beside the rim (not seen going up)" tag=1 seg=flight)] with-other=[] (jump+other_shot)
+# full frames: 283, minimal frames: 4 (shrunk in 17 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6497 1170.2 356.7 54.7 32.8 | 1261.4 449.9 26.6 25.0 0.9   # B2
+6696 1170.2 356.7 54.7 32.8 | 1252.3 391.0 27.3 28.4 0.97   # X1
+6729 1170.2 356.7 54.7 32.8 | 1256.3 402.8 26.9 28.9 0.76   # X1
+6762 1170.2 356.7 54.7 32.8 | 1257.7 414.2 29.1 28.5 0.79   # X1

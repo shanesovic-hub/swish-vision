@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: vanished into the net
+# seed: 98809  (reproduce: ./run.sh repro 98809)
+# case: twoball layup_glass+dribble_under
+# camera: low pos=(-3.78,5.43,0.44) f=1339  rim box: Box(x=1084.4, y=264.2, w=97.8, h=58.7)
+# noise: HARD pBase=0.83 pNet=0.31 pRim=0.83 burst=0.030/0.35 jit=0.042/0.041 fps=10.2/14.2 fp=0.018
+# shot tag=1 group=X layup_glass front_rim truth=MISS release=3859 arrive=4031 window_end=6625 rimContacts=1 catch=air
+# event rebound:pass_out tag=1 group=X 4824..8739
+# event dribble_under tag=2 group=B 2556..14831
+# full run: phantom MAKE@10296("vanished into the net" tag=2 seg=dribble) during dribble_under (case twoball layup_glass+dribble_under)
+# minimal run: phantom MAKE@10296("vanished into the net" tag=2 seg=dribble) during dribble_under (case twoball layup_glass+dribble_under)
+# full frames: 240, minimal frames: 3 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9528 1084.4 264.2 97.8 58.7 | 1118.5 276.1 62.0 56.4 0.92   # B2
+9595 1084.4 264.2 97.8 58.7 | 1113.9 320.6 59.1 68.8 0.73   # B2
+10296 1084.4 264.2 97.8 58.7 |    # 

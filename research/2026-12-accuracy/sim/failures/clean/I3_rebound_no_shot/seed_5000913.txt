@@ -1,0 +1,13 @@
+# invariant: I3_rebound_no_shot   why: crossed outside the ring
+# seed: 5000913  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000913)
+# case: single floater
+# camera: front pos=(1.83,8.11,1.66) f=1421  rim box: Box(x=1055.8, y=395.3, w=82.1, h=49.3)
+# noise: pBase=0.94 pNet=0.78 pRim=0.85 burst=0.013/0.50 jit=0.049/0.057 fps=23.8/10.6 fp=0.000
+# shot tag=1 group=X floater front_rim truth=MISS release=4218 arrive=5033 window_end=7819 rimContacts=2 catch=floor
+# event rebound:pass_out tag=1 group=X 12278..15873
+# full run: phantom MISS@14076("crossed outside the ring" tag=1 seg=pass) during rebound:pass_out (case single floater)
+# minimal run: phantom MISS@14076("crossed outside the ring" tag=1 seg=pass) during rebound:pass_out (case single floater)
+# full frames: 246, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+13976 1055.8 395.3 82.1 49.3 | 1315.3 370.3 53.4 136.2 0.7   # X1
+14076 1055.8 395.3 82.1 49.3 | 940.2 554.4 142.3 139.9 0.72   # X1

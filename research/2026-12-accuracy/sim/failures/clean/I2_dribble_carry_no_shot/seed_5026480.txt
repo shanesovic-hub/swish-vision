@@ -1,0 +1,16 @@
+# invariant: I2_dribble_carry_no_shot   why: came out the side of the net
+# seed: 5026480  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5026480)
+# case: twoball floater+hold_high
+# camera: side pos=(6.09,0.12,1.31) f=1523  rim box: Box(x=941.0, y=205.4, w=121.1, h=72.6)
+# noise: pBase=0.90 pNet=0.39 pRim=0.93 burst=0.012/0.62 jit=0.030/0.033 fps=15.1/12.3 fp=0.000
+# shot tag=1 group=X floater swish truth=MAKE release=4206 arrive=4736 window_end=7448 rimContacts=0 catch=late
+# event rebound:carry_out tag=1 group=X 8451..15346
+# event hold_high tag=2 group=B 2951..10511
+# full run: phantom MAKE@5232("came out the side of the net" tag=2 seg=hold_high) during hold_high (case twoball floater+hold_high)
+# minimal run: phantom MAKE@5232("came out the side of the net" tag=2 seg=hold_high) during hold_high (case twoball floater+hold_high)
+# full frames: 238, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5065 941.0 205.4 121.1 72.6 | 1010.9 206.0 58.8 65.2 0.92   # X1
+5131 941.0 205.4 121.1 72.6 | 992.8 263.2 59.2 31.1 0.55   # X1
+5198 941.0 205.4 121.1 72.6 | 1081.2 416.9 59.3 61.9 0.79   # B2
+5232 941.0 205.4 121.1 72.6 | 1076.3 421.7 59.2 58.9 0.8   # B2

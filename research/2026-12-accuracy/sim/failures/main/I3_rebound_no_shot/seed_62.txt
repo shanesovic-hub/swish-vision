@@ -1,0 +1,13 @@
+# invariant: I3_rebound_no_shot   why: came down beside the rim
+# seed: 62  (reproduce: ./run.sh repro 62)
+# case: nonshot loose_bounce
+# camera: low pos=(5.42,5.87,0.25) f=1425  rim box: Box(x=1073.0, y=247.3, w=85.7, h=51.4)
+# noise: pBase=0.92 pNet=0.50 pRim=0.89 burst=0.004/0.37 jit=0.034/0.057 fps=27.4/11.3 fp=0.000
+# event loose_bounce tag=1 group=E 2152..10052
+# full run: phantom MISS@2431("came down beside the rim" tag=1 seg=loose) during loose_bounce (case nonshot loose_bounce)
+# minimal run: phantom MISS@2431("came down beside the rim" tag=1 seg=loose) during loose_bounce (case nonshot loose_bounce)
+# full frames: 173, minimal frames: 3 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2300 1073.0 247.3 85.7 51.4 | 1139.1 242.2 66.3 61.2 0.97   # E1
+2333 1073.0 247.3 85.7 51.4 | 1143.1 264.0 63.4 63.1 0.79   # E1
+2431 1073.0 247.3 85.7 51.4 | 1165.3 331.9 62.6 63.8 0.79   # E1

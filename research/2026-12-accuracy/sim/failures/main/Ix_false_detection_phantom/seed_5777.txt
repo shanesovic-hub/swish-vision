@@ -1,0 +1,17 @@
+# invariant: Ix_false_detection_phantom   why: reappeared under the net
+# seed: 5777  (reproduce: ./run.sh repro 5777)
+# case: twoball layup_glass+rest
+# camera: front_diag pos=(5.05,7.03,1.08) f=1511  rim box: Box(x=906.6, y=249.8, w=87.2, h=52.3)
+# noise: pBase=0.97 pNet=0.46 pRim=0.90 burst=0.007/0.53 jit=0.039/0.032 fps=27.9/12.9 fp=0.002
+# shot tag=1 group=X layup_glass stuck truth=MAKE release=4112 arrive=4141 window_end=8854 rimContacts=19 catch=late
+# event rebound:pass_out tag=1 group=X 9827..13527
+# event rest tag=3 group=B 500..13600
+# fake net_swing tag=2 6975..8767
+# full run: phantom MAKE@4132("reappeared under the net" tag=-2 seg=-) during rest (case twoball layup_glass+rest)
+# full run: phantom MAKE@6198("went through the ring" tag=-2 seg=-) during rest (case twoball layup_glass+rest)
+# minimal run: phantom MAKE@4132("reappeared under the net" tag=-2 seg=-) during rest (case twoball layup_glass+rest)
+# full frames: 281, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3000 906.6 249.8 87.2 52.3 | 1109.9 210.6 27.9 22.0 0.32   # env-1
+4099 906.6 249.8 87.2 52.3 | 914.1 272.8 44.3 46.4 0.84   # X1
+4132 906.6 249.8 87.2 52.3 | 957.6 480.8 43.5 43.5 0.26   # env-2

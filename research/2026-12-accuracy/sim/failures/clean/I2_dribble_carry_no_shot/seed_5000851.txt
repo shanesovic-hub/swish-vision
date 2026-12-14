@@ -1,0 +1,14 @@
+# invariant: I2_dribble_carry_no_shot   why: went through the ring
+# seed: 5000851  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000851)
+# case: twoball ft+hold_high
+# camera: side pos=(7.59,0.22,1.68) f=1386  rim box: Box(x=1260.8, y=365.1, w=89.8, h=53.9)
+# noise: pBase=0.90 pNet=0.67 pRim=0.97 burst=0.006/0.57 jit=0.018/0.042 fps=24.2/15.6 fp=0.000
+# shot tag=1 group=X ft front_rim truth=MISS release=4558 arrive=5560 window_end=9252 rimContacts=10 catch=timeout
+# event rebound:dribble_out tag=1 group=X 13558..17613
+# event hold_high tag=2 group=B 4435..12650
+# full run: phantom MAKE@7204("went through the ring" tag=2 seg=hold_high) during hold_high (case twoball ft+hold_high)
+# minimal run: phantom MAKE@7004("went through the ring" tag=2 seg=hold_high) during hold_high (case twoball ft+hold_high)
+# full frames: 377, minimal frames: 2 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6870 1260.8 365.1 89.8 53.9 | 1277.8 372.8 42.9 42.6 0.97   # X1
+7004 1260.8 365.1 89.8 53.9 | 1422.6 489.2 46.4 49.4 0.84   # B2

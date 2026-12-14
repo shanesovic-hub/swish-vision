@@ -1,0 +1,16 @@
+# invariant: I2_dribble_carry_no_shot   why: vanished over the opening
+# seed: 5027289  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5027289)
+# case: stale pass>jump gap=1018
+# camera: far pos=(-4.88,10.27,1.26) f=1571  rim box: Box(x=1070.0, y=319.2, w=62.4, h=37.4)
+# noise: pBase=0.92 pNet=0.50 pRim=0.97 burst=0.011/0.36 jit=0.047/0.024 fps=20.1/14.6 fp=0.000
+# shot tag=2 group=X jump front_rim truth=MISS release=9086 arrive=9834 window_end=12313 rimContacts=1 catch=air
+# event pass tag=1 group=E 2373..6408
+# event rebound:pass_out tag=2 group=X 10511..13791
+# full run: phantom MAKE@3965("vanished over the opening" tag=1 seg=carry) during pass (case stale pass>jump gap=1018)
+# minimal run: phantom MAKE@4628("vanished over the opening" tag=1 seg=carry) during pass (case stale pass>jump gap=1018)
+# full frames: 291, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3163 1070.0 319.2 62.4 37.4 | 1233.0 300.0 51.0 54.7 0.84   # E1
+3295 1070.0 319.2 62.4 37.4 | 1132.7 306.5 59.2 60.3 0.81   # E1
+3329 1070.0 319.2 62.4 37.4 | 1107.9 315.4 60.8 62.1 0.73   # E1
+4628 1070.0 319.2 62.4 37.4 |    # 

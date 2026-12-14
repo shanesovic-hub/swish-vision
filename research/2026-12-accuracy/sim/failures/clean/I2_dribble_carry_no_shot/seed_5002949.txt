@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: fell past the net
+# seed: 5002949  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5002949)
+# case: twoball three+hold_high
+# camera: close pos=(-3.56,1.88,1.20) f=1476  rim box: Box(x=594.8, y=367.5, w=171.1, h=102.6)
+# noise: pBase=0.86 pNet=0.70 pRim=0.85 burst=0.011/0.51 jit=0.038/0.033 fps=27.4/12.1 fp=0.000
+# shot tag=1 group=X three swish truth=MAKE release=4482 arrive=5511 window_end=7787 rimContacts=0 catch=floor
+# event rebound:dribble_out tag=1 group=X 12262..17697
+# event hold_high tag=2 group=B 3465..11140
+# full run: phantom MISS@5804("fell past the net" tag=2 seg=hold_high) during hold_high (case twoball three+hold_high)
+# minimal run: phantom MISS@5804("fell past the net" tag=2 seg=hold_high) during hold_high (case twoball three+hold_high)
+# full frames: 325, minimal frames: 3 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5636 594.8 367.5 171.1 102.6 | 671.0 384.9 85.8 88.7 0.79   # X1
+5770 594.8 367.5 171.1 102.6 | 787.6 499.3 79.1 48.9 0.63   # X1
+5804 594.8 367.5 171.1 102.6 | 717.0 635.4 87.9 95.7 0.77   # B2

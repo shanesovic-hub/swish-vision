@@ -1,0 +1,20 @@
+# invariant: I1_one_result_per_shot   why: fell past the net
+# seed: 5117130  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5117130)
+# case: twoball layup+other_shot
+# camera: close pos=(-3.92,3.05,1.44) f=1492  rim box: Box(x=927.4, y=232.9, w=151.7, h=91.0)
+# noise: pBase=0.91 pNet=0.46 pRim=0.88 burst=0.003/0.32 jit=0.032/0.049 fps=23.7/15.4 fp=0.000
+# shot tag=1 group=X layup swish truth=MAKE release=3025 arrive=3026 window_end=5990 rimContacts=0 catch=floor
+# shot tag=2 group=B jump rim_in truth=MAKE release=4509 arrive=5367 window_end=8014 rimContacts=2 catch=bounce
+# event rebound:carry_out tag=1 group=X 10490..17930
+# event rebound:dribble_out tag=2 group=B 7509..12874
+# full run: shot layup/swish truth=MAKE calls=[MAKE@3998("came out under the net" tag=1 seg=flight), MISS@5912("fell past the net" tag=1 seg=loose)]
+# minimal run: shot layup/swish truth=MAKE calls=[MAKE@4122("reappeared under the net" tag=1 seg=flight), MISS@5912("fell past the net" tag=1 seg=loose)]
+# full frames: 367, minimal frames: 7 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3624 927.4 232.9 151.7 91.0 | 981.8 228.4 71.2 69.5 0.91   # X1
+4081 927.4 232.9 151.7 91.0 | 1011.5 506.4 74.5 76.4 0.74   # X1
+4122 927.4 232.9 151.7 91.0 | 1010.2 549.5 73.9 78.0 0.91   # X1
+5538 927.4 232.9 151.7 91.0 | 964.3 237.9 73.2 71.0 0.85   # B2
+5622 927.4 232.9 151.7 91.0 | 1030.5 257.9 75.7 67.2 0.71   # B2
+5830 927.4 232.9 151.7 91.0 | 993.6 336.7 50.7 45.4 0.65   # B2
+5912 927.4 232.9 151.7 91.0 | 1024.1 864.9 74.4 68.1 0.9   # X1

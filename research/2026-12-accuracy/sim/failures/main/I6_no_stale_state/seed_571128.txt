@@ -1,0 +1,17 @@
+# invariant: I6_no_stale_state   why: stayed in the net
+# seed: 571128  (reproduce: ./run.sh repro 571128)
+# case: stale shot_cut>jump gap=1488
+# camera: close pos=(-4.63,1.18,1.12) f=1419  rim box: Box(x=644.3, y=354.8, w=132.5, h=79.5)
+# noise: pBase=0.87 pNet=0.38 pRim=0.82 burst=0.005/0.52 jit=0.026/0.030 fps=22.7/12.1 fp=0.000
+# shot tag=1 group=E layup_glass rim_in truth=MAKE release=4406 arrive=4407 window_end=6656 rimContacts=2 catch=bounce
+# shot tag=3 group=X jump back_rim truth=MISS release=7394 arrive=8220 window_end=10716 rimContacts=1 catch=air
+# event rebound:pass_out tag=3 group=X 8914..13144
+# fake net_swing tag=2 5626..8016
+# full run: X jump/back_rim truth=MISS: alone=[MISS@8891("came down beside the rim" tag=3 seg=flight)] with-other=[MAKE@7232("stayed in the net" tag=2 seg=-), MISS@8891("came down beside the rim" tag=3 seg=flight)] (shot_cut>jump gap=1488)
+# minimal run: X jump/back_rim truth=MISS: alone=[] with-other=[MAKE@7232("stayed in the net" tag=2 seg=-)] (shot_cut>jump gap=1488)
+# full frames: 253, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4803 644.3 354.8 132.5 79.5 | 724.6 278.1 66.8 66.7 0.79   # E1
+5635 644.3 354.8 132.5 79.5 | 717.6 398.5 69.1 21.0 0.57   # E2
+5701 644.3 354.8 132.5 79.5 | 746.4 412.2 65.8 22.2 0.53   # E2
+7232 644.3 354.8 132.5 79.5 | 698.5 415.3 64.6 22.1 0.53   # E2

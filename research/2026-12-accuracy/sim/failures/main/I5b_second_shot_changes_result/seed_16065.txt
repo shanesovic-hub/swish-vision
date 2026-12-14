@@ -1,0 +1,17 @@
+# invariant: I5b_second_shot_changes_result   why: vanished over the opening
+# seed: 16065  (reproduce: ./run.sh repro 16065)
+# case: twoball layup_glass+other_shot
+# camera: low pos=(-7.10,2.00,0.53) f=1433  rim box: Box(x=1094.6, y=316.3, w=95.3, h=57.2)
+# noise: pBase=0.86 pNet=0.48 pRim=0.95 burst=0.014/0.32 jit=0.019/0.030 fps=25.2/12.8 fp=0.000
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=4416 arrive=4417 window_end=8770 rimContacts=10 catch=bounce
+# shot tag=2 group=B floater rim_in truth=MAKE release=5865 arrive=6597 window_end=9260 rimContacts=2 catch=bounce
+# event rebound:dribble_out tag=1 group=X 8156..14281
+# event rebound:pass_out tag=2 group=B 8625..11860
+# full run: X layup_glass/bank_in truth=MAKE: alone=[MAKE@6277("vanished over the opening" tag=1 seg=flight)] with-other=[] (layup_glass+other_shot)
+# minimal run: X layup_glass/bank_in truth=MAKE: alone=[MAKE@6609("vanished over the opening" tag=1 seg=flight)] with-other=[] (layup_glass+other_shot)
+# full frames: 288, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5206 1094.6 316.3 95.3 57.2 | 1188.6 272.0 46.0 48.6 0.92   # X1
+5239 1094.6 316.3 95.3 57.2 | 1190.2 292.1 47.9 47.2 0.76   # X1
+5607 1094.6 316.3 95.3 57.2 | 1186.8 308.7 44.6 44.1 0.76   # X1
+6609 1094.6 316.3 95.3 57.2 | 1079.1 157.3 49.7 51.0 0.94   # B2

@@ -1,0 +1,13 @@
+# invariant: I2_dribble_carry_no_shot   why: vanished over the opening
+# seed: 153961  (reproduce: ./run.sh repro 153961)
+# case: nonshot pass
+# camera: low pos=(-3.13,6.36,0.42) f=1335  rim box: Box(x=671.2, y=287.7, w=87.3, h=52.4)
+# noise: HARD pBase=0.80 pNet=0.47 pRim=0.83 burst=0.033/0.53 jit=0.039/0.036 fps=25.1/13.7 fp=0.000
+# event pass tag=1 group=E 1992..6167
+# full run: phantom MAKE@3834("vanished over the opening" tag=1 seg=carry) during pass (case nonshot pass)
+# minimal run: phantom MAKE@3966("vanished over the opening" tag=1 seg=carry) during pass (case nonshot pass)
+# full frames: 150, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3098 671.2 287.7 87.3 52.4 | 953.8 180.0 44.4 78.0 0.75   # E1
+3232 671.2 287.7 87.3 52.4 | 702.7 283.6 86.3 82.2 0.68   # E1
+3966 671.2 287.7 87.3 52.4 |    # 

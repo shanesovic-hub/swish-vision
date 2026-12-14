@@ -1,0 +1,14 @@
+# invariant: I2_dribble_carry_no_shot   why: crossed outside the ring
+# seed: 5000827  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000827)
+# case: twoball layup_glass+hold_high
+# camera: low pos=(0.55,6.73,0.32) f=1412  rim box: Box(x=716.0, y=235.6, w=102.6, h=61.5)
+# noise: pBase=0.96 pNet=0.24 pRim=0.84 burst=0.015/0.32 jit=0.027/0.058 fps=23.9/13.8 fp=0.000
+# shot tag=1 group=X layup_glass front_rim truth=MISS release=3885 arrive=3886 window_end=6838 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=X 6200..9090
+# event hold_high tag=2 group=B 2948..8518
+# full run: phantom MISS@4601("crossed outside the ring" tag=2 seg=carry) during hold_high (case twoball layup_glass+hold_high)
+# minimal run: phantom MISS@4601("crossed outside the ring" tag=2 seg=carry) during hold_high (case twoball layup_glass+hold_high)
+# full frames: 197, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4501 716.0 235.6 102.6 61.5 | 701.5 207.0 43.9 51.0 0.74   # X1
+4601 716.0 235.6 102.6 61.5 | 677.5 549.6 62.3 69.0 0.82   # B2

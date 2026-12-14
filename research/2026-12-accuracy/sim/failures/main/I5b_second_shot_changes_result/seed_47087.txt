@@ -1,0 +1,17 @@
+# invariant: I5b_second_shot_changes_result   why: bounced off the rim
+# seed: 47087  (reproduce: ./run.sh repro 47087)
+# case: twoball jump+other_shot
+# camera: close pos=(-1.63,4.46,1.08) f=1589  rim box: Box(x=546.9, y=278.9, w=160.9, h=96.5)
+# noise: pBase=0.98 pNet=0.67 pRim=0.92 burst=0.014/0.41 jit=0.017/0.043 fps=28.9/13.5 fp=0.010
+# shot tag=1 group=X jump front_rim truth=MISS release=2566 arrive=3633 window_end=6397 rimContacts=1 catch=bounce
+# shot tag=2 group=B layup_glass rim_in truth=MAKE release=2927 arrive=3019 window_end=6316 rimContacts=5 catch=bounce
+# event rebound:dribble_out tag=1 group=X 5916..11826
+# event rebound:dribble_out tag=2 group=B 5697..10272
+# full run: X jump/front_rim truth=MISS: alone=[] with-other=[MISS@4418("bounced off the rim" tag=1 seg=flight)] (jump+other_shot)
+# minimal run: X jump/front_rim truth=MISS: alone=[] with-other=[MISS@4418("bounced off the rim" tag=1 seg=flight)] (jump+other_shot)
+# full frames: 246, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4084 546.9 278.9 160.9 96.5 | 641.6 294.6 73.5 77.3 0.86   # B2
+4210 546.9 278.9 160.9 96.5 | 651.1 369.3 65.7 55.9 0.66   # B2
+4294 546.9 278.9 160.9 96.5 | 249.3 280.0 78.1 85.5 0.83   # X1
+4418 546.9 278.9 160.9 96.5 | 165.7 414.7 43.3 77.1 0.74   # X1

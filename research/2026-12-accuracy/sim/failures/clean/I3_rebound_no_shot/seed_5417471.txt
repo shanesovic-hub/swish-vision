@@ -1,0 +1,17 @@
+# invariant: I3_rebound_no_shot   why: vanished over the opening
+# seed: 5417471  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5417471)
+# case: single layup_glass
+# camera: front_diag pos=(-2.91,5.73,1.76) f=1398  rim box: Box(x=1264.6, y=291.3, w=107.9, h=64.7)
+# noise: pBase=0.95 pNet=0.74 pRim=0.84 burst=0.015/0.67 jit=0.022/0.025 fps=27.8/10.4 fp=0.000
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=4600 arrive=4606 window_end=7793 rimContacts=2 catch=late
+# event rebound:pass_out tag=1 group=X 8790..12790
+# full run: phantom MAKE@11126("vanished over the opening" tag=1 seg=retrieve) during rebound:pass_out (case single layup_glass)
+# minimal run: phantom MAKE@11917("vanished over the opening" tag=1 seg=retrieve) during rebound:pass_out (case single layup_glass)
+# full frames: 228, minimal frames: 6 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9883 1264.6 291.3 107.9 64.7 | 1311.2 476.6 66.1 72.4 0.92   # X1
+9966 1264.6 291.3 107.9 64.7 | 1307.2 403.4 77.8 82.9 0.84   # X1
+10341 1264.6 291.3 107.9 64.7 | 1267.2 154.7 221.4 221.8 0.75   # X1
+10464 1264.6 291.3 107.9 64.7 | 1229.8 275.3 469.7 486.6 0.76   # X1
+10506 1264.6 291.3 107.9 64.7 | 1318.5 355.5 647.0 647.0 0.55   # X1
+11917 1264.6 291.3 107.9 64.7 |    # 

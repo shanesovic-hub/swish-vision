@@ -1,0 +1,22 @@
+# invariant: I1_one_result_per_shot   why: stayed beside the net after a gap
+# seed: 507  (reproduce: ./run.sh repro 507)
+# case: single bank
+# camera: low pos=(1.96,7.23,0.54) f=1472  rim box: Box(x=981.5, y=274.6, w=96.5, h=57.9)
+# noise: pBase=0.96 pNet=0.66 pRim=0.98 burst=0.008/0.63 jit=0.027/0.051 fps=29.7/10.8 fp=0.000
+# shot tag=1 group=X bank stuck truth=MISS release=3493 arrive=4108 window_end=9913 rimContacts=41 catch=timeout
+# event rebound:dribble_out tag=1 group=X 12493..19423
+# full run: shot bank/stuck truth=MISS calls=[MAKE@5331("vanished over the opening" tag=1 seg=flight), MISS@7958("stayed beside the net after a gap" tag=1 seg=flight)]
+# minimal run: shot bank/stuck truth=MISS calls=[MAKE@5197("vanished over the opening" tag=1 seg=flight), MISS@8026("stayed beside the net after a gap" tag=1 seg=flight)]
+# full frames: 329, minimal frames: 11 (shrunk in 8 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4296 981.5 274.6 96.5 57.9 | 1032.4 254.9 46.6 45.3 0.9   # X1
+4329 981.5 274.6 96.5 57.9 | 1019.0 266.4 45.8 46.4 0.92   # X1
+5197 981.5 274.6 96.5 57.9 |    # 
+5398 981.5 274.6 96.5 57.9 |    # 
+5432 981.5 274.6 96.5 57.9 |    # 
+5698 981.5 274.6 96.5 57.9 |    # 
+5897 981.5 274.6 96.5 57.9 |    # 
+6197 981.5 274.6 96.5 57.9 |    # 
+7625 981.5 274.6 96.5 57.9 | 1028.2 251.7 41.4 48.2 0.74   # X1
+7992 981.5 274.6 96.5 57.9 | 982.6 392.8 53.5 53.7 0.97   # X1
+8026 981.5 274.6 96.5 57.9 | 975.8 424.1 45.4 53.2 0.85   # X1

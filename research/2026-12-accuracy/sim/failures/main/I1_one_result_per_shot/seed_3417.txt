@@ -1,0 +1,19 @@
+# invariant: I1_one_result_per_shot   why: came down beside the rim (not seen going up)
+# seed: 3417  (reproduce: ./run.sh repro 3417)
+# case: single jump
+# camera: close pos=(1.19,3.90,1.31) f=1460  rim box: Box(x=648.7, y=336.7, w=176.9, h=106.1)
+# noise: pBase=0.88 pNet=0.20 pRim=0.90 burst=0.013/0.31 jit=0.033/0.043 fps=23.0/12.1 fp=0.000
+# shot tag=1 group=X jump stuck truth=MISS release=3547 arrive=4528 window_end=10493 rimContacts=30 catch=bounce
+# event rebound:dribble_out tag=1 group=X 9897..14877
+# full run: shot jump/stuck truth=MISS calls=[MAKE@5796("vanished over the opening" tag=1 seg=flight), MISS@8657("came down beside the rim (not seen going up)" tag=1 seg=flight)]
+# minimal run: shot jump/stuck truth=MISS calls=[MAKE@6688("vanished over the opening" tag=1 seg=flight), MISS@8657("came down beside the rim (not seen going up)" tag=1 seg=flight)]
+# full frames: 278, minimal frames: 8 (shrunk in 12 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5168 648.7 336.7 176.9 106.1 | 795.7 279.6 79.2 77.9 0.78   # X1
+5234 648.7 336.7 176.9 106.1 | 796.0 317.2 81.6 88.2 0.88   # X1
+5630 648.7 336.7 176.9 106.1 | 731.3 317.2 86.6 86.8 0.96   # X1
+5696 648.7 336.7 176.9 106.1 | 732.5 319.5 79.0 87.5 0.82   # X1
+6688 648.7 336.7 176.9 106.1 |    # 
+8523 648.7 336.7 176.9 106.1 | 871.3 498.5 95.4 99.8 0.86   # X1
+8624 648.7 336.7 176.9 106.1 | 911.9 645.4 96.9 112.5 0.94   # X1
+8657 648.7 336.7 176.9 106.1 | 913.4 699.4 97.7 107.6 0.93   # X1

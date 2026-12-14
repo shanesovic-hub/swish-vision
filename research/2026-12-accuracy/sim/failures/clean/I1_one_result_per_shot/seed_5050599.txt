@@ -1,0 +1,17 @@
+# invariant: I1_one_result_per_shot   why: reappeared under the net
+# seed: 5050599  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5050599)
+# case: single floater
+# camera: front pos=(1.74,6.57,1.26) f=1415  rim box: Box(x=1103.6, y=228.5, w=96.3, h=57.8)
+# noise: pBase=0.86 pNet=0.57 pRim=0.92 burst=0.011/0.54 jit=0.027/0.059 fps=28.3/11.7 fp=0.000
+# shot tag=1 group=X floater stuck truth=MAKE release=4394 arrive=5060 window_end=10380 rimContacts=22 catch=bounce
+# event rebound:dribble_out tag=1 group=X 9724..15014
+# full run: shot floater/stuck truth=MAKE calls=[MAKE@6306("vanished over the opening" tag=1 seg=flight), MAKE@8176("reappeared under the net" tag=1 seg=flight)]
+# minimal run: shot floater/stuck truth=MAKE calls=[MAKE@6140("vanished over the opening" tag=1 seg=flight), MAKE@8176("reappeared under the net" tag=1 seg=flight)]
+# full frames: 285, minimal frames: 6 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5441 1103.6 228.5 96.3 57.8 | 1163.9 205.2 55.3 50.1 0.89   # X1
+5474 1103.6 228.5 96.3 57.8 | 1160.7 216.4 46.3 50.3 0.85   # X1
+6140 1103.6 228.5 96.3 57.8 |    # 
+7752 1103.6 228.5 96.3 57.8 | 1123.6 212.6 53.3 49.6 0.79   # X1
+8075 1103.6 228.5 96.3 57.8 | 1163.7 273.7 41.8 45.9 0.69   # X1
+8176 1103.6 228.5 96.3 57.8 | 1160.6 300.1 39.5 38.1 0.85   # X1

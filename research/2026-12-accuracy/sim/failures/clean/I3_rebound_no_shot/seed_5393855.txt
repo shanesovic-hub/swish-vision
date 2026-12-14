@@ -1,0 +1,17 @@
+# invariant: I3_rebound_no_shot   why: first seen falling through the net
+# seed: 5393855  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5393855)
+# case: stale hold_high>jump gap=2011
+# camera: far pos=(-6.42,7.70,1.17) f=1361  rim box: Box(x=961.9, y=309.7, w=66.4, h=39.8)
+# noise: pBase=0.88 pNet=0.80 pRim=0.90 burst=0.008/0.39 jit=0.031/0.027 fps=28.9/10.9 fp=0.000
+# shot tag=2 group=X jump front_rim truth=MISS release=11875 arrive=12942 window_end=15054 rimContacts=1 catch=bounce
+# event hold_high tag=1 group=E 2609..8889
+# event rebound:carry_out tag=2 group=X 14725..22195
+# full run: second call during loose after shot jump/front_rim: [MISS@13125("came down beside the rim" tag=2 seg=flight), MAKE@14427("first seen falling through the net" tag=2 seg=loose)]
+# minimal run: second call during loose after shot jump/front_rim: [MISS@13125("crossed outside the ring" tag=2 seg=flight), MAKE@14427("first seen falling through the net" tag=2 seg=loose)]
+# full frames: 329, minimal frames: 5 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+12992 961.9 309.7 66.4 39.8 | 1042.6 274.3 36.5 38.0 0.76   # X2
+13125 961.9 309.7 66.4 39.8 | 1020.0 372.0 34.3 36.3 0.93   # X2
+14361 961.9 309.7 66.4 39.8 | 1007.0 331.9 41.9 44.7 0.82   # X2
+14394 961.9 309.7 66.4 39.8 | 1008.0 343.0 43.2 43.8 0.89   # X2
+14427 961.9 309.7 66.4 39.8 | 1007.3 353.3 41.4 46.9 0.94   # X2

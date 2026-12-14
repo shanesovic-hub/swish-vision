@@ -1,0 +1,19 @@
+# invariant: I6_no_stale_state   why: expanded in free fall beside the net
+# seed: 486075  (reproduce: ./run.sh repro 486075)
+# case: stale shot_cut>bank gap=460
+# camera: far pos=(8.48,6.56,1.37) f=1566  rim box: Box(x=592.4, y=385.8, w=73.0, h=43.8)
+# noise: pBase=0.97 pNet=0.32 pRim=0.90 burst=0.007/0.32 jit=0.030/0.054 fps=29.8/13.3 fp=0.000
+# shot tag=1 group=E layup swish truth=MAKE release=4326 arrive=4327 window_end=6801 rimContacts=0 catch=bounce
+# shot tag=2 group=X bank board_miss truth=MISS release=5956 arrive=6588 window_end=8967 rimContacts=0 catch=bounce
+# event rebound:carry_out tag=2 group=X 8571..13276
+# full run: X bank/board_miss truth=MISS: alone=[MISS@7069("expanded in free fall beside the net" tag=2 seg=flight)] with-other=[] (shot_cut>bank gap=460)
+# minimal run: X bank/board_miss truth=MISS: alone=[MISS@7069("expanded in free fall beside the net" tag=2 seg=flight)] with-other=[] (shot_cut>bank gap=460)
+# full frames: 275, minimal frames: 7 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4937 592.4 385.8 73.0 43.8 | 635.5 371.9 36.3 34.8 0.78   # E1
+4970 592.4 385.8 73.0 43.8 | 631.8 383.7 34.9 35.5 0.79   # E1
+6372 592.4 385.8 73.0 43.8 |    # 
+6903 592.4 385.8 73.0 43.8 | 641.0 383.4 35.6 36.7 0.82   # X2
+6969 592.4 385.8 73.0 43.8 | 649.6 417.7 39.3 35.6 0.73   # X2
+7003 592.4 385.8 73.0 43.8 | 655.6 438.3 39.5 39.1 0.86   # X2
+7069 592.4 385.8 73.0 43.8 | 667.7 487.2 38.8 42.7 0.9   # X2

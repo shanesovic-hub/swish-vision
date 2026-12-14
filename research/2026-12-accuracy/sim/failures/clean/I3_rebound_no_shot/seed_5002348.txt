@@ -1,0 +1,22 @@
+# invariant: I3_rebound_no_shot   why: lost beside the rim
+# seed: 5002348  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5002348)
+# case: stale shots3>jump gap=1860
+# camera: far pos=(-8.69,6.80,1.08) f=1489  rim box: Box(x=925.5, y=367.5, w=63.6, h=38.2)
+# noise: pBase=0.96 pNet=0.30 pRim=0.93 burst=0.003/0.50 jit=0.017/0.055 fps=14.9/15.0 fp=0.000
+# shot tag=1 group=E layup swish truth=MAKE release=3890 arrive=3891 window_end=6714 rimContacts=0 catch=bounce
+# shot tag=2 group=E three back_rim truth=MISS release=9042 arrive=10143 window_end=12436 rimContacts=1 catch=air
+# shot tag=3 group=E floater rim_in truth=MAKE release=14947 arrive=15473 window_end=18081 rimContacts=1 catch=late
+# shot tag=4 group=X jump swish truth=MAKE release=24307 arrive=25207 window_end=27616 rimContacts=0 catch=floor
+# event rebound:pass_out tag=1 group=E 6170..8080
+# event rebound:pass_out tag=2 group=E 10632..12702
+# event rebound:pass_out tag=3 group=E 19067..20922
+# event rebound:pass_out tag=4 group=X 32102..35632
+# full run: phantom MISS@13428("lost beside the rim" tag=2 seg=-) during rebound:pass_out (case stale shots3>jump gap=1860)
+# minimal run: phantom MISS@13560("lost beside the rim" tag=2 seg=-) during rebound:pass_out (case stale shots3>jump gap=1860)
+# full frames: 586, minimal frames: 5 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+12058 925.5 367.5 63.6 38.2 | 897.2 350.3 43.4 43.7 0.81   # E2
+12125 925.5 367.5 63.6 38.2 | 926.9 329.5 47.5 43.3 0.81   # E2
+12393 925.5 367.5 63.6 38.2 | 1081.6 323.2 51.2 51.8 0.8   # E2
+12460 925.5 367.5 63.6 38.2 | 1124.9 346.0 44.3 57.9 0.83   # E2
+13560 925.5 367.5 63.6 38.2 |    # 

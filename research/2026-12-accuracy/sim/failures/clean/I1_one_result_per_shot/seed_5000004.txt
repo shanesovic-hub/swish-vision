@@ -1,0 +1,17 @@
+# invariant: I1_one_result_per_shot   why: came down beside the rim
+# seed: 5000004  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000004)
+# case: single three
+# camera: low pos=(-4.39,1.16,0.37) f=1583  rim box: Box(x=1164.7, y=286.8, w=165.3, h=99.2)
+# noise: pBase=0.95 pNet=0.44 pRim=0.83 burst=0.009/0.70 jit=0.021/0.050 fps=23.4/11.3 fp=0.000
+# shot tag=1 group=X three front_rim truth=MISS release=3293 arrive=4290 window_end=7282 rimContacts=1 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 6868..15323
+# full run: shot three/front_rim truth=MISS calls=[MISS@5399("came down beside the rim" tag=1 seg=flight), MISS@6735("came down beside the rim" tag=1 seg=loose)]
+# minimal run: shot three/front_rim truth=MISS calls=[MISS@5399("came down beside the rim (not seen going up)" tag=1 seg=flight), MISS@6768("came down beside the rim" tag=1 seg=loose)]
+# full frames: 289, minimal frames: 6 (shrunk in 31 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5333 1164.7 286.8 165.3 99.2 | 1395.9 321.5 87.6 91.9 0.76   # X1
+5366 1164.7 286.8 165.3 99.2 | 1403.0 368.1 85.8 87.5 0.93   # X1
+5399 1164.7 286.8 165.3 99.2 | 1408.5 419.7 99.7 103.6 0.89   # X1
+6601 1164.7 286.8 165.3 99.2 | 1422.6 295.9 121.9 123.3 0.89   # X1
+6702 1164.7 286.8 165.3 99.2 | 1439.9 393.7 135.6 114.7 0.95   # X1
+6768 1164.7 286.8 165.3 99.2 | 1450.1 498.6 135.0 144.6 0.7   # X1

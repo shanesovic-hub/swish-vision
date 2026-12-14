@@ -1,0 +1,19 @@
+# invariant: I5b_second_shot_changes_result   why: in front of the rim
+# seed: 5013222  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5013222)
+# case: twoball layup+other_shot
+# camera: front pos=(1.18,7.38,1.59) f=1462  rim box: Box(x=769.0, y=290.8, w=94.3, h=56.6)
+# noise: pBase=0.97 pNet=0.60 pRim=0.92 burst=0.011/0.36 jit=0.032/0.056 fps=21.4/10.9 fp=0.000
+# shot tag=1 group=X layup swish truth=MAKE release=4199 arrive=4200 window_end=7241 rimContacts=0 catch=bounce
+# shot tag=2 group=B jump back_rim truth=MISS release=4956 arrive=5726 window_end=8531 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 6459..12089
+# event rebound:pass_out tag=2 group=B 12406..15736
+# full run: X layup/swish truth=MAKE: alone=[MAKE@5120("came out under the net" tag=1 seg=flight)] with-other=[MISS@5120("in front of the rim" tag=1 seg=flight)] (layup+other_shot)
+# minimal run: X layup/swish truth=MAKE: alone=[] with-other=[MISS@5120("in front of the rim" tag=1 seg=flight)] (layup+other_shot)
+# full frames: 273, minimal frames: 6 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4666 769.0 290.8 94.3 56.6 | 844.6 229.0 48.3 50.3 0.78   # X1
+4707 769.0 290.8 94.3 56.6 | 840.7 239.5 45.2 50.5 0.8   # X1
+4748 769.0 290.8 94.3 56.6 | 835.0 251.5 46.9 46.9 0.8   # X1
+4913 769.0 290.8 94.3 56.6 | 758.3 165.1 160.1 143.7 0.82   # B2
+4996 769.0 290.8 94.3 56.6 | 777.0 88.6 130.0 49.1 0.68   # B2
+5120 769.0 290.8 94.3 56.6 | 816.7 384.1 37.1 34.1 0.69   # X1

@@ -1,0 +1,19 @@
+# invariant: I6_no_stale_state   why: one sighting under the net
+# seed: 745407  (reproduce: ./run.sh repro 745407)
+# case: stale shot_cut>jump gap=589
+# camera: front_diag pos=(-4.39,4.22,1.30) f=1559  rim box: Box(x=773.7, y=319.2, w=122.3, h=73.4)
+# noise: pBase=0.87 pNet=0.29 pRim=0.92 burst=0.004/0.56 jit=0.019/0.024 fps=26.2/13.5 fp=0.010
+# shot tag=1 group=E floater swish truth=MAKE release=2508 arrive=3007 window_end=5228 rimContacts=0 catch=floor
+# shot tag=2 group=X jump back_rim truth=MISS release=4962 arrive=6011 window_end=8665 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=2 group=X 8032..14857
+# full run: X jump/back_rim truth=MISS: alone=[MISS@6802("bounced off the rim" tag=2 seg=flight)] with-other=[MAKE@4807("one sighting under the net" tag=-2 seg=-), MISS@6802("bounced off the rim" tag=2 seg=flight)] (shot_cut>jump gap=589)
+# minimal run: X jump/back_rim truth=MISS: alone=[] with-other=[MAKE@4974("one sighting under the net" tag=-2 seg=-)] (shot_cut>jump gap=589)
+# full frames: 286, minimal frames: 7 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3336 773.7 319.2 122.3 73.4 | 834.5 297.4 60.5 60.4 0.88   # E1
+3370 773.7 319.2 122.3 73.4 | 850.9 328.6 61.4 61.0 0.79   # E1
+4108 773.7 319.2 122.3 73.4 | 831.5 609.1 68.9 62.4 0.52   # env-2
+4374 773.7 319.2 122.3 73.4 |    # 
+4441 773.7 319.2 122.3 73.4 | 829.5 610.9 65.0 65.1 0.43   # env-2
+4708 773.7 319.2 122.3 73.4 |    # 
+4974 773.7 319.2 122.3 73.4 |    # 

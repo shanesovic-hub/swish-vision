@@ -1,0 +1,23 @@
+# invariant: I3_rebound_no_shot   why: first seen falling through the net
+# seed: 5179748  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5179748)
+# case: twoball ft+loose_bounce
+# camera: front_diag pos=(-3.82,4.29,1.25) f=1304  rim box: Box(x=734.0, y=204.1, w=107.3, h=64.4)
+# noise: pBase=0.92 pNet=0.29 pRim=0.93 burst=0.004/0.46 jit=0.031/0.041 fps=25.9/13.5 fp=0.000
+# shot tag=1 group=X ft stuck truth=MISS release=3560 arrive=4429 window_end=10486 rimContacts=46 catch=air
+# event rebound:overhead_out tag=1 group=X 8685..18320
+# event loose_bounce tag=2 group=B 3469..11369
+# full run: second call during retrieve after shot ft/stuck: [MAKE@5742("vanished over the opening" tag=1 seg=flight), MAKE@8835("first seen falling through the net" tag=1 seg=retrieve)]
+# minimal run: second call during retrieve after shot ft/stuck: [MAKE@7310("vanished over the opening" tag=1 seg=flight), MAKE@8835("first seen falling through the net" tag=1 seg=retrieve)]
+# full frames: 366, minimal frames: 11 (shrunk in 8 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4608 734.0 204.1 107.3 64.4 | 821.5 187.6 51.4 53.9 0.94   # X1
+4675 734.0 204.1 107.3 64.4 | 830.6 204.3 50.6 51.4 0.75   # X1
+6310 734.0 204.1 107.3 64.4 |    # 
+6610 734.0 204.1 107.3 64.4 | 760.2 189.2 57.9 52.9 0.95   # X1
+6677 734.0 204.1 107.3 64.4 | 761.3 189.8 52.8 52.9 0.81   # X1
+6843 734.0 204.1 107.3 64.4 |    # 
+7143 734.0 204.1 107.3 64.4 |    # 
+7310 734.0 204.1 107.3 64.4 |    # 
+8736 734.0 204.1 107.3 64.4 | 787.5 248.8 60.0 58.4 0.95   # X1
+8769 734.0 204.1 107.3 64.4 | 784.9 268.3 62.0 62.6 0.84   # X1
+8835 734.0 204.1 107.3 64.4 | 779.1 310.9 58.4 60.6 0.77   # X1

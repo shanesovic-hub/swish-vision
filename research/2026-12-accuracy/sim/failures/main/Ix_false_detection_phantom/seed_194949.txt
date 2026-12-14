@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: first seen falling through the net
+# seed: 194949  (reproduce: ./run.sh repro 194949)
+# case: nonshot net_swing
+# camera: low pos=(-5.64,3.94,0.50) f=1582  rim box: Box(x=784.0, y=389.6, w=106.4, h=63.8)
+# noise: HARD pBase=0.81 pNet=0.39 pRim=0.88 burst=0.023/0.38 jit=0.050/0.023 fps=29.6/15.0 fp=0.000
+# event net_swing tag=1 group=E 2865..6971
+# fake net_swing tag=1 2865..6971
+# full run: phantom MAKE@3959("first seen falling through the net" tag=-2 seg=-) during net_swing (case nonshot net_swing)
+# minimal run: phantom MAKE@3959("first seen falling through the net" tag=-2 seg=-) during net_swing (case nonshot net_swing)
+# full frames: 174, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3751 784.0 389.6 106.4 63.8 | 845.1 414.7 37.8 18.1 0.52   # E1
+3875 784.0 389.6 106.4 63.8 | 856.6 421.5 40.7 17.5 0.59   # E1
+3959 784.0 389.6 106.4 63.8 | 837.6 537.9 52.4 51.0 0.29   # env-2

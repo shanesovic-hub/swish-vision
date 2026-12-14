@@ -1,0 +1,19 @@
+# invariant: I1_one_result_per_shot   why: came out the side of the net
+# seed: 17262  (reproduce: ./run.sh repro 17262)
+# case: stale shot_quick>floater gap=2110
+# camera: front pos=(2.28,8.72,1.29) f=1462  rim box: Box(x=1006.2, y=337.8, w=80.3, h=48.2)
+# noise: pBase=0.87 pNet=0.30 pRim=0.88 burst=0.004/0.59 jit=0.032/0.033 fps=23.9/15.2 fp=0.014
+# shot tag=1 group=E layup swish truth=MAKE release=4214 arrive=4215 window_end=7220 rimContacts=0 catch=late
+# shot tag=2 group=X floater rim_in truth=MAKE release=14199 arrive=15017 window_end=17643 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 8219..10344
+# event rebound:pass_out tag=2 group=X 16914..20704
+# full run: shot floater/rim_in truth=MAKE calls=[MISS@14050("crossed outside the ring" tag=2 seg=lift), MAKE@15590("came out the side of the net" tag=2 seg=flight)]
+# minimal run: shot floater/rim_in truth=MAKE calls=[MISS@14050("crossed outside the ring" tag=2 seg=lift), MAKE@15590("came out the side of the net" tag=2 seg=flight)]
+# full frames: 421, minimal frames: 6 (shrunk in 36 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+13985 1006.2 337.8 80.3 48.2 | 972.8 337.1 36.3 34.0 0.33   # env-1
+14050 1006.2 337.8 80.3 48.2 | 1211.1 506.1 49.6 48.6 0.71   # X2
+15287 1006.2 337.8 80.3 48.2 | 1050.1 346.6 40.2 36.3 0.81   # X2
+15422 1006.2 337.8 80.3 48.2 | 1014.5 381.8 27.9 37.1 0.73   # X2
+15456 1006.2 337.8 80.3 48.2 | 1081.5 458.1 25.6 32.6 0.44   # env-1
+15590 1006.2 337.8 80.3 48.2 | 1015.4 427.1 32.1 38.6 0.78   # X2

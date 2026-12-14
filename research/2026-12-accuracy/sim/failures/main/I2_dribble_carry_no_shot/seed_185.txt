@@ -1,0 +1,14 @@
+# invariant: I2_dribble_carry_no_shot   why: went through the ring
+# seed: 185  (reproduce: ./run.sh repro 185)
+# case: twoball layup_glass+hold_high
+# camera: close pos=(-4.58,0.00,1.27) f=1406  rim box: Box(x=876.5, y=295.0, w=137.1, h=82.3)
+# noise: pBase=0.91 pNet=0.43 pRim=0.90 burst=0.007/0.47 jit=0.020/0.028 fps=21.2/11.6 fp=0.015
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=3739 arrive=3740 window_end=7046 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=X 6439..10649
+# event hold_high tag=2 group=B 2321..8381
+# full run: phantom MAKE@4633("went through the ring" tag=2 seg=hold_high) during hold_high (case twoball layup_glass+hold_high)
+# minimal run: phantom MAKE@4868("went through the ring" tag=2 seg=hold_high) during hold_high (case twoball layup_glass+hold_high)
+# full frames: 206, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4735 876.5 295.0 137.1 82.3 | 962.7 274.6 72.8 70.4 0.73   # X1
+4868 876.5 295.0 137.1 82.3 | 815.5 730.1 77.0 82.6 0.86   # B2

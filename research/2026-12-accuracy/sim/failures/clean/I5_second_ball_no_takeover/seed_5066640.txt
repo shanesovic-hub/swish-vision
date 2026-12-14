@@ -1,0 +1,15 @@
+# invariant: I5_second_ball_no_takeover   why: stayed beside the net after a gap
+# seed: 5066640  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5066640)
+# case: twoball floater+hold_high
+# camera: low pos=(1.96,4.87,0.27) f=1460  rim box: Box(x=1119.9, y=223.5, w=127.1, h=76.3)
+# noise: pBase=0.90 pNet=0.31 pRim=0.92 burst=0.013/0.61 jit=0.034/0.038 fps=23.1/10.2 fp=0.000
+# shot tag=1 group=X floater rim_in truth=MAKE release=3294 arrive=4020 window_end=6736 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=X 5894..10089
+# event hold_high tag=2 group=B 1620..9520
+# full run: X floater/rim_in truth=MAKE: alone=[MAKE@4733("reappeared under the net" tag=1 seg=flight)] with-other=[MISS@4200("stayed beside the net after a gap" tag=2 seg=hold_high)] (floater+hold_high)
+# minimal run: X floater/rim_in truth=MAKE: alone=[] with-other=[MISS@4234("stayed beside the net after a gap" tag=2 seg=hold_high)] (floater+hold_high)
+# full frames: 208, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3368 1119.9 223.5 127.1 76.3 | 1007.1 17.2 91.1 34.3 0.57   # X1
+4200 1119.9 223.5 127.1 76.3 | 1134.1 375.9 69.8 71.2 0.7   # B2
+4234 1119.9 223.5 127.1 76.3 | 1137.1 438.5 69.2 66.7 0.88   # B2

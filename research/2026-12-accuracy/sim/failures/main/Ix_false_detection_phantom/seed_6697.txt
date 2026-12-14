@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: vanished over the opening
+# seed: 6697  (reproduce: ./run.sh repro 6697)
+# case: single layup_glass
+# camera: low pos=(2.25,4.32,0.27) f=1561  rim box: Box(x=763.4, y=312.2, w=140.8, h=84.5)
+# noise: pBase=0.90 pNet=0.69 pRim=0.89 burst=0.012/0.33 jit=0.021/0.037 fps=13.6/13.4 fp=0.016
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=4197 arrive=4198 window_end=8478 rimContacts=10 catch=floor
+# event rebound:dribble_out tag=1 group=X 12322..17507
+# full run: phantom MAKE@16124("vanished over the opening" tag=-1 seg=-) during rebound:dribble_out (case single layup_glass)
+# minimal run: phantom MAKE@16425("vanished over the opening" tag=-1 seg=-) during rebound:dribble_out (case single layup_glass)
+# full frames: 297, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+15424 763.4 312.2 140.8 84.5 | 494.3 137.8 74.6 94.1 0.29   # env-1
+15491 763.4 312.2 140.8 84.5 | 788.3 242.3 29.4 38.2 0.38   # env-1
+16425 763.4 312.2 140.8 84.5 |    # 

@@ -1,0 +1,17 @@
+# invariant: I4_net_alone_no_shot   why: went through the ring
+# seed: 10077  (reproduce: ./run.sh repro 10077)
+# case: stale shot_quick>three gap=949
+# camera: side pos=(-8.80,0.44,1.68) f=1563  rim box: Box(x=658.8, y=280.9, w=87.9, h=52.8)
+# noise: pBase=0.87 pNet=0.36 pRim=0.89 burst=0.012/0.31 jit=0.026/0.026 fps=15.4/15.3 fp=0.000
+# shot tag=1 group=E jump rim_in truth=MAKE release=3060 arrive=3822 window_end=6492 rimContacts=1 catch=floor
+# shot tag=2 group=X three rim_in truth=MAKE release=15059 arrive=16112 window_end=18620 rimContacts=1 catch=late
+# event rebound:pass_out tag=1 group=E 10555..12555
+# event rebound:dribble_out tag=2 group=X 19624..23984
+# fake net_swing tag=3 16570..18028
+# full run: phantom MAKE@16598("went through the ring" tag=3 seg=-) during net_swing (case stale shot_quick>three gap=949)
+# minimal run: phantom MAKE@16598("went through the ring" tag=3 seg=-) during net_swing (case stale shot_quick>three gap=949)
+# full frames: 429, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+16202 658.8 280.9 87.9 52.8 | 679.2 260.9 45.6 42.0 0.91   # X2
+16334 658.8 280.9 87.9 52.8 | 715.1 343.7 43.5 25.6 0.79   # X2
+16598 658.8 280.9 87.9 52.8 | 705.3 306.2 41.7 32.2 0.26   # X3

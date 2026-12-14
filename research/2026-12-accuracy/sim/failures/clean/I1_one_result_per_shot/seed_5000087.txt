@@ -1,0 +1,26 @@
+# invariant: I1_one_result_per_shot   why: came down beside the rim (not seen going up)
+# seed: 5000087  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000087)
+# case: stale shots3>floater gap=616
+# camera: front pos=(0.98,8.24,1.31) f=1553  rim box: Box(x=994.0, y=330.6, w=95.6, h=57.4)
+# noise: pBase=0.96 pNet=0.33 pRim=0.83 burst=0.007/0.70 jit=0.043/0.024 fps=22.4/12.9 fp=0.000
+# shot tag=1 group=E floater swish truth=MAKE release=4568 arrive=5427 window_end=7991 rimContacts=0 catch=late
+# shot tag=2 group=E ft swish truth=MAKE release=12228 arrive=13262 window_end=15733 rimContacts=0 catch=bounce
+# shot tag=3 group=E layup_glass stuck truth=MISS release=18795 arrive=18796 window_end=23653 rimContacts=18 catch=bounce
+# shot tag=4 group=X floater swish truth=MAKE release=25731 arrive=26360 window_end=28990 rimContacts=0 catch=floor
+# event rebound:pass_out tag=1 group=E 8993..10733
+# event rebound:pass_out tag=2 group=E 15123..17043
+# event rebound:pass_out tag=3 group=E 23075..24590
+# event rebound:dribble_out tag=4 group=X 33491..39161
+# full run: shot layup_glass/stuck truth=MISS calls=[MAKE@20567("vanished over the opening" tag=3 seg=flight), MISS@21776("came down beside the rim (not seen going up)" tag=3 seg=flight)]
+# minimal run: shot layup_glass/stuck truth=MISS calls=[MAKE@20400("vanished over the opening" tag=3 seg=flight), MISS@21817("came down beside the rim (not seen going up)" tag=3 seg=flight)]
+# full frames: 638, minimal frames: 9 (shrunk in 24 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+19483 994.0 330.6 95.6 57.4 | 1065.4 302.8 43.2 44.5 0.84   # E3
+19608 994.0 330.6 95.6 57.4 | 1054.0 323.5 42.5 44.3 0.86   # E3
+19899 994.0 330.6 95.6 57.4 |    # 
+20192 994.0 330.6 95.6 57.4 |    # 
+20400 994.0 330.6 95.6 57.4 |    # 
+20608 994.0 330.6 95.6 57.4 |    # 
+21693 994.0 330.6 95.6 57.4 | 1130.3 448.5 42.7 45.2 0.72   # E3
+21776 994.0 330.6 95.6 57.4 | 1136.0 509.8 44.5 45.0 0.85   # E3
+21817 994.0 330.6 95.6 57.4 | 1143.3 544.1 43.5 45.5 0.95   # E3

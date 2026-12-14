@@ -1,0 +1,29 @@
+# invariant: I3_rebound_no_shot   why: first seen falling through the net
+# seed: 142751  (reproduce: ./run.sh repro 142751)
+# case: stale shots3>three gap=1158
+# camera: low pos=(-2.77,4.70,0.56) f=1395  rim box: Box(x=669.3, y=203.5, w=121.8, h=73.1)
+# noise: pBase=0.95 pNet=0.26 pRim=0.98 burst=0.008/0.65 jit=0.026/0.036 fps=27.6/14.1 fp=0.011
+# shot tag=1 group=E jump swish truth=MAKE release=2646 arrive=3290 window_end=5955 rimContacts=0 catch=floor
+# shot tag=2 group=E ft back_rim truth=MISS release=13013 arrive=14016 window_end=16921 rimContacts=3 catch=bounce
+# shot tag=3 group=E jump stuck truth=MISS release=20474 arrive=21272 window_end=26486 rimContacts=22 catch=air
+# shot tag=4 group=X three rim_in truth=MAKE release=28042 arrive=29026 window_end=31557 rimContacts=1 catch=floor
+# event rebound:pass_out tag=1 group=E 9896..11761
+# event rebound:pass_out tag=2 group=E 16308..18048
+# event rebound:pass_out tag=3 group=E 24684..26439
+# event rebound:carry_out tag=4 group=X 36062..43632
+# full run: second call during retrieve after shot jump/stuck: [MAKE@22537("vanished over the opening" tag=3 seg=flight), MAKE@24712("first seen falling through the net" tag=3 seg=retrieve)]
+# full run: phantom MISS@37717("crossed outside the ring" tag=4 seg=retrieve) during rebound:carry_out (case stale shots3>three gap=1158)
+# minimal run: second call during retrieve after shot jump/stuck: [MAKE@22734("vanished over the opening" tag=3 seg=flight), MAKE@24712("first seen falling through the net" tag=3 seg=retrieve)]
+# full frames: 875, minimal frames: 11 (shrunk in 27 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+21533 669.3 203.5 121.8 73.1 | 761.2 172.9 60.0 56.4 0.85   # E3
+21567 669.3 203.5 121.8 73.1 | 772.4 183.2 59.4 56.8 0.7   # E3
+21834 669.3 203.5 121.8 73.1 |    # 
+21967 669.3 203.5 121.8 73.1 | 759.6 182.2 57.2 58.9 0.96   # E3
+21999 669.3 203.5 121.8 73.1 | 759.0 185.4 58.0 61.5 0.83   # E3
+22268 669.3 203.5 121.8 73.1 |    # 
+22537 669.3 203.5 121.8 73.1 |    # 
+22734 669.3 203.5 121.8 73.1 |    # 
+24645 669.3 203.5 121.8 73.1 | 731.0 245.9 66.2 65.4 0.7   # E3
+24678 669.3 203.5 121.8 73.1 | 737.0 268.9 63.9 69.5 0.92   # E3
+24712 669.3 203.5 121.8 73.1 | 734.0 289.8 62.2 63.0 0.74   # E3

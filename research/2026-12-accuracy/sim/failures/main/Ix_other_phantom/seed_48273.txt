@@ -1,0 +1,14 @@
+# invariant: Ix_other_phantom   why: crossed outside the ring
+# seed: 48273  (reproduce: ./run.sh repro 48273)
+# case: twoball jump+rest
+# camera: close pos=(4.38,0.94,1.46) f=1520  rim box: Box(x=749.5, y=190.5, w=163.3, h=98.0)
+# noise: pBase=0.96 pNet=0.54 pRim=1.00 burst=0.014/0.57 jit=0.032/0.030 fps=24.0/13.7 fp=0.019
+# shot tag=1 group=X jump front_rim truth=MISS release=3351 arrive=4362 window_end=6949 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 11406..16911
+# event rest tag=2 group=B 500..11935
+# full run: phantom MISS@1333("crossed outside the ring" tag=2 seg=rest) during rest (case twoball jump+rest)
+# minimal run: phantom MISS@1333("crossed outside the ring" tag=2 seg=rest) during rest (case twoball jump+rest)
+# full frames: 315, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+1199 749.5 190.5 163.3 98.0 | 613.4 67.1 59.3 65.3 0.39   # env-1
+1333 749.5 190.5 163.3 98.0 | 444.3 967.4 46.9 23.2 0.68   # B2

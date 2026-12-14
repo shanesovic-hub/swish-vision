@@ -1,0 +1,15 @@
+# invariant: I5_second_ball_no_takeover   why: came down beside the rim (not seen going up)
+# seed: 5004482  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5004482)
+# case: twoball three+loose_bounce
+# camera: far pos=(9.74,7.28,1.21) f=1396  rim box: Box(x=1188.0, y=399.8, w=55.6, h=33.4)
+# noise: pBase=0.95 pNet=0.58 pRim=1.00 burst=0.008/0.60 jit=0.032/0.042 fps=22.4/10.7 fp=0.000
+# shot tag=1 group=X three rim_in truth=MAKE release=3929 arrive=4923 window_end=7260 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 6599..11259
+# event loose_bounce tag=2 group=B 3679..11579
+# full run: X three/rim_in truth=MAKE: alone=[MAKE@5206("came out under the net" tag=1 seg=flight)] with-other=[MISS@3900("came down beside the rim (not seen going up)" tag=2 seg=loose)] (three+loose_bounce)
+# minimal run: X three/rim_in truth=MAKE: alone=[] with-other=[MISS@3900("came down beside the rim (not seen going up)" tag=2 seg=loose)] (three+loose_bounce)
+# full frames: 203, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3801 1188.0 399.8 55.6 33.4 | 1171.9 438.4 33.8 33.6 0.8   # B2
+3834 1188.0 399.8 55.6 33.4 | 1178.3 447.1 34.8 34.7 0.92   # B2
+3900 1188.0 399.8 55.6 33.4 | 1190.7 466.2 33.6 33.3 0.8   # B2

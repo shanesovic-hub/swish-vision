@@ -1,0 +1,16 @@
+# invariant: I1_one_result_per_shot   why: in front of the rim
+# seed: 5014865  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5014865)
+# case: single three
+# camera: front pos=(0.26,7.60,1.22) f=1516  rim box: Box(x=955.2, y=367.7, w=98.7, h=59.2)
+# noise: pBase=0.98 pNet=0.57 pRim=0.87 burst=0.006/0.60 jit=0.015/0.025 fps=11.5/14.5 fp=0.000
+# shot tag=1 group=X three front_rim truth=MISS release=3389 arrive=4603 window_end=6734 rimContacts=1 catch=floor
+# event rebound:overhead_out tag=1 group=X 11149..18619
+# full run: shot three/front_rim truth=MISS calls=[MISS@4768("came down beside the rim" tag=1 seg=flight), MISS@6171("in front of the rim" tag=1 seg=loose)]
+# minimal run: shot three/front_rim truth=MISS calls=[MISS@4768("crossed outside the ring" tag=1 seg=flight), MISS@6171("in front of the rim" tag=1 seg=loose)]
+# full frames: 296, minimal frames: 5 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4634 955.2 367.7 98.7 59.2 | 884.6 308.0 48.7 49.9 0.88   # X1
+4768 955.2 367.7 98.7 59.2 | 949.2 447.1 45.0 49.9 0.9   # X1
+6003 955.2 367.7 98.7 59.2 | 1007.4 354.7 70.5 71.1 0.92   # X1
+6104 955.2 367.7 98.7 59.2 | 1015.2 393.3 70.1 75.5 0.84   # X1
+6171 955.2 367.7 98.7 59.2 | 1020.4 438.2 76.9 78.3 0.7   # X1

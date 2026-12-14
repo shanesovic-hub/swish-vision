@@ -1,0 +1,15 @@
+# invariant: Ix_other_phantom   why: came out under the net
+# seed: 557363  (reproduce: ./run.sh repro 557363)
+# case: stale floor_rest>jump gap=2309
+# camera: close pos=(-1.14,4.60,1.44) f=1562  rim box: Box(x=842.1, y=200.5, w=156.6, h=93.9)
+# noise: pBase=0.95 pNet=0.66 pRim=0.81 burst=0.004/0.44 jit=0.046/0.045 fps=25.9/12.8 fp=0.014
+# shot tag=2 group=X jump rim_in truth=MAKE release=16220 arrive=17164 window_end=19576 rimContacts=1 catch=bounce
+# event floor_rest tag=1 group=E 1706..11991
+# event rebound:overhead_out tag=2 group=X 18945..28535
+# full run: phantom MAKE@1997("came out under the net" tag=1 seg=rest) during floor_rest (case stale floor_rest>jump gap=2309)
+# minimal run: phantom MAKE@2164("came out under the net" tag=1 seg=rest) during floor_rest (case stale floor_rest>jump gap=2309)
+# full frames: 467, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+1864 842.1 200.5 156.6 93.9 | 859.0 173.9 98.6 128.0 0.29   # env-1
+1931 842.1 200.5 156.6 93.9 | 1036.4 282.8 45.7 49.8 0.43   # env-1
+2164 842.1 200.5 156.6 93.9 | 971.4 899.3 28.4 26.9 0.89   # E1

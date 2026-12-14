@@ -1,0 +1,279 @@
+invariant	why	cases_in_cluster	seed	frames_full	frames_min	file
+I1_one_result_per_shot	bounced off the rim	3	573967	363	6	I1_one_result_per_shot/seed_573967.txt
+I1_one_result_per_shot	bounced off the rim	3	2083669	752	7	I1_one_result_per_shot/seed_2083669.txt
+I1_one_result_per_shot	came down beside the rim	1745	4670	220	6	I1_one_result_per_shot/seed_4670.txt
+I1_one_result_per_shot	came down beside the rim	1745	5581	280	5	I1_one_result_per_shot/seed_5581.txt
+I1_one_result_per_shot	came down beside the rim (not seen going up)	2877	538	254	9	I1_one_result_per_shot/seed_538.txt
+I1_one_result_per_shot	came down beside the rim (not seen going up)	2877	3417	278	8	I1_one_result_per_shot/seed_3417.txt
+I1_one_result_per_shot	came out the side of the net	53	17262	421	6	I1_one_result_per_shot/seed_17262.txt
+I1_one_result_per_shot	came out the side of the net	53	19111	735	7	I1_one_result_per_shot/seed_19111.txt
+I1_one_result_per_shot	came out under the net	639	9363	285	5	I1_one_result_per_shot/seed_9363.txt
+I1_one_result_per_shot	came out under the net	639	19780	388	6	I1_one_result_per_shot/seed_19780.txt
+I1_one_result_per_shot	crossed outside the ring	5540	247	317	5	I1_one_result_per_shot/seed_247.txt
+I1_one_result_per_shot	crossed outside the ring	5540	563	429	5	I1_one_result_per_shot/seed_563.txt
+I1_one_result_per_shot	dropped outside the net	10	92562	323	6	I1_one_result_per_shot/seed_92562.txt
+I1_one_result_per_shot	dropped outside the net	10	247264	277	5	I1_one_result_per_shot/seed_247264.txt
+I1_one_result_per_shot	expanded in free fall beside the net	5	29592	312	6	I1_one_result_per_shot/seed_29592.txt
+I1_one_result_per_shot	expanded in free fall beside the net	5	564574	313	7	I1_one_result_per_shot/seed_564574.txt
+I1_one_result_per_shot	fell past the net	64	59800	279	7	I1_one_result_per_shot/seed_59800.txt
+I1_one_result_per_shot	fell past the net	64	102551	270	7	I1_one_result_per_shot/seed_102551.txt
+I1_one_result_per_shot	first seen falling through the net	410	4044	258	5	I1_one_result_per_shot/seed_4044.txt
+I1_one_result_per_shot	first seen falling through the net	410	25443	278	5	I1_one_result_per_shot/seed_25443.txt
+I1_one_result_per_shot	in front of the rim	444	7098	763	5	I1_one_result_per_shot/seed_7098.txt
+I1_one_result_per_shot	in front of the rim	444	29105	250	4	I1_one_result_per_shot/seed_29105.txt
+I1_one_result_per_shot	lost beside the rim	11	80383	256	8	I1_one_result_per_shot/seed_80383.txt
+I1_one_result_per_shot	lost beside the rim	11	126703	346	7	I1_one_result_per_shot/seed_126703.txt
+I1_one_result_per_shot	reappeared under the net	822	3794	294	5	I1_one_result_per_shot/seed_3794.txt
+I1_one_result_per_shot	reappeared under the net	822	4237	265	12	I1_one_result_per_shot/seed_4237.txt
+I1_one_result_per_shot	stayed beside the net after a gap	74	507	329	11	I1_one_result_per_shot/seed_507.txt
+I1_one_result_per_shot	stayed beside the net after a gap	74	38857	714	6	I1_one_result_per_shot/seed_38857.txt
+I1_one_result_per_shot	vanished into the net	3	100859	216	13	I1_one_result_per_shot/seed_100859.txt
+I1_one_result_per_shot	vanished into the net	3	454088	400	11	I1_one_result_per_shot/seed_454088.txt
+I1_one_result_per_shot	vanished over the opening	39	26412	208	8	I1_one_result_per_shot/seed_26412.txt
+I1_one_result_per_shot	vanished over the opening	39	47397	393	6	I1_one_result_per_shot/seed_47397.txt
+I1_one_result_per_shot	went through the ring	1382	840	276	5	I1_one_result_per_shot/seed_840.txt
+I1_one_result_per_shot	went through the ring	1382	1389	372	5	I1_one_result_per_shot/seed_1389.txt
+I2_dribble_carry_no_shot	bounced off the rim	39	56710	123	6	I2_dribble_carry_no_shot/seed_56710.txt
+I2_dribble_carry_no_shot	bounced off the rim	39	103952	130	3	I2_dribble_carry_no_shot/seed_103952.txt
+I2_dribble_carry_no_shot	came down beside the rim	3614	271	303	4	I2_dribble_carry_no_shot/seed_271.txt
+I2_dribble_carry_no_shot	came down beside the rim	3614	565	332	4	I2_dribble_carry_no_shot/seed_565.txt
+I2_dribble_carry_no_shot	came down beside the rim (not seen going up)	5350	625	318	3	I2_dribble_carry_no_shot/seed_625.txt
+I2_dribble_carry_no_shot	came down beside the rim (not seen going up)	5350	793	418	3	I2_dribble_carry_no_shot/seed_793.txt
+I2_dribble_carry_no_shot	came out the side of the net	345	625	318	4	I2_dribble_carry_no_shot/seed_625.txt
+I2_dribble_carry_no_shot	came out the side of the net	345	3611	231	4	I2_dribble_carry_no_shot/seed_3611.txt
+I2_dribble_carry_no_shot	came out under the net	490	3176	243	3	I2_dribble_carry_no_shot/seed_3176.txt
+I2_dribble_carry_no_shot	came out under the net	490	7389	210	3	I2_dribble_carry_no_shot/seed_7389.txt
+I2_dribble_carry_no_shot	crossed outside the ring	24236	38	247	3	I2_dribble_carry_no_shot/seed_38.txt
+I2_dribble_carry_no_shot	crossed outside the ring	24236	128	629	2	I2_dribble_carry_no_shot/seed_128.txt
+I2_dribble_carry_no_shot	dropped outside the net	261	14423	266	4	I2_dribble_carry_no_shot/seed_14423.txt
+I2_dribble_carry_no_shot	dropped outside the net	261	25893	231	3	I2_dribble_carry_no_shot/seed_25893.txt
+I2_dribble_carry_no_shot	expanded in free fall beside the net	1	2087229	523	4	I2_dribble_carry_no_shot/seed_2087229.txt
+I2_dribble_carry_no_shot	fell past the net	664	2688	231	3	I2_dribble_carry_no_shot/seed_2688.txt
+I2_dribble_carry_no_shot	fell past the net	664	4485	278	3	I2_dribble_carry_no_shot/seed_4485.txt
+I2_dribble_carry_no_shot	first seen falling through the net	115	183	316	3	I2_dribble_carry_no_shot/seed_183.txt
+I2_dribble_carry_no_shot	first seen falling through the net	115	5803	220	3	I2_dribble_carry_no_shot/seed_5803.txt
+I2_dribble_carry_no_shot	in front of the rim	1754	4221	311	3	I2_dribble_carry_no_shot/seed_4221.txt
+I2_dribble_carry_no_shot	in front of the rim	1754	4807	310	2	I2_dribble_carry_no_shot/seed_4807.txt
+I2_dribble_carry_no_shot	lost beside the rim	427	9968	259	5	I2_dribble_carry_no_shot/seed_9968.txt
+I2_dribble_carry_no_shot	lost beside the rim	427	12803	176	7	I2_dribble_carry_no_shot/seed_12803.txt
+I2_dribble_carry_no_shot	one sighting under the net	10	36696	287	4	I2_dribble_carry_no_shot/seed_36696.txt
+I2_dribble_carry_no_shot	one sighting under the net	10	498592	380	5	I2_dribble_carry_no_shot/seed_498592.txt
+I2_dribble_carry_no_shot	reappeared under the net	1740	4478	207	3	I2_dribble_carry_no_shot/seed_4478.txt
+I2_dribble_carry_no_shot	reappeared under the net	1740	5536	483	3	I2_dribble_carry_no_shot/seed_5536.txt
+I2_dribble_carry_no_shot	stayed beside the net after a gap	322	19170	250	3	I2_dribble_carry_no_shot/seed_19170.txt
+I2_dribble_carry_no_shot	stayed beside the net after a gap	322	19880	276	3	I2_dribble_carry_no_shot/seed_19880.txt
+I2_dribble_carry_no_shot	vanished into the net	9	98809	240	3	I2_dribble_carry_no_shot/seed_98809.txt
+I2_dribble_carry_no_shot	vanished into the net	9	371178	392	3	I2_dribble_carry_no_shot/seed_371178.txt
+I2_dribble_carry_no_shot	vanished over the opening	17	153961	150	3	I2_dribble_carry_no_shot/seed_153961.txt
+I2_dribble_carry_no_shot	vanished over the opening	17	396920	505	4	I2_dribble_carry_no_shot/seed_396920.txt
+I2_dribble_carry_no_shot	went through the ring	5957	185	206	2	I2_dribble_carry_no_shot/seed_185.txt
+I2_dribble_carry_no_shot	went through the ring	5957	284	191	2	I2_dribble_carry_no_shot/seed_284.txt
+I3_rebound_no_shot	bounced off the rim	63	301	224	4	I3_rebound_no_shot/seed_301.txt
+I3_rebound_no_shot	bounced off the rim	63	10942	765	4	I3_rebound_no_shot/seed_10942.txt
+I3_rebound_no_shot	came down beside the rim	4293	62	173	3	I3_rebound_no_shot/seed_62.txt
+I3_rebound_no_shot	came down beside the rim	4293	1284	908	4	I3_rebound_no_shot/seed_1284.txt
+I3_rebound_no_shot	came down beside the rim (not seen going up)	11583	352	515	3	I3_rebound_no_shot/seed_352.txt
+I3_rebound_no_shot	came down beside the rim (not seen going up)	11583	892	249	3	I3_rebound_no_shot/seed_892.txt
+I3_rebound_no_shot	came out the side of the net	116	5001	396	4	I3_rebound_no_shot/seed_5001.txt
+I3_rebound_no_shot	came out the side of the net	116	19111	735	4	I3_rebound_no_shot/seed_19111.txt
+I3_rebound_no_shot	came out under the net	292	4331	248	3	I3_rebound_no_shot/seed_4331.txt
+I3_rebound_no_shot	came out under the net	292	17015	260	4	I3_rebound_no_shot/seed_17015.txt
+I3_rebound_no_shot	crossed outside the ring	33814	7	565	3	I3_rebound_no_shot/seed_7.txt
+I3_rebound_no_shot	crossed outside the ring	33814	201	379	2	I3_rebound_no_shot/seed_201.txt
+I3_rebound_no_shot	dropped outside the net	53	92562	323	6	I3_rebound_no_shot/seed_92562.txt
+I3_rebound_no_shot	dropped outside the net	53	132750	338	3	I3_rebound_no_shot/seed_132750.txt
+I3_rebound_no_shot	expanded in free fall beside the net	1	1320962	283	7	I3_rebound_no_shot/seed_1320962.txt
+I3_rebound_no_shot	fell past the net	217	39583	220	4	I3_rebound_no_shot/seed_39583.txt
+I3_rebound_no_shot	fell past the net	217	40441	217	3	I3_rebound_no_shot/seed_40441.txt
+I3_rebound_no_shot	first seen falling through the net	60	25989	243	5	I3_rebound_no_shot/seed_25989.txt
+I3_rebound_no_shot	first seen falling through the net	60	142751	875	11	I3_rebound_no_shot/seed_142751.txt
+I3_rebound_no_shot	in front of the rim	2689	707	410	4	I3_rebound_no_shot/seed_707.txt
+I3_rebound_no_shot	in front of the rim	2689	2028	243	2	I3_rebound_no_shot/seed_2028.txt
+I3_rebound_no_shot	lost beside the rim	784	3983	429	4	I3_rebound_no_shot/seed_3983.txt
+I3_rebound_no_shot	lost beside the rim	784	8657	259	4	I3_rebound_no_shot/seed_8657.txt
+I3_rebound_no_shot	one sighting under the net	46	168695	574	9	I3_rebound_no_shot/seed_168695.txt
+I3_rebound_no_shot	one sighting under the net	46	250972	317	8	I3_rebound_no_shot/seed_250972.txt
+I3_rebound_no_shot	reappeared under the net	2881	195	314	3	I3_rebound_no_shot/seed_195.txt
+I3_rebound_no_shot	reappeared under the net	2881	1443	396	3	I3_rebound_no_shot/seed_1443.txt
+I3_rebound_no_shot	stayed beside the net after a gap	426	11334	424	3	I3_rebound_no_shot/seed_11334.txt
+I3_rebound_no_shot	stayed beside the net after a gap	426	16565	269	3	I3_rebound_no_shot/seed_16565.txt
+I3_rebound_no_shot	vanished into the net	21	100967	676	3	I3_rebound_no_shot/seed_100967.txt
+I3_rebound_no_shot	vanished into the net	21	304008	308	6	I3_rebound_no_shot/seed_304008.txt
+I3_rebound_no_shot	vanished over the opening	55	8706	594	5	I3_rebound_no_shot/seed_8706.txt
+I3_rebound_no_shot	vanished over the opening	55	47397	393	6	I3_rebound_no_shot/seed_47397.txt
+I3_rebound_no_shot	went through the ring	4628	84	276	3	I3_rebound_no_shot/seed_84.txt
+I3_rebound_no_shot	went through the ring	4628	840	276	5	I3_rebound_no_shot/seed_840.txt
+I4_net_alone_no_shot	came out the side of the net	438	1213	465	4	I4_net_alone_no_shot/seed_1213.txt
+I4_net_alone_no_shot	came out the side of the net	438	16993	362	4	I4_net_alone_no_shot/seed_16993.txt
+I4_net_alone_no_shot	came out under the net	2545	528	265	4	I4_net_alone_no_shot/seed_528.txt
+I4_net_alone_no_shot	came out under the net	2545	4889	200	4	I4_net_alone_no_shot/seed_4889.txt
+I4_net_alone_no_shot	in front of the rim	11	437713	423	4	I4_net_alone_no_shot/seed_437713.txt
+I4_net_alone_no_shot	in front of the rim	11	819576	153	4	I4_net_alone_no_shot/seed_819576.txt
+I4_net_alone_no_shot	one sighting under the net	9	457545	278	7	I4_net_alone_no_shot/seed_457545.txt
+I4_net_alone_no_shot	one sighting under the net	9	461696	118	4	I4_net_alone_no_shot/seed_461696.txt
+I4_net_alone_no_shot	reappeared under the net	185	20485	306	4	I4_net_alone_no_shot/seed_20485.txt
+I4_net_alone_no_shot	reappeared under the net	185	20739	444	4	I4_net_alone_no_shot/seed_20739.txt
+I4_net_alone_no_shot	stayed beside the net after a gap	1	404059	251	3	I4_net_alone_no_shot/seed_404059.txt
+I4_net_alone_no_shot	stayed in the net	500	5988	290	3	I4_net_alone_no_shot/seed_5988.txt
+I4_net_alone_no_shot	stayed in the net	500	14396	347	3	I4_net_alone_no_shot/seed_14396.txt
+I4_net_alone_no_shot	vanished into the net	4189	130	281	3	I4_net_alone_no_shot/seed_130.txt
+I4_net_alone_no_shot	vanished into the net	4189	867	102	3	I4_net_alone_no_shot/seed_867.txt
+I4_net_alone_no_shot	vanished over the opening	802	8107	402	6	I4_net_alone_no_shot/seed_8107.txt
+I4_net_alone_no_shot	vanished over the opening	802	11284	273	3	I4_net_alone_no_shot/seed_11284.txt
+I4_net_alone_no_shot	went through the ring	657	6211	387	3	I4_net_alone_no_shot/seed_6211.txt
+I4_net_alone_no_shot	went through the ring	657	10077	429	3	I4_net_alone_no_shot/seed_10077.txt
+I5_second_ball_no_takeover	bounced off the rim	40	301	224	4	I5_second_ball_no_takeover/seed_301.txt
+I5_second_ball_no_takeover	bounced off the rim	40	13597	279	6	I5_second_ball_no_takeover/seed_13597.txt
+I5_second_ball_no_takeover	came down beside the rim	1577	271	303	4	I5_second_ball_no_takeover/seed_271.txt
+I5_second_ball_no_takeover	came down beside the rim	1577	1488	255	4	I5_second_ball_no_takeover/seed_1488.txt
+I5_second_ball_no_takeover	came down beside the rim (not seen going up)	172	3731	281	3	I5_second_ball_no_takeover/seed_3731.txt
+I5_second_ball_no_takeover	came down beside the rim (not seen going up)	172	8204	310	3	I5_second_ball_no_takeover/seed_8204.txt
+I5_second_ball_no_takeover	came out the side of the net	60	59114	255	7	I5_second_ball_no_takeover/seed_59114.txt
+I5_second_ball_no_takeover	came out the side of the net	60	90988	233	4	I5_second_ball_no_takeover/seed_90988.txt
+I5_second_ball_no_takeover	came out under the net	390	720	257	7	I5_second_ball_no_takeover/seed_720.txt
+I5_second_ball_no_takeover	came out under the net	390	21719	273	5	I5_second_ball_no_takeover/seed_21719.txt
+I5_second_ball_no_takeover	crossed outside the ring	4925	183	316	3	I5_second_ball_no_takeover/seed_183.txt
+I5_second_ball_no_takeover	crossed outside the ring	4925	207	193	2	I5_second_ball_no_takeover/seed_207.txt
+I5_second_ball_no_takeover	dropped outside the net	250	14423	266	4	I5_second_ball_no_takeover/seed_14423.txt
+I5_second_ball_no_takeover	dropped outside the net	250	32461	217	3	I5_second_ball_no_takeover/seed_32461.txt
+I5_second_ball_no_takeover	fell past the net	751	2688	231	3	I5_second_ball_no_takeover/seed_2688.txt
+I5_second_ball_no_takeover	fell past the net	751	4485	278	3	I5_second_ball_no_takeover/seed_4485.txt
+I5_second_ball_no_takeover	first seen falling through the net	14	38969	205	5	I5_second_ball_no_takeover/seed_38969.txt
+I5_second_ball_no_takeover	first seen falling through the net	14	702265	341	6	I5_second_ball_no_takeover/seed_702265.txt
+I5_second_ball_no_takeover	in front of the rim	287	2962	222	2	I5_second_ball_no_takeover/seed_2962.txt
+I5_second_ball_no_takeover	in front of the rim	287	4221	311	3	I5_second_ball_no_takeover/seed_4221.txt
+I5_second_ball_no_takeover	lost beside the rim	554	4176	265	4	I5_second_ball_no_takeover/seed_4176.txt
+I5_second_ball_no_takeover	lost beside the rim	554	6625	247	6	I5_second_ball_no_takeover/seed_6625.txt
+I5_second_ball_no_takeover	one sighting under the net	25	49774	208	4	I5_second_ball_no_takeover/seed_49774.txt
+I5_second_ball_no_takeover	one sighting under the net	25	311919	341	4	I5_second_ball_no_takeover/seed_311919.txt
+I5_second_ball_no_takeover	reappeared under the net	606	7787	292	5	I5_second_ball_no_takeover/seed_7787.txt
+I5_second_ball_no_takeover	reappeared under the net	606	10452	203	4	I5_second_ball_no_takeover/seed_10452.txt
+I5_second_ball_no_takeover	stayed beside the net after a gap	65	49032	353	3	I5_second_ball_no_takeover/seed_49032.txt
+I5_second_ball_no_takeover	stayed beside the net after a gap	65	49574	214	5	I5_second_ball_no_takeover/seed_49574.txt
+I5_second_ball_no_takeover	vanished into the net	8	561109	277	7	I5_second_ball_no_takeover/seed_561109.txt
+I5_second_ball_no_takeover	vanished into the net	8	672993	260	5	I5_second_ball_no_takeover/seed_672993.txt
+I5_second_ball_no_takeover	vanished over the opening	69	2143	245	6	I5_second_ball_no_takeover/seed_2143.txt
+I5_second_ball_no_takeover	vanished over the opening	69	61446	234	5	I5_second_ball_no_takeover/seed_61446.txt
+I5_second_ball_no_takeover	went through the ring	1369	185	206	3	I5_second_ball_no_takeover/seed_185.txt
+I5_second_ball_no_takeover	went through the ring	1369	901	201	3	I5_second_ball_no_takeover/seed_901.txt
+I5b_second_shot_changes_result	bounced off the rim	192	36777	288	5	I5b_second_shot_changes_result/seed_36777.txt
+I5b_second_shot_changes_result	bounced off the rim	192	47087	246	4	I5b_second_shot_changes_result/seed_47087.txt
+I5b_second_shot_changes_result	came down beside the rim	4264	59	269	4	I5b_second_shot_changes_result/seed_59.txt
+I5b_second_shot_changes_result	came down beside the rim	4264	2321	262	5	I5b_second_shot_changes_result/seed_2321.txt
+I5b_second_shot_changes_result	came down beside the rim (not seen going up)	135	1441	283	4	I5b_second_shot_changes_result/seed_1441.txt
+I5b_second_shot_changes_result	came down beside the rim (not seen going up)	135	23004	252	9	I5b_second_shot_changes_result/seed_23004.txt
+I5b_second_shot_changes_result	came out the side of the net	442	2525	249	4	I5b_second_shot_changes_result/seed_2525.txt
+I5b_second_shot_changes_result	came out the side of the net	442	20063	194	4	I5b_second_shot_changes_result/seed_20063.txt
+I5b_second_shot_changes_result	came out under the net	5599	310	353	5	I5b_second_shot_changes_result/seed_310.txt
+I5b_second_shot_changes_result	came out under the net	5599	967	273	5	I5b_second_shot_changes_result/seed_967.txt
+I5b_second_shot_changes_result	crossed outside the ring	4746	149	353	2	I5b_second_shot_changes_result/seed_149.txt
+I5b_second_shot_changes_result	crossed outside the ring	4746	1457	268	2	I5b_second_shot_changes_result/seed_1457.txt
+I5b_second_shot_changes_result	dropped outside the net	60	71899	382	4	I5b_second_shot_changes_result/seed_71899.txt
+I5b_second_shot_changes_result	dropped outside the net	60	117160	368	3	I5b_second_shot_changes_result/seed_117160.txt
+I5b_second_shot_changes_result	expanded in free fall beside the net	12	187174	399	5	I5b_second_shot_changes_result/seed_187174.txt
+I5b_second_shot_changes_result	expanded in free fall beside the net	12	414758	309	5	I5b_second_shot_changes_result/seed_414758.txt
+I5b_second_shot_changes_result	fell past the net	701	14919	363	5	I5b_second_shot_changes_result/seed_14919.txt
+I5b_second_shot_changes_result	fell past the net	701	18650	336	6	I5b_second_shot_changes_result/seed_18650.txt
+I5b_second_shot_changes_result	first seen falling through the net	24	157045	391	6	I5b_second_shot_changes_result/seed_157045.txt
+I5b_second_shot_changes_result	first seen falling through the net	24	470959	278	12	I5b_second_shot_changes_result/seed_470959.txt
+I5b_second_shot_changes_result	in front of the rim	465	10872	249	2	I5b_second_shot_changes_result/seed_10872.txt
+I5b_second_shot_changes_result	in front of the rim	465	13120	313	6	I5b_second_shot_changes_result/seed_13120.txt
+I5b_second_shot_changes_result	lost beside the rim	1533	114	434	4	I5b_second_shot_changes_result/seed_114.txt
+I5b_second_shot_changes_result	lost beside the rim	1533	2746	292	3	I5b_second_shot_changes_result/seed_2746.txt
+I5b_second_shot_changes_result	one sighting under the net	77	7838	239	5	I5b_second_shot_changes_result/seed_7838.txt
+I5b_second_shot_changes_result	one sighting under the net	77	9661	371	4	I5b_second_shot_changes_result/seed_9661.txt
+I5b_second_shot_changes_result	reappeared under the net	4787	762	242	3	I5b_second_shot_changes_result/seed_762.txt
+I5b_second_shot_changes_result	reappeared under the net	4787	1389	372	5	I5b_second_shot_changes_result/seed_1389.txt
+I5b_second_shot_changes_result	stayed beside the net after a gap	247	560	251	3	I5b_second_shot_changes_result/seed_560.txt
+I5b_second_shot_changes_result	stayed beside the net after a gap	247	7575	206	5	I5b_second_shot_changes_result/seed_7575.txt
+I5b_second_shot_changes_result	stayed in the net	1	2081593	357	5	I5b_second_shot_changes_result/seed_2081593.txt
+I5b_second_shot_changes_result	vanished into the net	71	146327	247	3	I5b_second_shot_changes_result/seed_146327.txt
+I5b_second_shot_changes_result	vanished into the net	71	190531	239	3	I5b_second_shot_changes_result/seed_190531.txt
+I5b_second_shot_changes_result	vanished over the opening	564	7755	263	5	I5b_second_shot_changes_result/seed_7755.txt
+I5b_second_shot_changes_result	vanished over the opening	564	16065	288	4	I5b_second_shot_changes_result/seed_16065.txt
+I5b_second_shot_changes_result	went through the ring	2744	1245	218	2	I5b_second_shot_changes_result/seed_1245.txt
+I5b_second_shot_changes_result	went through the ring	2744	2984	241	2	I5b_second_shot_changes_result/seed_2984.txt
+I6_no_stale_state	bounced off the rim	1	1926160	421	4	I6_no_stale_state/seed_1926160.txt
+I6_no_stale_state	came down beside the rim	35	131757	323	3	I6_no_stale_state/seed_131757.txt
+I6_no_stale_state	came down beside the rim	35	149560	321	5	I6_no_stale_state/seed_149560.txt
+I6_no_stale_state	came out the side of the net	5	605161	459	10	I6_no_stale_state/seed_605161.txt
+I6_no_stale_state	came out the side of the net	5	885118	315	7	I6_no_stale_state/seed_885118.txt
+I6_no_stale_state	came out under the net	63	707	410	6	I6_no_stale_state/seed_707.txt
+I6_no_stale_state	came out under the net	63	27852	358	8	I6_no_stale_state/seed_27852.txt
+I6_no_stale_state	crossed outside the ring	20	144818	270	7	I6_no_stale_state/seed_144818.txt
+I6_no_stale_state	crossed outside the ring	20	585368	463	6	I6_no_stale_state/seed_585368.txt
+I6_no_stale_state	dropped outside the net	2	2092841	240	4	I6_no_stale_state/seed_2092841.txt
+I6_no_stale_state	dropped outside the net	2	2360641	256	4	I6_no_stale_state/seed_2360641.txt
+I6_no_stale_state	expanded in free fall beside the net	1	486075	275	7	I6_no_stale_state/seed_486075.txt
+I6_no_stale_state	fell past the net	2	30825	365	5	I6_no_stale_state/seed_30825.txt
+I6_no_stale_state	fell past the net	2	1685504	289	7	I6_no_stale_state/seed_1685504.txt
+I6_no_stale_state	in front of the rim	27	59559	500	7	I6_no_stale_state/seed_59559.txt
+I6_no_stale_state	in front of the rim	27	141359	379	3	I6_no_stale_state/seed_141359.txt
+I6_no_stale_state	lost beside the rim	34	399670	407	4	I6_no_stale_state/seed_399670.txt
+I6_no_stale_state	lost beside the rim	34	411084	502	5	I6_no_stale_state/seed_411084.txt
+I6_no_stale_state	one sighting under the net	2	745407	286	7	I6_no_stale_state/seed_745407.txt
+I6_no_stale_state	one sighting under the net	2	981578	288	6	I6_no_stale_state/seed_981578.txt
+I6_no_stale_state	reappeared under the net	65	15791	301	4	I6_no_stale_state/seed_15791.txt
+I6_no_stale_state	reappeared under the net	65	199606	257	4	I6_no_stale_state/seed_199606.txt
+I6_no_stale_state	stayed beside the net after a gap	3	824006	259	4	I6_no_stale_state/seed_824006.txt
+I6_no_stale_state	stayed beside the net after a gap	3	1062457	356	3	I6_no_stale_state/seed_1062457.txt
+I6_no_stale_state	stayed in the net	8	571128	253	4	I6_no_stale_state/seed_571128.txt
+I6_no_stale_state	stayed in the net	8	669555	257	5	I6_no_stale_state/seed_669555.txt
+I6_no_stale_state	vanished into the net	45	50338	335	3	I6_no_stale_state/seed_50338.txt
+I6_no_stale_state	vanished into the net	45	68159	400	5	I6_no_stale_state/seed_68159.txt
+I6_no_stale_state	vanished over the opening	9	968254	404	7	I6_no_stale_state/seed_968254.txt
+I6_no_stale_state	vanished over the opening	9	991248	392	5	I6_no_stale_state/seed_991248.txt
+I6_no_stale_state	went through the ring	9	211076	202	6	I6_no_stale_state/seed_211076.txt
+I6_no_stale_state	went through the ring	9	260020	273	5	I6_no_stale_state/seed_260020.txt
+Ix_false_detection_phantom	bounced off the rim	81	38482	472	4	Ix_false_detection_phantom/seed_38482.txt
+Ix_false_detection_phantom	bounced off the rim	81	49669	159	4	Ix_false_detection_phantom/seed_49669.txt
+Ix_false_detection_phantom	came down beside the rim	2368	110	246	5	Ix_false_detection_phantom/seed_110.txt
+Ix_false_detection_phantom	came down beside the rim	2368	766	163	3	Ix_false_detection_phantom/seed_766.txt
+Ix_false_detection_phantom	came down beside the rim (not seen going up)	4	585518	367	3	Ix_false_detection_phantom/seed_585518.txt
+Ix_false_detection_phantom	came down beside the rim (not seen going up)	4	1197052	449	3	Ix_false_detection_phantom/seed_1197052.txt
+Ix_false_detection_phantom	came out the side of the net	715	1174	637	6	Ix_false_detection_phantom/seed_1174.txt
+Ix_false_detection_phantom	came out the side of the net	715	5118	305	4	Ix_false_detection_phantom/seed_5118.txt
+Ix_false_detection_phantom	came out under the net	2370	427	241	4	Ix_false_detection_phantom/seed_427.txt
+Ix_false_detection_phantom	came out under the net	2370	916	298	4	Ix_false_detection_phantom/seed_916.txt
+Ix_false_detection_phantom	crossed outside the ring	31955	124	234	2	Ix_false_detection_phantom/seed_124.txt
+Ix_false_detection_phantom	crossed outside the ring	31955	236	391	2	Ix_false_detection_phantom/seed_236.txt
+Ix_false_detection_phantom	dropped outside the net	744	5266	238	3	Ix_false_detection_phantom/seed_5266.txt
+Ix_false_detection_phantom	dropped outside the net	744	11040	245	3	Ix_false_detection_phantom/seed_11040.txt
+Ix_false_detection_phantom	fell past the net	1596	409	424	3	Ix_false_detection_phantom/seed_409.txt
+Ix_false_detection_phantom	fell past the net	1596	2207	211	4	Ix_false_detection_phantom/seed_2207.txt
+Ix_false_detection_phantom	first seen falling through the net	11	194949	174	3	Ix_false_detection_phantom/seed_194949.txt
+Ix_false_detection_phantom	first seen falling through the net	11	441344	91	3	Ix_false_detection_phantom/seed_441344.txt
+Ix_false_detection_phantom	in front of the rim	1989	1390	272	2	Ix_false_detection_phantom/seed_1390.txt
+Ix_false_detection_phantom	in front of the rim	1989	4296	177	2	Ix_false_detection_phantom/seed_4296.txt
+Ix_false_detection_phantom	lost beside the rim	3306	952	463	4	Ix_false_detection_phantom/seed_952.txt
+Ix_false_detection_phantom	lost beside the rim	3306	2357	306	4	Ix_false_detection_phantom/seed_2357.txt
+Ix_false_detection_phantom	one sighting under the net	522	5049	332	4	Ix_false_detection_phantom/seed_5049.txt
+Ix_false_detection_phantom	one sighting under the net	522	8749	260	4	Ix_false_detection_phantom/seed_8749.txt
+Ix_false_detection_phantom	reappeared under the net	920	105	236	3	Ix_false_detection_phantom/seed_105.txt
+Ix_false_detection_phantom	reappeared under the net	920	5777	281	3	Ix_false_detection_phantom/seed_5777.txt
+Ix_false_detection_phantom	stayed beside the net after a gap	9	319600	197	5	Ix_false_detection_phantom/seed_319600.txt
+Ix_false_detection_phantom	stayed beside the net after a gap	9	700453	263	4	Ix_false_detection_phantom/seed_700453.txt
+Ix_false_detection_phantom	stayed in the net	2	221917	439	3	Ix_false_detection_phantom/seed_221917.txt
+Ix_false_detection_phantom	stayed in the net	2	458557	144	3	Ix_false_detection_phantom/seed_458557.txt
+Ix_false_detection_phantom	vanished into the net	164	53	281	3	Ix_false_detection_phantom/seed_53.txt
+Ix_false_detection_phantom	vanished into the net	164	15977	259	3	Ix_false_detection_phantom/seed_15977.txt
+Ix_false_detection_phantom	vanished over the opening	551	6697	297	3	Ix_false_detection_phantom/seed_6697.txt
+Ix_false_detection_phantom	vanished over the opening	551	13333	165	3	Ix_false_detection_phantom/seed_13333.txt
+Ix_false_detection_phantom	went through the ring	13679	209	345	3	Ix_false_detection_phantom/seed_209.txt
+Ix_false_detection_phantom	went through the ring	13679	240	342	2	Ix_false_detection_phantom/seed_240.txt
+Ix_other_phantom	came down beside the rim	5	393154	299	4	Ix_other_phantom/seed_393154.txt
+Ix_other_phantom	came down beside the rim	5	588721	342	4	Ix_other_phantom/seed_588721.txt
+Ix_other_phantom	came out under the net	3	557363	467	3	Ix_other_phantom/seed_557363.txt
+Ix_other_phantom	came out under the net	3	1487504	301	3	Ix_other_phantom/seed_1487504.txt
+Ix_other_phantom	crossed outside the ring	80	48273	315	2	Ix_other_phantom/seed_48273.txt
+Ix_other_phantom	crossed outside the ring	80	81436	303	2	Ix_other_phantom/seed_81436.txt
+Ix_other_phantom	dropped outside the net	2	1750081	239	3	Ix_other_phantom/seed_1750081.txt
+Ix_other_phantom	dropped outside the net	2	2211054	337	3	Ix_other_phantom/seed_2211054.txt
+Ix_other_phantom	fell past the net	2	763426	250	3	Ix_other_phantom/seed_763426.txt
+Ix_other_phantom	fell past the net	2	2108153	212	5	Ix_other_phantom/seed_2108153.txt
+Ix_other_phantom	in front of the rim	3	845594	297	2	Ix_other_phantom/seed_845594.txt
+Ix_other_phantom	in front of the rim	3	1042215	234	2	Ix_other_phantom/seed_1042215.txt
+Ix_other_phantom	reappeared under the net	2	98946	216	3	Ix_other_phantom/seed_98946.txt
+Ix_other_phantom	reappeared under the net	2	1847303	462	3	Ix_other_phantom/seed_1847303.txt
+Ix_other_phantom	went through the ring	27	119005	253	2	Ix_other_phantom/seed_119005.txt
+Ix_other_phantom	went through the ring	27	195638	186	3	Ix_other_phantom/seed_195638.txt

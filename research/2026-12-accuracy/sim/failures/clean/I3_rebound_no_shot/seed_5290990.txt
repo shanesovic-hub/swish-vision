@@ -1,0 +1,14 @@
+# invariant: I3_rebound_no_shot   why: vanished into the net
+# seed: 5290990  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5290990)
+# case: single layup_glass
+# camera: close pos=(-4.70,0.00,1.55) f=1487  rim box: Box(x=553.3, y=384.8, w=152.0, h=91.2)
+# noise: pBase=0.86 pNet=0.71 pRim=0.81 burst=0.008/0.46 jit=0.039/0.027 fps=29.1/14.1 fp=0.000
+# shot tag=1 group=X layup_glass back_rim truth=MISS release=3969 arrive=4034 window_end=7364 rimContacts=1 catch=floor
+# event rebound:overhead_out tag=1 group=X 11774..21199
+# full run: phantom MAKE@13964("vanished into the net" tag=1 seg=retrieve) during rebound:overhead_out (case single layup_glass)
+# minimal run: phantom MAKE@20902("vanished into the net" tag=1 seg=retrieve) during rebound:overhead_out (case single layup_glass)
+# full frames: 414, minimal frames: 3 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+13031 553.3 384.8 152.0 91.2 | 594.2 395.1 119.5 121.0 0.86   # X1
+13065 553.3 384.8 152.0 91.2 | 597.4 408.5 118.3 117.1 0.87   # X1
+20902 553.3 384.8 152.0 91.2 |    # 

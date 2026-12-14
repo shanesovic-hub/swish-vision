@@ -1,0 +1,475 @@
+seed=777001 simulated=7214s frames=121473 shots=551 events=726 cam=side pos=(8.44,1.98,1.69) f=1553 rim=Box(x=1074.2, y=369.7, w=88.1, h=52.8)
+max sizes over the session: trail=42 (cap 45) spots=20 (cap 20) approachW=12 (cap 12) makeWidths=15 (cap 15)
+t=1s trail=1 spots=1 approachW=0 makeWidths=0
+t=603s trail=4 spots=1 approachW=0 makeWidths=15
+t=1199s trail=28 spots=13 approachW=0 makeWidths=15
+t=1800s trail=1 spots=1 approachW=0 makeWidths=15
+t=2397s trail=1 spots=3 approachW=1 makeWidths=15
+t=2994s trail=26 spots=13 approachW=0 makeWidths=15
+t=3593s trail=12 spots=7 approachW=11 makeWidths=15
+t=4203s trail=27 spots=13 approachW=0 makeWidths=15
+t=4813s trail=25 spots=10 approachW=0 makeWidths=15
+t=5411s trail=17 spots=8 approachW=2 makeWidths=15
+t=6018s trail=0 spots=1 approachW=0 makeWidths=15
+t=6607s trail=11 spots=8 approachW=0 makeWidths=15
+t=7215s trail=0 spots=0 approachW=0 makeWidths=15
+heap used after run: 182 MB; wall 3218 ms
+violations: {I1_one_result_per_shot=4, I3_rebound_no_shot=31, Ix_false_detection_phantom=195, I2_dribble_carry_no_shot=6}
+busy.max_s.3	1
+cases	1
+cases.kind.long	1
+events.long.B.loose_bounce	19
+events.long.B.loose_roll	23
+events.long.E.carry	11
+events.long.E.carry_overhead	4
+events.long.E.dribble_near_cam	11
+events.long.E.dribble_under	22
+events.long.E.floor_rest	17
+events.long.E.hold_high	13
+events.long.E.lift_walk	18
+events.long.E.loose_bounce	8
+events.long.E.loose_roll	4
+events.long.E.net_swing	9
+events.long.E.pass	14
+events.long.E.toss	2
+events.long.X.rebound:carry_out	93
+events.long.X.rebound:dribble_out	200
+events.long.X.rebound:hold_near_rim	57
+events.long.X.rebound:overhead_out	51
+events.long.X.rebound:pass_out	150
+frames	121473
+phantom.long.dribble_near_cam.MISS	1
+phantom.long.dribble_under.MAKE	1
+phantom.long.dribble_under.MISS	6
+phantom.long.floor_rest.MISS	1
+phantom.long.hold_high.MAKE	1
+phantom.long.hold_high.MISS	2
+phantom.long.lift_walk.MISS	5
+phantom.long.loose_bounce.MISS	5
+phantom.long.loose_roll.MAKE	2
+phantom.long.loose_roll.MISS	5
+phantom.long.pass.MISS	1
+phantom.long.random_fp.MAKE	1
+phantom.long.random_fp.MISS	6
+phantom.long.rebound:carry_out.MAKE	4
+phantom.long.rebound:carry_out.MISS	12
+phantom.long.rebound:dribble_out.MAKE	8
+phantom.long.rebound:dribble_out.MISS	23
+phantom.long.rebound:hold_near_rim.MAKE	3
+phantom.long.rebound:hold_near_rim.MISS	26
+phantom.long.rebound:overhead_out.MISS	16
+phantom.long.rebound:pass_out.MAKE	5
+phantom.long.rebound:pass_out.MISS	34
+phantom.long.static_fp.MAKE	11
+phantom.long.static_fp.MISS	48
+phantom.long.toss.MISS	1
+phantom.seg.-	195
+phantom.seg.carry	1
+phantom.seg.hold_high	3
+phantom.seg.lift	1
+phantom.seg.loose	4
+phantom.seg.pass	9
+phantom.seg.retrieve	15
+phantom.total	228
+phantom.why.came down beside the rim	18
+phantom.why.came down beside the rim (not seen going up)	1
+phantom.why.came out under the net	1
+phantom.why.crossed outside the ring	156
+phantom.why.fell past the net	6
+phantom.why.in front of the rim	10
+phantom.why.lost beside the rim	1
+phantom.why.reappeared under the net	1
+phantom.why.went through the ring	34
+phantom_by_group.long.B.loose_bounce	3
+phantom_by_group.long.E.hold_high	1
+phantom_by_group.long.E.lift_walk	3
+phantom_by_group.long.E.loose_bounce	1
+phantom_by_group.long.E.pass	1
+phantom_by_group.long.E.toss	1
+phantom_by_group.long.X.rebound:hold_near_rim	10
+phantom_by_group.long.X.rebound:overhead_out	6
+phantom_by_group.long.X.rebound:pass_out	7
+phantom_by_group.long.env.dribble_near_cam	1
+phantom_by_group.long.env.dribble_under	7
+phantom_by_group.long.env.floor_rest	1
+phantom_by_group.long.env.hold_high	2
+phantom_by_group.long.env.lift_walk	2
+phantom_by_group.long.env.loose_bounce	1
+phantom_by_group.long.env.loose_roll	7
+phantom_by_group.long.env.random_fp	7
+phantom_by_group.long.env.rebound:carry_out	16
+phantom_by_group.long.env.rebound:dribble_out	31
+phantom_by_group.long.env.rebound:hold_near_rim	19
+phantom_by_group.long.env.rebound:overhead_out	10
+phantom_by_group.long.env.rebound:pass_out	32
+phantom_by_group.long.env.static_fp	59
+shot.vis.all.dup	4
+shot.vis.all.nocall	124
+shot.vis.all.ok	377
+shot.vis.all.wrong	46
+shot.vis.bins.side/normal/mid.dup	4
+shot.vis.bins.side/normal/mid.nocall	124
+shot.vis.bins.side/normal/mid.ok	377
+shot.vis.bins.side/normal/mid.wrong	46
+shot.vis.cam.side.dup	4
+shot.vis.cam.side.nocall	124
+shot.vis.cam.side.ok	377
+shot.vis.cam.side.wrong	46
+shot.vis.case.long.X.dup	4
+shot.vis.case.long.X.nocall	124
+shot.vis.case.long.X.ok	377
+shot.vis.case.long.X.wrong	46
+shot.vis.confusion.MAKE->MAKE	238
+shot.vis.confusion.MAKE->MISS	22
+shot.vis.confusion.MISS->MAKE	24
+shot.vis.confusion.MISS->MISS	139
+shot.vis.noise.normal.dup	4
+shot.vis.noise.normal.nocall	124
+shot.vis.noise.normal.ok	377
+shot.vis.noise.normal.wrong	46
+shot.vis.outcome.airball_near.ok	2
+shot.vis.outcome.back_rim.dup	2
+shot.vis.outcome.back_rim.nocall	9
+shot.vis.outcome.back_rim.ok	49
+shot.vis.outcome.back_rim.wrong	7
+shot.vis.outcome.bank_in.nocall	10
+shot.vis.outcome.bank_in.ok	33
+shot.vis.outcome.board_miss.nocall	1
+shot.vis.outcome.board_miss.ok	3
+shot.vis.outcome.front_rim.nocall	33
+shot.vis.outcome.front_rim.ok	82
+shot.vis.outcome.front_rim.wrong	16
+shot.vis.outcome.rim_in.nocall	33
+shot.vis.outcome.rim_in.ok	95
+shot.vis.outcome.rim_in.wrong	7
+shot.vis.outcome.rim_out.nocall	1
+shot.vis.outcome.rim_out.ok	1
+shot.vis.outcome.roll_in.nocall	3
+shot.vis.outcome.roll_in.ok	11
+shot.vis.outcome.roll_out.ok	1
+shot.vis.outcome.stuck.nocall	2
+shot.vis.outcome.stuck.ok	1
+shot.vis.outcome.stuck.wrong	2
+shot.vis.outcome.swish.dup	2
+shot.vis.outcome.swish.nocall	32
+shot.vis.outcome.swish.ok	99
+shot.vis.outcome.swish.wrong	14
+shot.vis.truth.MAKE.dup	2
+shot.vis.truth.MAKE.nocall	79
+shot.vis.truth.MAKE.ok	238
+shot.vis.truth.MAKE.wrong	22
+shot.vis.truth.MISS.dup	2
+shot.vis.truth.MISS.nocall	45
+shot.vis.truth.MISS.ok	139
+shot.vis.truth.MISS.wrong	24
+shot.vis.type.bank.nocall	5
+shot.vis.type.bank.ok	38
+shot.vis.type.bank.wrong	6
+shot.vis.type.floater.nocall	13
+shot.vis.type.floater.ok	47
+shot.vis.type.floater.wrong	3
+shot.vis.type.ft.nocall	15
+shot.vis.type.ft.ok	58
+shot.vis.type.ft.wrong	10
+shot.vis.type.jump.dup	3
+shot.vis.type.jump.nocall	44
+shot.vis.type.jump.ok	118
+shot.vis.type.jump.wrong	17
+shot.vis.type.layup.nocall	26
+shot.vis.type.layup.ok	82
+shot.vis.type.layup.wrong	8
+shot.vis.type.three.dup	1
+shot.vis.type.three.nocall	21
+shot.vis.type.three.ok	34
+shot.vis.type.three.wrong	2
+viol.I1_one_result_per_shot	4
+viol.I2_dribble_carry_no_shot	6
+viol.I3_rebound_no_shot	31
+viol.Ix_false_detection_phantom	195
+violwhy.I1_one_result_per_shot.came down beside the rim	1
+violwhy.I1_one_result_per_shot.crossed outside the ring	3
+violwhy.I2_dribble_carry_no_shot.came down beside the rim	1
+violwhy.I2_dribble_carry_no_shot.crossed outside the ring	5
+violwhy.I3_rebound_no_shot.came down beside the rim	3
+violwhy.I3_rebound_no_shot.came down beside the rim (not seen going up)	1
+violwhy.I3_rebound_no_shot.crossed outside the ring	24
+violwhy.I3_rebound_no_shot.in front of the rim	2
+violwhy.I3_rebound_no_shot.reappeared under the net	1
+violwhy.Ix_false_detection_phantom.came down beside the rim	15
+violwhy.Ix_false_detection_phantom.came out under the net	1
+violwhy.Ix_false_detection_phantom.crossed outside the ring	130
+violwhy.Ix_false_detection_phantom.fell past the net	6
+violwhy.Ix_false_detection_phantom.in front of the rim	8
+violwhy.Ix_false_detection_phantom.lost beside the rim	1
+violwhy.Ix_false_detection_phantom.went through the ring	34
+why.nocall.MAKE.-	79
+why.nocall.MISS.-	45
+why.wrong.MAKE.came down beside the rim	4
+why.wrong.MAKE.crossed outside the ring	4
+why.wrong.MAKE.expanded in free fall beside the net	1
+why.wrong.MAKE.fell past the net	12
+why.wrong.MAKE.stayed beside the net after a gap	1
+why.wrong.MISS.came out the side of the net	1
+why.wrong.MISS.came out under the net	14
+why.wrong.MISS.reappeared under the net	4
+why.wrong.MISS.vanished over the opening	1
+why.wrong.MISS.went through the ring	4
+whyall.MAKE.MAKE.came out the side of the net	5
+whyall.MAKE.MAKE.came out under the net	166
+whyall.MAKE.MAKE.reappeared under the net	32
+whyall.MAKE.MAKE.vanished over the opening	1
+whyall.MAKE.MAKE.went through the ring	34
+whyall.MAKE.MISS.came down beside the rim	4
+whyall.MAKE.MISS.crossed outside the ring	4
+whyall.MAKE.MISS.expanded in free fall beside the net	1
+whyall.MAKE.MISS.fell past the net	12
+whyall.MAKE.MISS.stayed beside the net after a gap	1
+whyall.MISS.MAKE.came out the side of the net	1
+whyall.MISS.MAKE.came out under the net	14
+whyall.MISS.MAKE.reappeared under the net	4
+whyall.MISS.MAKE.vanished over the opening	1
+whyall.MISS.MAKE.went through the ring	4
+whyall.MISS.MISS.came down beside the rim	123
+whyall.MISS.MISS.came down beside the rim (not seen going up)	1
+whyall.MISS.MISS.crossed outside the ring	5
+whyall.MISS.MISS.dropped outside the net	1
+whyall.MISS.MISS.expanded in free fall beside the net	1
+whyall.MISS.MISS.fell past the net	2
+whyall.MISS.MISS.in front of the rim	5
+whyall.MISS.MISS.lost beside the rim	1
+V	I1_one_result_per_shot	crossed outside the ring	shot jump/back_rim truth=MISS calls=[MISS@755648("came down beside the rim" tag=83 seg=retrieve), MISS@757286("crossed outside the ring" tag=83 seg=retrieve)]
+V	I3_rebound_no_shot	crossed outside the ring	second call during retrieve after shot jump/back_rim: [MISS@755648("came down beside the rim" tag=83 seg=retrieve), MISS@757286("crossed outside the ring" tag=83 seg=retrieve)]
+V	I1_one_result_per_shot	crossed outside the ring	shot jump/swish truth=MAKE calls=[MAKE@1193145("reappeared under the net" tag=134 seg=flight), MISS@1194452("crossed outside the ring" tag=134 seg=loose)]
+V	I3_rebound_no_shot	crossed outside the ring	second call during loose after shot jump/swish: [MAKE@1193145("reappeared under the net" tag=134 seg=flight), MISS@1194452("crossed outside the ring" tag=134 seg=loose)]
+V	I1_one_result_per_shot	came down beside the rim	shot three/back_rim truth=MISS calls=[MISS@3188779("came down beside the rim" tag=340 seg=retrieve), MISS@3190344("came down beside the rim" tag=340 seg=pass)]
+V	I3_rebound_no_shot	came down beside the rim	second call during pass after shot three/back_rim: [MISS@3188779("came down beside the rim" tag=340 seg=retrieve), MISS@3190344("came down beside the rim" tag=340 seg=pass)]
+V	I1_one_result_per_shot	crossed outside the ring	shot jump/swish truth=MAKE calls=[MAKE@6659395("came out under the net" tag=709 seg=flight), MISS@6660762("crossed outside the ring" tag=709 seg=loose)]
+V	I3_rebound_no_shot	crossed outside the ring	second call during loose after shot jump/swish: [MAKE@6659395("came out under the net" tag=709 seg=flight), MISS@6660762("crossed outside the ring" tag=709 seg=loose)]
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@24668("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	fell past the net	phantom MISS@56522("fell past the net" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@86449("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	fell past the net	phantom MISS@94460("fell past the net" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@131797("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@134930("crossed outside the ring" tag=14 seg=pass) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@141932("crossed outside the ring" tag=15 seg=pass) during rebound:pass_out (case long )
+V	I2_dribble_carry_no_shot	crossed outside the ring	phantom MISS@146261("crossed outside the ring" tag=16 seg=hold_high) during lift_walk (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@166430("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@198260("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@211089("came down beside the rim" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@267342("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@305273("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@321989("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@353521("crossed outside the ring" tag=-2 seg=-) during dribble_under (case long )
+V	I2_dribble_carry_no_shot	crossed outside the ring	phantom MISS@356111("crossed outside the ring" tag=40 seg=hold_high) during lift_walk (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@378858("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	I3_rebound_no_shot	came down beside the rim	phantom MISS@432692("came down beside the rim" tag=47 seg=pass) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@436919("came down beside the rim" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@495563("in front of the rim" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@566519("crossed outside the ring" tag=62 seg=lift) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@598792("came down beside the rim" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@608489("crossed outside the ring" tag=66 seg=retrieve) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@616457("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@677403("crossed outside the ring" tag=-2 seg=-) during hold_high (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@687560("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@701155("went through the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@725350("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@764781("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@803310("went through the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@818134("in front of the rim" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@821370("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@839326("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@897930("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@899803("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@946123("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@955815("crossed outside the ring" tag=-2 seg=-) during loose_roll (case long )
+V	I2_dribble_carry_no_shot	came down beside the rim	phantom MISS@984120("came down beside the rim" tag=108 seg=pass) during pass (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@990050("came down beside the rim" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@1012739("came down beside the rim" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1034780("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1068532("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@1075337("crossed outside the ring" tag=119 seg=retrieve) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1081573("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1093669("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@1103539("crossed outside the ring" tag=123 seg=retrieve) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@1134855("came down beside the rim" tag=-2 seg=-) during loose_roll (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@1152837("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@1170006("came down beside the rim" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@1267989("in front of the rim" tag=-2 seg=-) during dribble_under (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1271823("crossed outside the ring" tag=-1 seg=-) during dribble_under (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@1282280("went through the ring" tag=-1 seg=-) during random_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1294479("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	I2_dribble_carry_no_shot	crossed outside the ring	phantom MISS@1297274("crossed outside the ring" tag=145 seg=hold_high) during hold_high (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1373314("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1397962("crossed outside the ring" tag=-1 seg=-) during random_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1422596("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@1429562("in front of the rim" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1464420("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@1469692("came down beside the rim" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1480361("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1553707("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@1594218("in front of the rim" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1662627("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@1686934("crossed outside the ring" tag=185 seg=pass) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1726904("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@1758946("crossed outside the ring" tag=195 seg=retrieve) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1827371("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1880997("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@1903224("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	I3_rebound_no_shot	reappeared under the net	phantom MAKE@1929300("reappeared under the net" tag=215 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2012374("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2042260("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2049030("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@2052770("crossed outside the ring" tag=225 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2055510("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@2060778("went through the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@2087443("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2103221("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2119366("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@2132022("in front of the rim" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@2149955("crossed outside the ring" tag=235 seg=pass) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@2169094("came down beside the rim" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@2175478("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2271249("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@2288198("in front of the rim" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@2292196("went through the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2307633("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2368096("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@2381893("crossed outside the ring" tag=262 seg=retrieve) during rebound:hold_near_rim (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@2384022("crossed outside the ring" tag=262 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@2493001("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2505249("crossed outside the ring" tag=-2 seg=-) during lift_walk (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2576132("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2678203("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2688616("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@2703131("went through the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@2742130("crossed outside the ring" tag=295 seg=retrieve) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2745836("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	fell past the net	phantom MISS@2771521("fell past the net" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	I2_dribble_carry_no_shot	crossed outside the ring	phantom MISS@2811647("crossed outside the ring" tag=302 seg=pass) during toss (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@2909823("crossed outside the ring" tag=311 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2916095("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2922660("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2970699("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@2992910("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3000382("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@3006883("crossed outside the ring" tag=320 seg=pass) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@3045910("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3049850("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3087540("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@3096504("went through the ring" tag=-2 seg=-) during dribble_under (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3102500("crossed outside the ring" tag=-2 seg=-) during loose_bounce (case long )
+V	Ix_false_detection_phantom	fell past the net	phantom MISS@3248330("fell past the net" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	I3_rebound_no_shot	in front of the rim	phantom MISS@3252360("in front of the rim" tag=345 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@3269898("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3318455("crossed outside the ring" tag=-1 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@3338458("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3361054("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3387872("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3484289("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3503762("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3580997("crossed outside the ring" tag=-1 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@3596193("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3622449("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3670552("crossed outside the ring" tag=-1 seg=-) during loose_roll (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3731731("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@3762688("came down beside the rim" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3810778("crossed outside the ring" tag=-2 seg=-) during loose_roll (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3814348("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3816681("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3851450("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@3922319("came down beside the rim" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	lost beside the rim	phantom MISS@3935930("lost beside the rim" tag=-1 seg=-) during random_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@3958166("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@3972093("came down beside the rim" tag=-2 seg=-) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@3979492("crossed outside the ring" tag=418 seg=loose) during loose_bounce (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4009773("crossed outside the ring" tag=-2 seg=-) during floor_rest (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4065294("crossed outside the ring" tag=-1 seg=-) during random_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4172603("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@4202474("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4248350("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4295767("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@4303089("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4315735("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4355422("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4412149("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4432310("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4537588("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@4539295("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4569879("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4614614("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@4666234("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4704006("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@4723938("came down beside the rim" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4766418("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4831199("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@4845027("crossed outside the ring" tag=511 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@4865022("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4873180("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4898355("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4943745("crossed outside the ring" tag=-1 seg=-) during random_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4950695("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@4970137("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5078306("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5110915("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5155837("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@5214005("came down beside the rim" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@5217603("crossed outside the ring" tag=550 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5226569("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@5236363("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@5313323("went through the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5391464("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5395856("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5405960("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	in front of the rim	phantom MISS@5484302("in front of the rim" tag=579 seg=loose) during loose_bounce (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@5495032("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	I3_rebound_no_shot	came down beside the rim (not seen going up)	phantom MISS@5545538("came down beside the rim (not seen going up)" tag=587 seg=loose) during loose_bounce (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5557430("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5624448("crossed outside the ring" tag=-2 seg=-) during dribble_under (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@5703329("crossed outside the ring" tag=606 seg=pass) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	fell past the net	phantom MISS@5721765("fell past the net" tag=-1 seg=-) during random_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5731361("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5803649("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5813679("crossed outside the ring" tag=-2 seg=-) during dribble_under (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5826398("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5852498("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	came down beside the rim	phantom MISS@5900310("came down beside the rim" tag=-2 seg=-) during dribble_under (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5958346("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@5985553("crossed outside the ring" tag=-2 seg=-) during loose_roll (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@6041717("crossed outside the ring" tag=640 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6052119("went through the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6098108("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6131530("went through the ring" tag=-2 seg=-) during loose_roll (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6170769("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6193472("crossed outside the ring" tag=-1 seg=-) during random_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6199715("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6208045("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6215508("went through the ring" tag=-2 seg=-) during hold_high (case long )
+V	I2_dribble_carry_no_shot	crossed outside the ring	phantom MISS@6223641("crossed outside the ring" tag=662 seg=carry) during lift_walk (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6237083("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	came down beside the rim	phantom MISS@6259300("came down beside the rim" tag=668 seg=loose) during loose_bounce (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6281116("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6293883("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6355234("crossed outside the ring" tag=-2 seg=-) during dribble_near_cam (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6423757("went through the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6454718("went through the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6487207("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6507835("crossed outside the ring" tag=-2 seg=-) during lift_walk (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6587237("crossed outside the ring" tag=-2 seg=-) during rebound:overhead_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6606019("went through the ring" tag=-1 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	fell past the net	phantom MISS@6617178("fell past the net" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	in front of the rim	phantom MISS@6645831("in front of the rim" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6713640("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6745761("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6760510("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6773061("crossed outside the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@6794205("went through the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	came out under the net	phantom MAKE@6833450("came out under the net" tag=-2 seg=-) during loose_roll (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6882012("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@6896123("crossed outside the ring" tag=735 seg=retrieve) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@6949063("crossed outside the ring" tag=-2 seg=-) during static_fp (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@7019882("crossed outside the ring" tag=-2 seg=-) during rebound:pass_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@7030306("went through the ring" tag=-2 seg=-) during rebound:carry_out (case long )
+V	Ix_false_detection_phantom	went through the ring	phantom MAKE@7042349("went through the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@7096087("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@7104978("crossed outside the ring" tag=-2 seg=-) during rebound:hold_near_rim (case long )
+V	Ix_false_detection_phantom	crossed outside the ring	phantom MISS@7167113("crossed outside the ring" tag=-2 seg=-) during rebound:dribble_out (case long )

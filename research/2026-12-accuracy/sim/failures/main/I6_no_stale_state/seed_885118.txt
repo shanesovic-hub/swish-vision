@@ -1,0 +1,19 @@
+# invariant: I6_no_stale_state   why: came out the side of the net
+# seed: 885118  (reproduce: ./run.sh repro 885118)
+# case: stale shot_cut>floater gap=628
+# camera: front_diag pos=(5.26,4.20,1.44) f=1331  rim box: Box(x=949.4, y=215.9, w=96.8, h=58.1)
+# noise: pBase=0.94 pNet=0.29 pRim=0.98 burst=0.014/0.46 jit=0.040/0.022 fps=21.2/14.5 fp=0.000
+# shot tag=1 group=E bank back_rim truth=MISS release=3463 arrive=4211 window_end=6498 rimContacts=1 catch=bounce
+# shot tag=2 group=X floater swish truth=MAKE release=5846 arrive=6506 window_end=9096 rimContacts=0 catch=bounce
+# event rebound:dribble_out tag=2 group=X 8436..15071
+# full run: X floater/swish truth=MAKE: alone=[MAKE@7061("came out the side of the net" tag=2 seg=flight)] with-other=[] (shot_cut>floater gap=628)
+# minimal run: X floater/swish truth=MAKE: alone=[MAKE@7127("came out the side of the net" tag=2 seg=flight)] with-other=[] (shot_cut>floater gap=628)
+# full frames: 315, minimal frames: 7 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4593 949.4 215.9 96.8 58.1 | 1048.1 187.4 50.0 48.2 0.95   # E1
+4692 949.4 215.9 96.8 58.1 | 1096.7 210.6 48.5 50.0 0.92   # E1
+5994 949.4 215.9 96.8 58.1 |    # 
+6761 949.4 215.9 96.8 58.1 | 1006.4 180.4 50.0 52.6 0.93   # X2
+6861 949.4 215.9 96.8 58.1 | 964.8 262.3 40.0 24.6 0.71   # X2
+7061 949.4 215.9 96.8 58.1 | 956.2 331.6 48.4 49.1 0.8   # X2
+7127 949.4 215.9 96.8 58.1 | 959.5 360.3 48.0 50.0 0.85   # X2

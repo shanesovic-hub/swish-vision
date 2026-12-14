@@ -1,0 +1,12 @@
+# invariant: Ix_false_detection_phantom   why: in front of the rim
+# seed: 4296  (reproduce: ./run.sh repro 4296)
+# case: nonshot dribble_under
+# camera: close pos=(4.52,2.09,1.52) f=1455  rim box: Box(x=1104.5, y=257.2, w=143.5, h=86.1)
+# noise: pBase=0.90 pNet=0.51 pRim=0.87 burst=0.003/0.41 jit=0.040/0.052 fps=23.7/11.9 fp=0.008
+# event dribble_under tag=1 group=E 1632..9832
+# full run: phantom MISS@1416("in front of the rim" tag=-2 seg=-) during static_fp (case nonshot dribble_under)
+# minimal run: phantom MISS@1416("in front of the rim" tag=-2 seg=-) during static_fp (case nonshot dribble_under)
+# full frames: 177, minimal frames: 2 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+1291 1104.5 257.2 143.5 86.1 | 850.4 92.7 46.2 32.5 0.34   # env-1
+1416 1104.5 257.2 143.5 86.1 | 1557.0 488.2 98.0 108.1 0.41   # env-2

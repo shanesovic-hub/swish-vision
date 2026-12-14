@@ -1,0 +1,15 @@
+# invariant: Ix_false_detection_phantom   why: stayed beside the net after a gap
+# seed: 700453  (reproduce: ./run.sh repro 700453)
+# case: single ft
+# camera: front pos=(0.04,9.67,1.75) f=1348  rim box: Box(x=748.1, y=330.6, w=69.5, h=41.7)
+# noise: pBase=0.97 pNet=0.51 pRim=0.86 burst=0.011/0.51 jit=0.047/0.025 fps=22.1/14.4 fp=0.006
+# shot tag=1 group=X ft swish truth=MAKE release=3285 arrive=4243 window_end=6672 rimContacts=0 catch=late
+# event rebound:dribble_out tag=1 group=X 7665..12220
+# full run: phantom MISS@3298("stayed beside the net after a gap" tag=-2 seg=-) during static_fp (case single ft)
+# minimal run: phantom MISS@3298("stayed beside the net after a gap" tag=-2 seg=-) during static_fp (case single ft)
+# full frames: 263, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2666 748.1 330.6 69.5 41.7 | 622.4 249.0 43.6 46.2 0.34   # env-1
+3164 748.1 330.6 69.5 41.7 | 761.0 513.2 30.9 34.5 0.45   # env-2
+3230 748.1 330.6 69.5 41.7 | 751.6 435.5 59.6 65.9 0.71   # X1
+3298 748.1 330.6 69.5 41.7 | 759.5 513.1 33.4 32.7 0.28   # env-2

@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: reappeared under the net
+# seed: 5014814  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5014814)
+# case: twoball jump+pass
+# camera: front_diag pos=(4.12,7.77,1.15) f=1310  rim box: Box(x=567.7, y=352.9, w=78.4, h=47.0)
+# noise: pBase=0.86 pNet=0.46 pRim=0.98 burst=0.002/0.38 jit=0.044/0.040 fps=11.8/14.9 fp=0.000
+# shot tag=1 group=X jump swish truth=MAKE release=4408 arrive=5406 window_end=7973 rimContacts=0 catch=late
+# event rebound:carry_out tag=1 group=X 8978..16053
+# event toss tag=2 group=B 5206..9036
+# full run: X jump/swish truth=MAKE: alone=[MAKE@5919("reappeared under the net" tag=1 seg=flight)] with-other=[] (jump+pass)
+# minimal run: X jump/swish truth=MAKE: alone=[MAKE@5919("reappeared under the net" tag=1 seg=flight)] with-other=[] (jump+pass)
+# full frames: 291, minimal frames: 4 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5317 567.7 352.9 78.4 47.0 | 424.0 613.8 90.9 40.3 0.58   # B2
+5519 567.7 352.9 78.4 47.0 | 636.9 292.9 37.3 39.7 0.81   # X1
+5785 567.7 352.9 78.4 47.0 | 602.9 422.5 28.6 30.7 0.65   # X1
+5919 567.7 352.9 78.4 47.0 | 602.2 449.5 34.8 36.4 0.73   # X1

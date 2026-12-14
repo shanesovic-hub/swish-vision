@@ -1,0 +1,19 @@
+# invariant: I5b_second_shot_changes_result   why: first seen falling through the net
+# seed: 157045  (reproduce: ./run.sh repro 157045)
+# case: twoball layup_glass+other_shot
+# camera: side pos=(6.60,-0.04,1.75) f=1431  rim box: Box(x=862.2, y=266.1, w=109.4, h=65.6)
+# noise: pBase=0.97 pNet=0.60 pRim=0.92 burst=0.005/0.35 jit=0.032/0.047 fps=22.2/13.4 fp=0.000
+# shot tag=1 group=X layup_glass stuck truth=MISS release=3875 arrive=3876 window_end=8683 rimContacts=17 catch=timeout
+# shot tag=2 group=B floater swish truth=MAKE release=5097 arrive=5678 window_end=8203 rimContacts=0 catch=late
+# event rebound:pass_out tag=1 group=X 12875..16575
+# event rebound:hold_near_rim tag=2 group=B 9182..20637
+# full run: X layup_glass/stuck truth=MISS: alone=[MAKE@6704("first seen falling through the net" tag=1 seg=flight)] with-other=[] (layup_glass+other_shot)
+# minimal run: X layup_glass/stuck truth=MISS: alone=[MAKE@6704("first seen falling through the net" tag=1 seg=flight)] with-other=[] (layup_glass+other_shot)
+# full frames: 391, minimal frames: 6 (shrunk in 14 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5308 862.2 266.1 109.4 65.6 | 862.1 250.2 53.5 54.2 0.94   # X1
+6305 862.2 266.1 109.4 65.6 | 877.9 469.4 51.4 49.0 0.7   # B2
+6339 862.2 266.1 109.4 65.6 | 879.0 499.9 49.6 48.8 0.79   # B2
+6604 862.2 266.1 109.4 65.6 | 938.5 304.5 56.7 57.4 0.97   # X1
+6671 862.2 266.1 109.4 65.6 | 949.3 345.2 57.1 60.1 0.75   # X1
+6704 862.2 266.1 109.4 65.6 | 953.1 372.2 54.0 56.2 0.72   # X1

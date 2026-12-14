@@ -1,0 +1,15 @@
+# invariant: I4_net_alone_no_shot   why: one sighting under the net
+# seed: 461696  (reproduce: ./run.sh repro 461696)
+# case: nonshot net_swing
+# camera: front pos=(1.08,8.57,1.73) f=1417  rim box: Box(x=700.6, y=372.9, w=83.2, h=49.9)
+# noise: pBase=0.86 pNet=0.43 pRim=0.94 burst=0.012/0.31 jit=0.034/0.034 fps=23.3/10.1 fp=0.014
+# event net_swing tag=1 group=E 2415..6763
+# fake net_swing tag=1 2415..6763
+# full run: phantom MAKE@7000("one sighting under the net" tag=1 seg=-) during net_swing (case nonshot net_swing)
+# minimal run: phantom MAKE@7901("one sighting under the net" tag=1 seg=-) during net_swing (case nonshot net_swing)
+# full frames: 118, minimal frames: 4 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5463 700.6 372.9 83.2 49.9 | 632.8 219.0 56.6 57.5 0.34   # env-1
+5563 700.6 372.9 83.2 49.9 | 737.2 421.4 30.8 26.3 0.27   # E1
+6465 700.6 372.9 83.2 49.9 | 744.3 422.9 28.0 27.5 0.41   # E1
+7901 700.6 372.9 83.2 49.9 |    # 

@@ -1,0 +1,16 @@
+# invariant: Ix_other_phantom   why: reappeared under the net
+# seed: 1847303  (reproduce: ./run.sh repro 1847303)
+# case: stale floor_rest>ft gap=1985
+# camera: close pos=(-3.53,3.27,1.44) f=1558  rim box: Box(x=520.2, y=208.2, w=161.7, h=97.0)
+# noise: pBase=0.90 pNet=0.57 pRim=0.82 burst=0.015/0.69 jit=0.025/0.059 fps=24.8/12.9 fp=0.012
+# shot tag=2 group=X ft rim_in truth=MAKE release=18846 arrive=19768 window_end=22220 rimContacts=4 catch=late
+# event floor_rest tag=1 group=E 1586..16351
+# event rebound:overhead_out tag=2 group=X 23201..30796
+# fake net_swing tag=3 20328..21854
+# full run: phantom MAKE@3858("reappeared under the net" tag=1 seg=rest) during floor_rest (case stale floor_rest>ft gap=1985)
+# minimal run: phantom MAKE@4151("reappeared under the net" tag=1 seg=rest) during floor_rest (case stale floor_rest>ft gap=1985)
+# full frames: 462, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3295 520.2 208.2 161.7 97.0 | 543.2 164.3 52.2 59.4 0.3   # env-1
+4067 520.2 208.2 161.7 97.0 | 613.8 373.7 45.4 44.3 0.31   # env-2
+4151 520.2 208.2 161.7 97.0 | 516.5 928.9 31.7 33.0 0.82   # E1

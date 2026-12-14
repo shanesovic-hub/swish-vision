@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: stayed in the net
+# seed: 458557  (reproduce: ./run.sh repro 458557)
+# case: nonshot net_swing
+# camera: low pos=(0.93,6.05,0.37) f=1485  rim box: Box(x=813.9, y=287.7, w=107.7, h=64.6)
+# noise: pBase=0.91 pNet=0.55 pRim=0.87 burst=0.015/0.69 jit=0.042/0.034 fps=11.0/12.8 fp=0.018
+# event net_swing tag=1 group=E 1571..6211
+# fake net_swing tag=1 1571..6211
+# full run: phantom MAKE@4673("stayed in the net" tag=-1 seg=-) during net_swing (case nonshot net_swing)
+# minimal run: phantom MAKE@4673("stayed in the net" tag=-1 seg=-) during net_swing (case nonshot net_swing)
+# full frames: 144, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+1963 813.9 287.7 107.7 64.6 | 625.9 87.2 29.5 26.9 0.42   # env-1
+2098 813.9 287.7 107.7 64.6 | 870.3 319.4 54.8 36.6 0.56   # E1
+4673 813.9 287.7 107.7 64.6 | 828.6 290.5 36.7 43.3 0.45   # env-1

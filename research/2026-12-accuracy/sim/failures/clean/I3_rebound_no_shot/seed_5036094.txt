@@ -1,0 +1,18 @@
+# invariant: I3_rebound_no_shot   why: stayed beside the net after a gap
+# seed: 5036094  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5036094)
+# case: twoball layup_glass+other_shot
+# camera: front pos=(-2.15,9.73,1.31) f=1496  rim box: Box(x=1081.1, y=261.6, w=73.2, h=43.9)
+# noise: pBase=0.90 pNet=0.63 pRim=0.88 burst=0.015/0.60 jit=0.040/0.025 fps=22.4/15.2 fp=0.000
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=4698 arrive=4699 window_end=8269 rimContacts=3 catch=bounce
+# shot tag=2 group=B ft front_rim truth=MISS release=5646 arrive=6542 window_end=9140 rimContacts=2 catch=air
+# event rebound:overhead_out tag=1 group=X 7718..16718
+# event rebound:dribble_out tag=2 group=B 7336..12376
+# full run: second call during retrieve after shot ft/front_rim: [MAKE@5566("went through the ring" tag=2 seg=lift), MISS@7562("stayed beside the net after a gap" tag=2 seg=retrieve)]
+# minimal run: second call during retrieve after shot ft/front_rim: [MISS@5566("crossed outside the ring" tag=2 seg=lift), MISS@7629("stayed beside the net after a gap" tag=2 seg=retrieve)]
+# full frames: 331, minimal frames: 5 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5434 1081.1 261.6 73.2 43.9 | 1114.6 238.1 35.0 35.6 0.71   # X1
+5566 1081.1 261.6 73.2 43.9 | 929.0 398.5 62.0 67.1 0.93   # B2
+7262 1081.1 261.6 73.2 43.9 | 1145.7 261.2 37.5 40.2 0.95   # B2
+7562 1081.1 261.6 73.2 43.9 | 1139.7 374.1 37.8 39.0 0.84   # B2
+7629 1081.1 261.6 73.2 43.9 | 1139.7 402.7 38.5 39.6 0.88   # B2

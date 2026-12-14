@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: came down beside the rim
+# seed: 5000239  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000239)
+# case: stale hold_high>jump gap=3344
+# camera: far pos=(-9.00,6.01,1.20) f=1510  rim box: Box(x=1283.6, y=241.0, w=74.8, h=44.9)
+# noise: pBase=0.88 pNet=0.67 pRim=0.95 burst=0.009/0.32 jit=0.020/0.053 fps=29.5/10.9 fp=0.000
+# shot tag=2 group=X jump rim_in truth=MAKE release=15969 arrive=17063 window_end=19456 rimContacts=3 catch=late
+# event hold_high tag=1 group=E 1515..10625
+# event rebound:pass_out tag=2 group=X 20439..24569
+# full run: phantom MISS@22349("came down beside the rim" tag=2 seg=pass) during rebound:pass_out (case stale hold_high>jump gap=3344)
+# minimal run: phantom MISS@22448("came down beside the rim" tag=2 seg=retrieve) during rebound:pass_out (case stale hold_high>jump gap=3344)
+# full frames: 442, minimal frames: 4 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+22117 1283.6 241.0 74.8 44.9 | 1375.8 147.5 62.1 78.3 0.75   # X2
+22283 1283.6 241.0 74.8 44.9 | 1410.3 226.2 97.3 108.4 0.8   # X2
+22316 1283.6 241.0 74.8 44.9 | 1423.6 257.3 104.9 127.2 0.86   # X2
+22448 1283.6 241.0 74.8 44.9 | 1449.2 468.5 152.2 80.9 0.59   # X2

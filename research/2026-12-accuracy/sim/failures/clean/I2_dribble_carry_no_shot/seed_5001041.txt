@@ -1,0 +1,13 @@
+# invariant: I2_dribble_carry_no_shot   why: came down beside the rim (not seen going up)
+# seed: 5001041  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5001041)
+# case: nonshot hold_high
+# camera: side pos=(-7.12,0.80,1.32) f=1336  rim box: Box(x=1186.1, y=382.8, w=95.5, h=57.3)
+# noise: pBase=0.85 pNet=0.26 pRim=0.90 burst=0.010/0.66 jit=0.040/0.022 fps=24.8/15.4 fp=0.000
+# event hold_high tag=1 group=E 2847..11552
+# full run: phantom MISS@7457("came down beside the rim (not seen going up)" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# minimal run: phantom MISS@7457("came down beside the rim (not seen going up)" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# full frames: 270, minimal frames: 3 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7358 1186.1 382.8 95.5 57.3 | 1133.6 526.1 44.2 45.3 0.92   # E1
+7391 1186.1 382.8 95.5 57.3 | 1134.5 555.7 43.1 46.9 0.76   # E1
+7457 1186.1 382.8 95.5 57.3 | 1135.9 617.1 46.6 46.0 0.76   # E1

@@ -1,0 +1,17 @@
+# invariant: I6_no_stale_state   why: came out under the net
+# seed: 5161411  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5161411)
+# case: stale shot_cut>floater gap=337
+# camera: side pos=(-7.36,2.27,1.55) f=1465  rim box: Box(x=822.7, y=385.6, w=92.9, h=55.8)
+# noise: pBase=0.92 pNet=0.32 pRim=0.84 burst=0.006/0.53 jit=0.021/0.025 fps=21.5/11.3 fp=0.000
+# shot tag=1 group=E bank back_rim truth=MISS release=4073 arrive=4769 window_end=6733 rimContacts=1 catch=floor
+# shot tag=2 group=X floater rim_in truth=MAKE release=5675 arrive=6305 window_end=9113 rimContacts=3 catch=bounce
+# event rebound:dribble_out tag=2 group=X 8645..12865
+# full run: X floater/rim_in truth=MAKE: alone=[MAKE@7101("came out under the net" tag=2 seg=flight)] with-other=[] (shot_cut>floater gap=337)
+# minimal run: X floater/rim_in truth=MAKE: alone=[] with-other=[MAKE@7135("came out under the net" tag=2 seg=flight)] (shot_cut>floater gap=337)
+# full frames: 239, minimal frames: 5 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4832 822.7 385.6 92.9 55.8 | 826.6 316.7 43.8 43.6 0.9   # E1
+4898 822.7 385.6 92.9 55.8 | 857.8 345.2 43.8 41.2 0.89   # E1
+6836 822.7 385.6 92.9 55.8 | 853.9 393.8 46.2 45.7 0.85   # X2
+6903 822.7 385.6 92.9 55.8 | 847.3 400.4 43.9 45.0 0.86   # X2
+7135 822.7 385.6 92.9 55.8 | 854.6 507.5 45.1 46.9 0.81   # X2

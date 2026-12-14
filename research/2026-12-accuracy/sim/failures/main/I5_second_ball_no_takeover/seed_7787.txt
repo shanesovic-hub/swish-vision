@@ -1,0 +1,17 @@
+# invariant: I5_second_ball_no_takeover   why: reappeared under the net
+# seed: 7787  (reproduce: ./run.sh repro 7787)
+# case: twoball ft+dribble_under
+# camera: low pos=(-3.99,0.35,0.26) f=1338  rim box: Box(x=691.2, y=233.8, w=142.3, h=85.4)
+# noise: pBase=0.96 pNet=0.28 pRim=0.99 burst=0.008/0.69 jit=0.042/0.026 fps=23.6/11.3 fp=0.014
+# shot tag=1 group=X ft roll_in truth=MAKE release=3896 arrive=4768 window_end=7752 rimContacts=3 catch=floor
+# event rebound:pass_out tag=1 group=X 12221..16481
+# event dribble_under tag=2 group=B 2512..14482
+# full run: X ft/roll_in truth=MAKE: alone=[MAKE@5796("reappeared under the net" tag=1 seg=flight)] with-other=[MAKE@5796("reappeared under the net" tag=1 seg=flight), MISS@7632("crossed outside the ring" tag=2 seg=dribble)] (ft+dribble_under)
+# minimal run: X ft/roll_in truth=MAKE: alone=[MAKE@5796("reappeared under the net" tag=1 seg=flight)] with-other=[MAKE@5796("reappeared under the net" tag=1 seg=flight), MISS@7599("crossed outside the ring" tag=2 seg=dribble)] (ft+dribble_under)
+# full frames: 292, minimal frames: 5 (shrunk in 9 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5332 691.2 233.8 142.3 85.4 | 729.6 213.5 66.0 66.2 0.76   # X1
+5695 691.2 233.8 142.3 85.4 | 759.8 341.4 65.8 49.3 0.74   # X1
+5796 691.2 233.8 142.3 85.4 | 751.2 419.1 71.9 76.1 0.79   # X1
+7498 691.2 233.8 142.3 85.4 | 939.4 207.4 84.2 59.7 0.38   # env-1
+7599 691.2 233.8 142.3 85.4 | 733.0 359.7 101.2 112.1 0.93   # B2

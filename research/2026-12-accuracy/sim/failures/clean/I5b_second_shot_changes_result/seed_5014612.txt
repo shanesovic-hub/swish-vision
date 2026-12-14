@@ -1,0 +1,17 @@
+# invariant: I5b_second_shot_changes_result   why: came out the side of the net
+# seed: 5014612  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5014612)
+# case: twoball ft+other_shot
+# camera: side pos=(8.13,0.57,1.65) f=1474  rim box: Box(x=1039.6, y=233.9, w=92.5, h=55.5)
+# noise: pBase=0.92 pNet=0.26 pRim=0.80 burst=0.003/0.56 jit=0.046/0.032 fps=28.8/11.7 fp=0.000
+# shot tag=1 group=X ft front_rim truth=MISS release=4438 arrive=5460 window_end=8523 rimContacts=4 catch=air
+# shot tag=2 group=B ft swish truth=MAKE release=5206 arrive=6238 window_end=8804 rimContacts=0 catch=late
+# event rebound:hold_near_rim tag=1 group=X 6723..17683
+# event rebound:dribble_out tag=2 group=B 9811..14426
+# full run: X ft/front_rim truth=MISS: alone=[MISS@6643("came down beside the rim" tag=1 seg=flight)] with-other=[MAKE@6609("came out the side of the net" tag=1 seg=flight)] (ft+other_shot)
+# minimal run: X ft/front_rim truth=MISS: alone=[] with-other=[MAKE@6609("came out the side of the net" tag=1 seg=flight)] (ft+other_shot)
+# full frames: 299, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6340 1039.6 233.9 92.5 55.5 | 1138.6 219.7 44.3 45.1 0.76   # X1
+6440 1039.6 233.9 92.5 55.5 | 1076.3 269.7 44.5 41.9 0.67   # B2
+6576 1039.6 233.9 92.5 55.5 | 1045.7 308.2 32.5 41.0 0.85   # B2
+6609 1039.6 233.9 92.5 55.5 | 1169.5 288.4 43.8 45.8 0.82   # X1

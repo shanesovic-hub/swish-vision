@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: went through the ring
+# seed: 209  (reproduce: ./run.sh repro 209)
+# case: single layup
+# camera: side pos=(-7.59,2.61,1.78) f=1343  rim box: Box(x=876.4, y=262.7, w=84.3, h=50.6)
+# noise: pBase=0.89 pNet=0.65 pRim=0.81 burst=0.002/0.34 jit=0.016/0.041 fps=29.1/13.4 fp=0.000
+# shot tag=1 group=X layup swish truth=MAKE release=2943 arrive=2978 window_end=5901 rimContacts=0 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 5283..17043
+# full run: phantom MAKE@3604("went through the ring" tag=-2 seg=-) during static_fp (case single layup)
+# minimal run: phantom MAKE@3637("went through the ring" tag=-2 seg=-) during static_fp (case single layup)
+# full frames: 345, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3536 876.4 262.7 84.3 50.6 | 905.9 244.2 43.8 40.2 0.77   # X1
+3570 876.4 262.7 84.3 50.6 | 914.0 258.5 41.7 41.8 0.69   # X1
+3637 876.4 262.7 84.3 50.6 | 832.0 412.6 60.6 56.4 0.5   # env-2

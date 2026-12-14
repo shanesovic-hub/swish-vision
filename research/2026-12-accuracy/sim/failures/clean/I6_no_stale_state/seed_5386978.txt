@@ -1,0 +1,18 @@
+# invariant: I6_no_stale_state   why: in front of the rim
+# seed: 5386978  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5386978)
+# case: stale shot_cut>jump gap=541
+# camera: front_diag pos=(3.17,3.99,1.80) f=1436  rim box: Box(x=759.9, y=232.0, w=130.9, h=78.6)
+# noise: pBase=0.90 pNet=0.28 pRim=0.98 burst=0.006/0.48 jit=0.025/0.057 fps=22.1/13.7 fp=0.000
+# shot tag=1 group=E jump front_rim truth=MISS release=3224 arrive=4026 window_end=6064 rimContacts=2 catch=floor
+# shot tag=2 group=X jump swish truth=MAKE release=5265 arrive=6234 window_end=8734 rimContacts=0 catch=floor
+# event rebound:pass_out tag=2 group=X 13235..17545
+# full run: X jump/swish truth=MAKE: alone=[MISS@6428("in front of the rim" tag=2 seg=flight)] with-other=[] (shot_cut>jump gap=541)
+# minimal run: X jump/swish truth=MAKE: alone=[MISS@6428("in front of the rim" tag=2 seg=flight)] with-other=[] (shot_cut>jump gap=541)
+# full frames: 318, minimal frames: 6 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4095 759.9 232.0 130.9 78.6 | 905.8 246.1 69.4 68.0 0.89   # E1
+4161 759.9 232.0 130.9 78.6 | 860.6 268.3 58.2 62.7 0.94   # E1
+4261 759.9 232.0 130.9 78.6 | 931.2 271.6 70.0 67.2 0.79   # E1
+5761 759.9 232.0 130.9 78.6 |    # 
+6361 759.9 232.0 130.9 78.6 | 828.0 219.5 75.5 76.7 0.93   # X2
+6428 759.9 232.0 130.9 78.6 | 873.3 329.8 49.0 40.9 0.65   # X2

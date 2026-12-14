@@ -1,0 +1,16 @@
+# invariant: Ix_false_detection_phantom   why: stayed in the net
+# seed: 221917  (reproduce: ./run.sh repro 221917)
+# case: stale net_swing>jump gap=2403
+# camera: front_diag pos=(4.50,5.99,1.48) f=1355  rim box: Box(x=774.0, y=209.8, w=89.2, h=53.5)
+# noise: pBase=0.93 pNet=0.30 pRim=0.81 burst=0.012/0.68 jit=0.021/0.027 fps=23.2/15.0 fp=0.019
+# shot tag=2 group=X jump rim_in truth=MAKE release=8847 arrive=9785 window_end=12248 rimContacts=1 catch=floor
+# event net_swing tag=1 group=E 2501..6004
+# event rebound:dribble_out tag=2 group=X 16742..23447
+# fake net_swing tag=1 2501..6004
+# full run: phantom MAKE@4474("stayed in the net" tag=-1 seg=-) during net_swing (case stale net_swing>jump gap=2403)
+# minimal run: phantom MAKE@4474("stayed in the net" tag=-1 seg=-) during net_swing (case stale net_swing>jump gap=2403)
+# full frames: 439, minimal frames: 3 (shrunk in 8 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2905 774.0 209.8 89.2 53.5 | 776.4 25.2 46.2 50.3 0.26   # env-1
+2973 774.0 209.8 89.2 53.5 | 799.5 241.8 24.4 25.5 0.38   # E1
+4474 774.0 209.8 89.2 53.5 | 832.9 200.8 61.4 47.8 0.37   # env-1

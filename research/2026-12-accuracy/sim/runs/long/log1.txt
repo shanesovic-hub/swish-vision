@@ -1,0 +1,18 @@
+Picked up JAVA_TOOL_OPTIONS: 
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+seed=424242 simulated=7213s frames=114542 shots=539 events=716 cam=side pos=(-7.34,2.03,1.47) f=1472 rim=Box(x=1071.4, y=290.6, w=97.2, h=58.3)
+max sizes over the session: trail=38 (cap 45) spots=20 (cap 20) approachW=12 (cap 12) makeWidths=15 (cap 15)
+t=1s trail=0 spots=0 approachW=0 makeWidths=0
+t=595s trail=0 spots=0 approachW=0 makeWidths=15
+t=1201s trail=0 spots=0 approachW=0 makeWidths=15
+t=1799s trail=23 spots=13 approachW=0 makeWidths=15
+t=2402s trail=11 spots=10 approachW=0 makeWidths=15
+t=2999s trail=11 spots=10 approachW=6 makeWidths=15
+t=3594s trail=7 spots=4 approachW=2 makeWidths=15
+t=4196s trail=0 spots=1 approachW=0 makeWidths=15
+t=4806s trail=0 spots=0 approachW=0 makeWidths=15
+t=5404s trail=0 spots=0 approachW=0 makeWidths=15
+t=6009s trail=0 spots=0 approachW=0 makeWidths=15
+t=6610s trail=0 spots=0 approachW=0 makeWidths=15
+t=7213s trail=0 spots=0 approachW=0 makeWidths=15
+heap used after run: 128 MB; wall 4184 ms

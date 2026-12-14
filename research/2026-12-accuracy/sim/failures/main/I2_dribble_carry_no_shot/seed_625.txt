@@ -1,0 +1,17 @@
+# invariant: I2_dribble_carry_no_shot   why: came out the side of the net
+# seed: 625  (reproduce: ./run.sh repro 625)
+# case: twoball floater+hold_high
+# camera: front pos=(2.26,6.76,1.62) f=1377  rim box: Box(x=1100.4, y=272.1, w=96.4, h=57.8)
+# noise: pBase=0.87 pNet=0.43 pRim=0.88 burst=0.002/0.63 jit=0.037/0.026 fps=20.6/13.4 fp=0.008
+# shot tag=1 group=X floater rim_in truth=MAKE release=4114 arrive=4856 window_end=7356 rimContacts=2 catch=late
+# event rebound:overhead_out tag=1 group=X 8334..17844
+# event hold_high tag=2 group=B 3677..10802
+# full run: phantom MAKE@5432("came out the side of the net" tag=2 seg=hold_high) during hold_high (case twoball floater+hold_high)
+# full run: phantom MISS@8130("came down beside the rim (not seen going up)" tag=2 seg=hold_high) during hold_high (case twoball floater+hold_high)
+# minimal run: phantom MAKE@5498("came out the side of the net" tag=2 seg=hold_high) during hold_high (case twoball floater+hold_high)
+# full frames: 318, minimal frames: 4 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5096 1100.4 272.1 96.4 57.8 | 1173.2 268.6 49.7 53.7 0.8   # X1
+5130 1100.4 272.1 96.4 57.8 | 1169.6 287.4 45.7 49.7 0.7   # X1
+5397 1100.4 272.1 96.4 57.8 | 1084.0 585.7 45.5 50.9 0.66   # B2
+5498 1100.4 272.1 96.4 57.8 | 1087.8 497.9 50.4 54.7 0.69   # B2

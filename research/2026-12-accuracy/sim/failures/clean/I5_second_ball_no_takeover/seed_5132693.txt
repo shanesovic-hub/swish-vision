@@ -1,0 +1,24 @@
+# invariant: I5_second_ball_no_takeover   why: vanished over the opening
+# seed: 5132693  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5132693)
+# case: twoball bank+rest
+# camera: side pos=(-5.02,0.60,1.68) f=1487  rim box: Box(x=1027.3, y=398.9, w=140.2, h=84.1)
+# noise: pBase=0.94 pNet=0.29 pRim=0.96 burst=0.004/0.50 jit=0.037/0.032 fps=12.3/12.2 fp=0.000
+# shot tag=1 group=X bank stuck truth=MISS release=2460 arrive=2978 window_end=10662 rimContacts=54 catch=bounce
+# event rebound:dribble_out tag=1 group=X 10165..14290
+# event rest tag=2 group=B 500..10865
+# full run: X bank/stuck truth=MISS: alone=[MAKE@4505("vanished over the opening" tag=1 seg=flight), MISS@8631("came down beside the rim (not seen going up)" tag=1 seg=flight)] with-other=[MAKE@4505("vanished over the opening" tag=1 seg=flight)] (bank+rest)
+# minimal run: X bank/stuck truth=MISS: alone=[MAKE@7128("vanished over the opening" tag=1 seg=flight), MISS@8631("came down beside the rim (not seen going up)" tag=1 seg=flight)] with-other=[MAKE@7128("vanished over the opening" tag=1 seg=flight)] (bank+rest)
+# full frames: 220, minimal frames: 12 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3544 1027.3 398.9 140.2 84.1 | 1161.8 334.7 69.9 72.1 0.86   # X1
+3628 1027.3 398.9 140.2 84.1 | 1165.4 357.1 72.1 72.9 0.83   # X1
+6045 1027.3 398.9 140.2 84.1 |    # 
+6338 1027.3 398.9 140.2 84.1 | 1066.4 379.1 72.3 66.8 0.81   # X1
+6505 1027.3 398.9 140.2 84.1 | 1058.2 384.5 71.7 68.7 0.93   # X1
+6672 1027.3 398.9 140.2 84.1 |    # 
+6962 1027.3 398.9 140.2 84.1 |    # 
+7128 1027.3 398.9 140.2 84.1 |    # 
+8256 1027.3 398.9 140.2 84.1 | 818.3 894.6 37.1 16.9 0.55   # B2
+8505 1027.3 398.9 140.2 84.1 | 985.6 442.1 67.2 67.6 0.96   # X1
+8589 1027.3 398.9 140.2 84.1 | 983.9 493.6 67.2 62.7 0.94   # X1
+8631 1027.3 398.9 140.2 84.1 | 977.5 526.7 71.0 68.6 0.92   # X1

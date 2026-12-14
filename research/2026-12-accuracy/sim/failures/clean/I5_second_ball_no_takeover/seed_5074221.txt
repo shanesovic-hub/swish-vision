@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: bounced off the rim
+# seed: 5074221  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5074221)
+# case: twoball layup_glass+dribble_under
+# camera: close pos=(-0.77,4.01,1.01) f=1334  rim box: Box(x=580.1, y=224.7, w=157.6, h=94.5)
+# noise: pBase=0.88 pNet=0.32 pRim=0.98 burst=0.007/0.68 jit=0.049/0.037 fps=14.2/15.5 fp=0.000
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=4106 arrive=4107 window_end=8085 rimContacts=6 catch=late
+# event rebound:overhead_out tag=1 group=X 9086..17736
+# event dribble_under tag=2 group=B 2074..13949
+# full run: X layup_glass/bank_in truth=MAKE: alone=[MAKE@6072("reappeared under the net" tag=1 seg=flight)] with-other=[MISS@5771("bounced off the rim" tag=2 seg=dribble)] (layup_glass+dribble_under)
+# minimal run: X layup_glass/bank_in truth=MAKE: alone=[] with-other=[MISS@5771("bounced off the rim" tag=2 seg=dribble)] (layup_glass+dribble_under)
+# full frames: 328, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5338 580.1 224.7 157.6 94.5 | 710.1 236.5 69.9 67.9 0.94   # X1
+5404 580.1 224.7 157.6 94.5 | 716.9 234.3 70.6 78.8 0.82   # X1
+5637 580.1 224.7 157.6 94.5 | 1097.5 243.4 67.1 135.8 0.66   # B2
+5771 580.1 224.7 157.6 94.5 | 1101.3 395.1 59.4 145.8 0.69   # B2

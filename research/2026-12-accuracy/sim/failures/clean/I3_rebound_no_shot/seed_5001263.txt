@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: crossed outside the ring
+# seed: 5001263  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5001263)
+# case: single jump
+# camera: low pos=(-4.99,5.84,0.53) f=1472  rim box: Box(x=589.1, y=215.6, w=95.5, h=57.3)
+# noise: pBase=0.85 pNet=0.49 pRim=0.87 burst=0.013/0.51 jit=0.016/0.024 fps=27.5/14.1 fp=0.000
+# shot tag=1 group=X jump front_rim truth=MISS release=4360 arrive=5441 window_end=7620 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=1 group=X 7260..14355
+# full run: second call during loose after shot jump/front_rim: [MAKE@5712("reappeared under the net" tag=1 seg=flight), MISS@7126("crossed outside the ring" tag=1 seg=loose)]
+# minimal run: second call during loose after shot jump/front_rim: [MAKE@5795("reappeared under the net" tag=1 seg=flight), MISS@7126("crossed outside the ring" tag=1 seg=loose)]
+# full frames: 272, minimal frames: 5 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5464 589.1 215.6 95.5 57.3 | 645.8 84.8 48.5 51.3 0.71   # X1
+5754 589.1 215.6 95.5 57.3 | 622.8 358.4 53.2 52.6 0.93   # X1
+5795 589.1 215.6 95.5 57.3 | 617.3 404.5 51.4 53.9 0.73   # X1
+7002 589.1 215.6 95.5 57.3 | 506.1 196.2 76.2 78.3 0.9   # X1
+7126 589.1 215.6 95.5 57.3 | 485.8 299.5 86.7 86.6 0.95   # X1

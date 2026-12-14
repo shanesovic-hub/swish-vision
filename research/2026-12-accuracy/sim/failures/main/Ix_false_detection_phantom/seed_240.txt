@@ -1,0 +1,14 @@
+# invariant: Ix_false_detection_phantom   why: went through the ring
+# seed: 240  (reproduce: ./run.sh repro 240)
+# case: stale lift_walk>jump gap=1941
+# camera: low pos=(6.24,3.09,0.29) f=1516  rim box: Box(x=993.0, y=378.8, w=97.9, h=58.7)
+# noise: pBase=0.94 pNet=0.40 pRim=0.90 burst=0.005/0.64 jit=0.032/0.048 fps=10.8/13.3 fp=0.002
+# shot tag=2 group=X jump front_rim truth=MISS release=14439 arrive=15315 window_end=18026 rimContacts=2 catch=bounce
+# event lift_walk tag=1 group=E 2883..10803
+# event rebound:dribble_out tag=2 group=X 17634..22754
+# full run: phantom MAKE@15796("went through the ring" tag=-2 seg=-) during static_fp (case stale lift_walk>jump gap=1941)
+# minimal run: phantom MAKE@15796("went through the ring" tag=-2 seg=-) during static_fp (case stale lift_walk>jump gap=1941)
+# full frames: 342, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+15730 993.0 378.8 97.9 58.7 | 1073.0 364.4 45.0 49.1 0.92   # X2
+15796 993.0 378.8 97.9 58.7 | 900.4 648.4 53.7 54.5 0.55   # env-2

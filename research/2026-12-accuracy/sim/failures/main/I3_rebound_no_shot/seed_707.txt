@@ -1,0 +1,17 @@
+# invariant: I3_rebound_no_shot   why: in front of the rim
+# seed: 707  (reproduce: ./run.sh repro 707)
+# case: stale shot_quick>floater gap=392
+# camera: side pos=(5.68,0.07,1.02) f=1569  rim box: Box(x=1182.9, y=371.7, w=135.4, h=81.3)
+# noise: pBase=0.90 pNet=0.78 pRim=0.96 burst=0.006/0.39 jit=0.044/0.058 fps=28.0/12.5 fp=0.017
+# shot tag=1 group=E bank back_rim truth=MISS release=3057 arrive=3646 window_end=6324 rimContacts=1 catch=bounce
+# shot tag=2 group=X floater swish truth=MAKE release=8254 arrive=8987 window_end=11546 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=E 5747..7387
+# event rebound:hold_near_rim tag=2 group=X 10869..20099
+# full run: phantom MISS@12735("in front of the rim" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale shot_quick>floater gap=392)
+# minimal run: phantom MISS@12735("in front of the rim" tag=2 seg=retrieve) during rebound:hold_near_rim (case stale shot_quick>floater gap=392)
+# full frames: 410, minimal frames: 4 (shrunk in 11 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+11703 1182.9 371.7 135.4 81.3 | 1201.4 263.7 39.2 44.5 0.5   # env-2
+11937 1182.9 371.7 135.4 81.3 | 1201.2 263.8 42.6 44.3 0.29   # env-2
+12667 1182.9 371.7 135.4 81.3 | 1309.1 504.5 102.1 89.2 0.39   # env-1
+12735 1182.9 371.7 135.4 81.3 | 1341.4 616.4 62.2 61.8 0.9   # X2

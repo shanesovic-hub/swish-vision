@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: reappeared under the net
+# seed: 5091415  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5091415)
+# case: twoball layup+other_shot
+# camera: close pos=(3.15,3.43,1.49) f=1446  rim box: Box(x=802.7, y=270.5, w=147.4, h=88.4)
+# noise: pBase=0.87 pNet=0.30 pRim=0.87 burst=0.007/0.70 jit=0.031/0.021 fps=14.6/15.0 fp=0.000
+# shot tag=1 group=X layup swish truth=MAKE release=3795 arrive=3796 window_end=6812 rimContacts=0 catch=floor
+# shot tag=2 group=B ft rim_in truth=MAKE release=5006 arrive=5919 window_end=8935 rimContacts=2 catch=floor
+# event rebound:dribble_out tag=1 group=X 11310..15800
+# event rebound:hold_near_rim tag=2 group=B 13431..22856
+# full run: phantom MAKE@6835("reappeared under the net" tag=1 seg=loose) during idle (case twoball layup+other_shot)
+# minimal run: phantom MAKE@6835("reappeared under the net" tag=1 seg=loose) during idle (case twoball layup+other_shot)
+# full frames: 415, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6586 802.7 270.5 147.4 88.4 | 856.8 290.1 70.6 74.9 0.76   # B2
+6752 802.7 270.5 147.4 88.4 | 867.1 384.4 68.7 52.2 0.68   # B2
+6835 802.7 270.5 147.4 88.4 | 959.0 860.6 73.8 46.8 0.62   # X1

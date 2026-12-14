@@ -1,0 +1,18 @@
+# invariant: I5b_second_shot_changes_result   why: reappeared under the net
+# seed: 1389  (reproduce: ./run.sh repro 1389)
+# case: twoball floater+other_shot
+# camera: front pos=(0.84,7.56,1.37) f=1458  rim box: Box(x=1174.8, y=192.6, w=104.0, h=62.4)
+# noise: pBase=0.86 pNet=0.69 pRim=0.85 burst=0.010/0.52 jit=0.038/0.049 fps=20.2/15.1 fp=0.000
+# shot tag=1 group=X floater rim_in truth=MAKE release=4752 arrive=5531 window_end=8126 rimContacts=1 catch=floor
+# shot tag=2 group=B three back_rim truth=MISS release=6204 arrive=7197 window_end=10089 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 12627..18157
+# event rebound:dribble_out tag=2 group=B 9724..15004
+# full run: X floater/rim_in truth=MAKE: alone=[MAKE@6001("reappeared under the net" tag=1 seg=flight)] with-other=[MAKE@6001("reappeared under the net" tag=1 seg=flight), MAKE@7378("went through the ring" tag=1 seg=loose)] (floater+other_shot)
+# minimal run: X floater/rim_in truth=MAKE: alone=[MAKE@6084("reappeared under the net" tag=1 seg=flight)] with-other=[MAKE@6084("reappeared under the net" tag=1 seg=flight), MAKE@7378("went through the ring" tag=1 seg=loose)] (floater+other_shot)
+# full frames: 372, minimal frames: 5 (shrunk in 8 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5671 1174.8 192.6 104.0 62.4 | 1280.0 115.9 42.5 47.6 0.71   # X1
+6042 1174.8 192.6 104.0 62.4 | 1203.2 296.2 33.2 36.7 0.8   # X1
+6084 1174.8 192.6 104.0 62.4 | 1203.2 314.5 46.3 50.6 0.92   # X1
+7295 1174.8 192.6 104.0 62.4 | 1216.8 148.8 49.0 50.9 0.76   # B2
+7378 1174.8 192.6 104.0 62.4 | 1241.3 495.4 51.0 50.3 0.79   # X1

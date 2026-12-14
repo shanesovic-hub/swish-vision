@@ -1,0 +1,14 @@
+# invariant: I2_dribble_carry_no_shot   why: one sighting under the net
+# seed: 5135131  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5135131)
+# case: nonshot dribble_under
+# camera: low pos=(-2.87,4.55,0.39) f=1488  rim box: Box(x=584.0, y=227.4, w=131.0, h=78.6)
+# noise: pBase=0.92 pNet=0.70 pRim=0.99 burst=0.004/0.55 jit=0.041/0.032 fps=21.5/14.0 fp=0.000
+# event dribble_under tag=1 group=E 2995..16910
+# full run: phantom MAKE@13114("one sighting under the net" tag=1 seg=dribble) during dribble_under (case nonshot dribble_under)
+# minimal run: phantom MAKE@13182("one sighting under the net" tag=1 seg=dribble) during dribble_under (case nonshot dribble_under)
+# full frames: 286, minimal frames: 4 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+12262 584.0 227.4 131.0 78.6 | 686.8 174.5 90.2 96.1 0.9   # E1
+12296 584.0 227.4 131.0 78.6 | 683.9 219.4 92.2 100.8 0.68   # E1
+12547 584.0 227.4 131.0 78.6 | 661.1 765.1 104.0 41.8 0.51   # E1
+13182 584.0 227.4 131.0 78.6 |    # 

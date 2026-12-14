@@ -1,0 +1,19 @@
+# invariant: I3_rebound_no_shot   why: vanished over the opening
+# seed: 5241615  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5241615)
+# case: stale shot_quick>jump gap=633
+# camera: front pos=(2.40,8.72,1.60) f=1514  rim box: Box(x=881.8, y=400.0, w=77.2, h=46.3)
+# noise: pBase=0.89 pNet=0.61 pRim=0.96 burst=0.005/0.41 jit=0.027/0.021 fps=10.7/12.4 fp=0.000
+# shot tag=1 group=E ft front_rim truth=MISS release=2865 arrive=3711 window_end=7292 rimContacts=10 catch=air
+# shot tag=2 group=X jump rim_in truth=MAKE release=9408 arrive=10181 window_end=12648 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 5490..7230
+# event rebound:pass_out tag=2 group=X 12073..16328
+# full run: phantom MAKE@7761("vanished over the opening" tag=1 seg=-) during rebound:pass_out (case stale shot_quick>jump gap=633)
+# minimal run: phantom MAKE@8524("vanished over the opening" tag=1 seg=-) during rebound:pass_out (case stale shot_quick>jump gap=633)
+# full frames: 249, minimal frames: 6 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6360 881.8 400.0 77.2 46.3 | 1052.1 585.5 48.1 49.2 0.72   # E1
+6460 881.8 400.0 77.2 46.3 | 1047.9 504.5 54.9 53.3 0.79   # E1
+6828 881.8 400.0 77.2 46.3 | 1026.1 288.3 85.4 84.5 0.77   # E1
+7028 881.8 400.0 77.2 46.3 | 982.4 293.6 129.3 131.2 0.77   # E1
+7128 881.8 400.0 77.2 46.3 | 948.7 404.7 178.9 184.3 0.73   # E1
+8524 881.8 400.0 77.2 46.3 |    # 

@@ -1,0 +1,22 @@
+# invariant: I1_one_result_per_shot   why: in front of the rim
+# seed: 7098  (reproduce: ./run.sh repro 7098)
+# case: stale shots3>layup_glass gap=2065
+# camera: front pos=(2.08,7.77,1.67) f=1365  rim box: Box(x=1246.9, y=312.2, w=86.9, h=52.2)
+# noise: pBase=0.98 pNet=0.27 pRim=0.83 burst=0.010/0.32 jit=0.025/0.060 fps=29.9/14.2 fp=0.019
+# shot tag=1 group=E layup_glass board_miss truth=MISS release=3592 arrive=3721 window_end=6398 rimContacts=0 catch=floor
+# shot tag=2 group=E three front_rim truth=MISS release=14369 arrive=15436 window_end=17988 rimContacts=1 catch=air
+# shot tag=3 group=E layup rim_in truth=MAKE release=20814 arrive=20863 window_end=23712 rimContacts=2 catch=bounce
+# shot tag=4 group=X layup_glass bank_in truth=MAKE release=28729 arrive=28815 window_end=32183 rimContacts=3 catch=floor
+# event rebound:pass_out tag=1 group=E 10847..12082
+# event rebound:pass_out tag=2 group=E 16184..17914
+# event rebound:pass_out tag=3 group=E 23239..24874
+# event rebound:pass_out tag=4 group=X 36669..40589
+# full run: shot layup/rim_in truth=MAKE calls=[MAKE@21732("reappeared under the net" tag=3 seg=flight), MISS@23069("in front of the rim" tag=3 seg=loose)]
+# minimal run: shot layup/rim_in truth=MAKE calls=[MAKE@21766("reappeared under the net" tag=3 seg=flight), MISS@23069("in front of the rim" tag=3 seg=loose)]
+# full frames: 763, minimal frames: 5 (shrunk in 16 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+21432 1246.9 312.2 86.9 52.2 | 1276.3 316.2 41.9 40.5 0.83   # E3
+21732 1246.9 312.2 86.9 52.2 | 1284.3 433.6 40.0 41.6 0.93   # E3
+21766 1246.9 312.2 86.9 52.2 | 1286.3 451.3 39.0 48.1 0.9   # E3
+22969 1246.9 312.2 86.9 52.2 | 1293.7 126.3 49.9 46.6 0.4   # env-1
+23069 1246.9 312.2 86.9 52.2 | 1314.3 589.7 42.0 44.8 0.73   # E3

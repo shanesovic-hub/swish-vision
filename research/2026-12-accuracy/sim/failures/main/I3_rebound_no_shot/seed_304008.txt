@@ -1,0 +1,18 @@
+# invariant: I3_rebound_no_shot   why: vanished into the net
+# seed: 304008  (reproduce: ./run.sh repro 304008)
+# case: twoball ft+pass
+# camera: low pos=(-4.58,6.07,0.57) f=1326  rim box: Box(x=966.2, y=212.3, w=85.9, h=51.6)
+# noise: HARD pBase=0.81 pNet=0.18 pRim=0.76 burst=0.037/0.70 jit=0.046/0.043 fps=28.2/13.0 fp=0.014
+# shot tag=1 group=X ft back_rim truth=MISS release=3437 arrive=4298 window_end=6786 rimContacts=1 catch=air
+# event rebound:overhead_out tag=1 group=X 4982..14117
+# event pass tag=2 group=B 3181..6606
+# full run: phantom MAKE@7067("vanished into the net" tag=1 seg=retrieve) during rebound:overhead_out (case twoball ft+pass)
+# minimal run: phantom MAKE@7304("vanished into the net" tag=1 seg=retrieve) during rebound:overhead_out (case twoball ft+pass)
+# full frames: 308, minimal frames: 6 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+6431 966.2 212.3 85.9 51.6 | 994.2 103.8 30.6 28.0 0.29   # env-1
+6465 966.2 212.3 85.9 51.6 | 1013.3 262.6 49.7 47.5 0.68   # X1
+6667 966.2 212.3 85.9 51.6 |    # 
+6967 966.2 212.3 85.9 51.6 |    # 
+7034 966.2 212.3 85.9 51.6 |    # 
+7304 966.2 212.3 85.9 51.6 |    # 

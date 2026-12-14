@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: reappeared under the net
+# seed: 195  (reproduce: ./run.sh repro 195)
+# case: single jump
+# camera: far pos=(-11.58,3.75,1.18) f=1556  rim box: Box(x=725.1, y=247.6, w=61.5, h=36.9)
+# noise: pBase=0.88 pNet=0.57 pRim=0.88 burst=0.006/0.48 jit=0.048/0.045 fps=28.9/14.4 fp=0.017
+# shot tag=1 group=X jump swish truth=MAKE release=4479 arrive=5411 window_end=7807 rimContacts=0 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 7109..17139
+# fake net_swing tag=2 5975..7088
+# full run: phantom MAKE@10153("reappeared under the net" tag=1 seg=retrieve) during rebound:hold_near_rim (case single jump)
+# minimal run: phantom MAKE@10153("reappeared under the net" tag=1 seg=retrieve) during rebound:hold_near_rim (case single jump)
+# full frames: 314, minimal frames: 3 (shrunk in 6 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+9653 725.1 247.6 61.5 36.9 | 613.8 231.4 46.8 50.2 0.27   # env-1
+10086 725.1 247.6 61.5 36.9 | 751.2 398.6 34.2 33.0 0.93   # X1
+10153 725.1 247.6 61.5 36.9 | 748.1 418.8 29.3 28.8 0.72   # X1

@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: came out the side of the net
+# seed: 5071977  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5071977)
+# case: twoball floater+loose_bounce
+# camera: far pos=(5.72,9.89,1.28) f=1333  rim box: Box(x=1058.3, y=213.9, w=58.1, h=34.9)
+# noise: pBase=0.87 pNet=0.25 pRim=0.82 burst=0.008/0.33 jit=0.018/0.029 fps=21.6/14.4 fp=0.000
+# shot tag=1 group=X floater rim_in truth=MAKE release=4214 arrive=4735 window_end=7398 rimContacts=1 catch=floor
+# event rebound:carry_out tag=1 group=X 11894..17454
+# event loose_bounce tag=2 group=B 3814..11714
+# full run: phantom MAKE@5537("came out the side of the net" tag=2 seg=loose) during loose_bounce (case twoball floater+loose_bounce)
+# minimal run: phantom MAKE@5537("came out the side of the net" tag=2 seg=loose) during loose_bounce (case twoball floater+loose_bounce)
+# full frames: 307, minimal frames: 4 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4996 1058.3 213.9 58.1 34.9 | 1081.0 187.6 28.5 30.6 0.84   # X1
+5079 1058.3 213.9 58.1 34.9 | 1088.1 223.3 23.2 27.4 0.75   # X1
+5203 1058.3 213.9 58.1 34.9 | 1111.2 415.0 30.4 14.0 0.61   # B2
+5537 1058.3 213.9 58.1 34.9 |    # 

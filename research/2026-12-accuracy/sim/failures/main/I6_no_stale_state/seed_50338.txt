@@ -1,0 +1,16 @@
+# invariant: I6_no_stale_state   why: vanished into the net
+# seed: 50338  (reproduce: ./run.sh repro 50338)
+# case: stale shot_cut>three gap=791
+# camera: far pos=(3.22,10.90,1.21) f=1338  rim box: Box(x=652.6, y=308.9, w=61.4, h=36.8)
+# noise: pBase=0.92 pNet=0.51 pRim=0.88 burst=0.007/0.36 jit=0.019/0.040 fps=13.8/10.2 fp=0.019
+# shot tag=1 group=E layup_glass bank_in truth=MAKE release=4084 arrive=4085 window_end=6059 rimContacts=2 catch=late
+# shot tag=3 group=X three back_rim truth=MISS release=6005 arrive=7044 window_end=9762 rimContacts=2 catch=floor
+# event rebound:overhead_out tag=3 group=X 14210..26775
+# fake net_swing tag=2 5195..7429
+# full run: X three/back_rim truth=MISS: alone=[MISS@7797("crossed outside the ring" tag=3 seg=flight)] with-other=[MAKE@6794("vanished into the net" tag=2 seg=-)] (shot_cut>three gap=791)
+# minimal run: X three/back_rim truth=MISS: alone=[] with-other=[MAKE@6794("vanished into the net" tag=2 seg=-)] (shot_cut>three gap=791)
+# full frames: 335, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5763 652.6 308.9 61.4 36.8 | 694.6 229.1 46.0 51.8 0.33   # env-1
+5863 652.6 308.9 61.4 36.8 | 676.2 342.8 23.1 14.4 0.28   # E2
+6794 652.6 308.9 61.4 36.8 |    # 

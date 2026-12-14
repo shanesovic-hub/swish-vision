@@ -1,0 +1,19 @@
+# invariant: I6_no_stale_state   why: lost beside the rim
+# seed: 411084  (reproduce: ./run.sh repro 411084)
+# case: stale shot_quick>ft gap=3535
+# camera: side pos=(5.95,1.26,1.52) f=1306  rim box: Box(x=816.1, y=188.3, w=106.2, h=63.7)
+# noise: pBase=0.90 pNet=0.26 pRim=0.99 burst=0.005/0.62 jit=0.036/0.050 fps=24.4/12.8 fp=0.011
+# shot tag=1 group=E ft rim_in truth=MAKE release=4628 arrive=5548 window_end=8572 rimContacts=3 catch=floor
+# shot tag=2 group=X ft roll_in truth=MAKE release=19868 arrive=20768 window_end=24331 rimContacts=9 catch=late
+# event rebound:pass_out tag=1 group=E 13078..15068
+# event rebound:carry_out tag=2 group=X 25338..31408
+# fake net_swing tag=3 22285..23399
+# full run: X ft/roll_in truth=MAKE: alone=[MISS@22179("in front of the rim" tag=2 seg=flight), MISS@23650("crossed outside the ring" tag=2 seg=loose)] with-other=[MISS@19715("lost beside the rim" tag=-1 seg=-), MAKE@22179("reappeared under the net" tag=2 seg=flight), MISS@23650("crossed outside the ring" tag=2 seg=loose)] (shot_quick>ft gap=3535)
+# minimal run: X ft/roll_in truth=MAKE: alone=[] with-other=[MISS@19782("lost beside the rim" tag=-1 seg=-)] (shot_quick>ft gap=3535)
+# full frames: 502, minimal frames: 5 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+14648 816.1 188.3 106.2 63.7 | 707.4 96.5 84.6 86.8 0.32   # env-1
+14780 816.1 188.3 106.2 63.7 | 812.5 175.1 162.8 157.7 0.88   # E1
+17744 816.1 188.3 106.2 63.7 | 639.7 45.3 29.8 31.2 0.4   # env-2
+18813 816.1 188.3 106.2 63.7 | 970.4 140.2 65.1 56.5 0.39   # env-1
+19782 816.1 188.3 106.2 63.7 |    # 

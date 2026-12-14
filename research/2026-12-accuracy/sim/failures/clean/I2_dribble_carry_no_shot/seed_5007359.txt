@@ -1,0 +1,13 @@
+# invariant: I2_dribble_carry_no_shot   why: in front of the rim
+# seed: 5007359  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5007359)
+# case: nonshot hold_high
+# camera: low pos=(-1.25,4.15,0.37) f=1404  rim box: Box(x=1112.4, y=208.4, w=140.0, h=84.0)
+# noise: pBase=0.88 pNet=0.45 pRim=0.98 burst=0.007/0.59 jit=0.029/0.053 fps=23.1/11.3 fp=0.000
+# event hold_high tag=1 group=E 1717..9697
+# full run: phantom MISS@5665("in front of the rim" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# minimal run: phantom MISS@5798("in front of the rim" tag=1 seg=hold_high) during hold_high (case nonshot hold_high)
+# full frames: 226, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5565 1112.4 208.4 140.0 84.0 | 1146.0 227.2 83.4 79.1 0.7   # E1
+5598 1112.4 208.4 140.0 84.0 | 1149.8 255.8 84.7 87.9 0.89   # E1
+5798 1112.4 208.4 140.0 84.0 | 1163.7 552.4 79.9 87.7 0.86   # E1

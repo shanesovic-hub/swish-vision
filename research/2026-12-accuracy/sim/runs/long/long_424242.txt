@@ -1,0 +1,210 @@
+seed=424242 simulated=7213s frames=114542 shots=539 events=716 cam=side pos=(-7.34,2.03,1.47) f=1472 rim=Box(x=1071.4, y=290.6, w=97.2, h=58.3)
+max sizes over the session: trail=38 (cap 45) spots=20 (cap 20) approachW=12 (cap 12) makeWidths=15 (cap 15)
+t=1s trail=0 spots=0 approachW=0 makeWidths=0
+t=595s trail=0 spots=0 approachW=0 makeWidths=15
+t=1201s trail=0 spots=0 approachW=0 makeWidths=15
+t=1799s trail=23 spots=13 approachW=0 makeWidths=15
+t=2402s trail=11 spots=10 approachW=0 makeWidths=15
+t=2999s trail=11 spots=10 approachW=6 makeWidths=15
+t=3594s trail=7 spots=4 approachW=2 makeWidths=15
+t=4196s trail=0 spots=1 approachW=0 makeWidths=15
+t=4806s trail=0 spots=0 approachW=0 makeWidths=15
+t=5404s trail=0 spots=0 approachW=0 makeWidths=15
+t=6009s trail=0 spots=0 approachW=0 makeWidths=15
+t=6610s trail=0 spots=0 approachW=0 makeWidths=15
+t=7213s trail=0 spots=0 approachW=0 makeWidths=15
+heap used after run: 128 MB; wall 4184 ms
+violations: {I1_one_result_per_shot=1, I3_rebound_no_shot=12, I2_dribble_carry_no_shot=3, I4_net_alone_no_shot=2, Ix_false_detection_phantom=1}
+busy.max_s.6	1
+cases	1
+cases.kind.long	1
+events.long.B.loose_bounce	23
+events.long.B.loose_roll	12
+events.long.E.carry	9
+events.long.E.carry_overhead	9
+events.long.E.dribble_near_cam	14
+events.long.E.dribble_under	23
+events.long.E.floor_rest	17
+events.long.E.hold_high	16
+events.long.E.lift_walk	17
+events.long.E.loose_bounce	5
+events.long.E.loose_roll	3
+events.long.E.net_swing	23
+events.long.E.pass	5
+events.long.E.toss	1
+events.long.X.rebound:carry_out	104
+events.long.X.rebound:dribble_out	186
+events.long.X.rebound:hold_near_rim	48
+events.long.X.rebound:overhead_out	47
+events.long.X.rebound:pass_out	154
+frames	114542
+phantom.long.hold_high.MISS	1
+phantom.long.lift_walk.MISS	2
+phantom.long.loose_bounce.MISS	4
+phantom.long.net_swing.MAKE	2
+phantom.long.random_fp.MAKE	1
+phantom.long.rebound:hold_near_rim.MISS	3
+phantom.long.rebound:overhead_out.MISS	1
+phantom.long.rebound:pass_out.MISS	3
+phantom.seg.-	3
+phantom.seg.carry	2
+phantom.seg.hold_high	1
+phantom.seg.loose	4
+phantom.seg.pass	2
+phantom.seg.retrieve	5
+phantom.total	17
+phantom.why.came down beside the rim	3
+phantom.why.came down beside the rim (not seen going up)	4
+phantom.why.came out under the net	1
+phantom.why.crossed outside the ring	5
+phantom.why.in front of the rim	1
+phantom.why.lost beside the rim	1
+phantom.why.vanished into the net	2
+phantom_by_group.long.B.loose_bounce	4
+phantom_by_group.long.E.hold_high	1
+phantom_by_group.long.E.lift_walk	2
+phantom_by_group.long.E.net_swing	2
+phantom_by_group.long.X.rebound:hold_near_rim	3
+phantom_by_group.long.X.rebound:overhead_out	1
+phantom_by_group.long.X.rebound:pass_out	3
+phantom_by_group.long.env.random_fp	1
+shot.vis.all.dup	1
+shot.vis.all.nocall	25
+shot.vis.all.ok	475
+shot.vis.all.wrong	38
+shot.vis.bins.side/normal/mid.dup	1
+shot.vis.bins.side/normal/mid.nocall	25
+shot.vis.bins.side/normal/mid.ok	475
+shot.vis.bins.side/normal/mid.wrong	38
+shot.vis.cam.side.dup	1
+shot.vis.cam.side.nocall	25
+shot.vis.cam.side.ok	475
+shot.vis.cam.side.wrong	38
+shot.vis.case.long.X.dup	1
+shot.vis.case.long.X.nocall	25
+shot.vis.case.long.X.ok	475
+shot.vis.case.long.X.wrong	38
+shot.vis.confusion.MAKE->MAKE	294
+shot.vis.confusion.MAKE->MISS	9
+shot.vis.confusion.MISS->MAKE	29
+shot.vis.confusion.MISS->MISS	181
+shot.vis.noise.normal.dup	1
+shot.vis.noise.normal.nocall	25
+shot.vis.noise.normal.ok	475
+shot.vis.noise.normal.wrong	38
+shot.vis.outcome.airball_near.ok	2
+shot.vis.outcome.airball_near.wrong	1
+shot.vis.outcome.back_rim.nocall	2
+shot.vis.outcome.back_rim.ok	74
+shot.vis.outcome.back_rim.wrong	5
+shot.vis.outcome.bank_in.ok	39
+shot.vis.outcome.bank_in.wrong	1
+shot.vis.outcome.board_miss.nocall	1
+shot.vis.outcome.board_miss.ok	3
+shot.vis.outcome.front_rim.nocall	18
+shot.vis.outcome.front_rim.ok	101
+shot.vis.outcome.front_rim.wrong	22
+shot.vis.outcome.rim_in.dup	1
+shot.vis.outcome.rim_in.nocall	2
+shot.vis.outcome.rim_in.ok	125
+shot.vis.outcome.rim_in.wrong	4
+shot.vis.outcome.rim_out.ok	1
+shot.vis.outcome.roll_in.nocall	1
+shot.vis.outcome.roll_in.ok	7
+shot.vis.outcome.stuck.nocall	1
+shot.vis.outcome.stuck.ok	3
+shot.vis.outcome.stuck.wrong	1
+shot.vis.outcome.swish.ok	120
+shot.vis.outcome.swish.wrong	4
+shot.vis.truth.MAKE.dup	1
+shot.vis.truth.MAKE.nocall	3
+shot.vis.truth.MAKE.ok	294
+shot.vis.truth.MAKE.wrong	9
+shot.vis.truth.MISS.nocall	22
+shot.vis.truth.MISS.ok	181
+shot.vis.truth.MISS.wrong	29
+shot.vis.type.bank.ok	48
+shot.vis.type.bank.wrong	5
+shot.vis.type.floater.ok	56
+shot.vis.type.ft.nocall	2
+shot.vis.type.ft.ok	46
+shot.vis.type.ft.wrong	6
+shot.vis.type.jump.nocall	8
+shot.vis.type.jump.ok	176
+shot.vis.type.jump.wrong	15
+shot.vis.type.layup.dup	1
+shot.vis.type.layup.nocall	2
+shot.vis.type.layup.ok	99
+shot.vis.type.layup.wrong	6
+shot.vis.type.three.nocall	13
+shot.vis.type.three.ok	50
+shot.vis.type.three.wrong	6
+viol.I1_one_result_per_shot	1
+viol.I2_dribble_carry_no_shot	3
+viol.I3_rebound_no_shot	12
+viol.I4_net_alone_no_shot	2
+viol.Ix_false_detection_phantom	1
+violwhy.I1_one_result_per_shot.went through the ring	1
+violwhy.I2_dribble_carry_no_shot.came down beside the rim	1
+violwhy.I2_dribble_carry_no_shot.came down beside the rim (not seen going up)	1
+violwhy.I2_dribble_carry_no_shot.crossed outside the ring	1
+violwhy.I3_rebound_no_shot.came down beside the rim	2
+violwhy.I3_rebound_no_shot.came down beside the rim (not seen going up)	3
+violwhy.I3_rebound_no_shot.crossed outside the ring	4
+violwhy.I3_rebound_no_shot.in front of the rim	1
+violwhy.I3_rebound_no_shot.lost beside the rim	1
+violwhy.I3_rebound_no_shot.went through the ring	1
+violwhy.I4_net_alone_no_shot.vanished into the net	2
+violwhy.Ix_false_detection_phantom.came out under the net	1
+why.nocall.MAKE.-	3
+why.nocall.MISS.-	22
+why.wrong.MAKE.came down beside the rim	1
+why.wrong.MAKE.crossed outside the ring	3
+why.wrong.MAKE.fell past the net	4
+why.wrong.MAKE.stayed beside the net after a gap	1
+why.wrong.MISS.came out the side of the net	3
+why.wrong.MISS.came out under the net	14
+why.wrong.MISS.reappeared under the net	8
+why.wrong.MISS.vanished over the opening	3
+why.wrong.MISS.went through the ring	1
+whyall.MAKE.MAKE.came out the side of the net	21
+whyall.MAKE.MAKE.came out under the net	215
+whyall.MAKE.MAKE.reappeared under the net	40
+whyall.MAKE.MAKE.vanished over the opening	2
+whyall.MAKE.MAKE.went through the ring	16
+whyall.MAKE.MISS.came down beside the rim	1
+whyall.MAKE.MISS.crossed outside the ring	3
+whyall.MAKE.MISS.fell past the net	4
+whyall.MAKE.MISS.stayed beside the net after a gap	1
+whyall.MISS.MAKE.came out the side of the net	3
+whyall.MISS.MAKE.came out under the net	14
+whyall.MISS.MAKE.reappeared under the net	8
+whyall.MISS.MAKE.vanished over the opening	3
+whyall.MISS.MAKE.went through the ring	1
+whyall.MISS.MISS.bounced off the rim	1
+whyall.MISS.MISS.came down beside the rim	152
+whyall.MISS.MISS.crossed outside the ring	11
+whyall.MISS.MISS.dropped outside the net	2
+whyall.MISS.MISS.fell past the net	1
+whyall.MISS.MISS.in front of the rim	6
+whyall.MISS.MISS.lost beside the rim	5
+whyall.MISS.MISS.stayed beside the net after a gap	3
+V	I1_one_result_per_shot	went through the ring	shot layup/rim_in truth=MAKE calls=[MAKE@1603103("came out under the net" tag=164 seg=flight), MAKE@1604531("went through the ring" tag=164 seg=loose)]
+V	I3_rebound_no_shot	went through the ring	second call during loose after shot layup/rim_in: [MAKE@1603103("came out under the net" tag=164 seg=flight), MAKE@1604531("went through the ring" tag=164 seg=loose)]
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@81708("crossed outside the ring" tag=9 seg=pass) during rebound:pass_out (case long )
+V	I2_dribble_carry_no_shot	came down beside the rim (not seen going up)	phantom MISS@752703("came down beside the rim (not seen going up)" tag=80 seg=hold_high) during hold_high (case long )
+V	I4_net_alone_no_shot	vanished into the net	phantom MAKE@1260973("vanished into the net" tag=130 seg=-) during net_swing (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@1703380("crossed outside the ring" tag=175 seg=loose) during loose_bounce (case long )
+V	I4_net_alone_no_shot	vanished into the net	phantom MAKE@2204812("vanished into the net" tag=225 seg=-) during net_swing (case long )
+V	I3_rebound_no_shot	came down beside the rim (not seen going up)	phantom MISS@2805218("came down beside the rim (not seen going up)" tag=287 seg=retrieve) during rebound:hold_near_rim (case long )
+V	I2_dribble_carry_no_shot	came down beside the rim	phantom MISS@2950371("came down beside the rim" tag=303 seg=carry) during lift_walk (case long )
+V	Ix_false_detection_phantom	came out under the net	phantom MAKE@3150243("came out under the net" tag=-1 seg=-) during random_fp (case long )
+V	I3_rebound_no_shot	lost beside the rim	phantom MISS@3400443("lost beside the rim" tag=349 seg=retrieve) during rebound:pass_out (case long )
+V	I2_dribble_carry_no_shot	crossed outside the ring	phantom MISS@4262087("crossed outside the ring" tag=436 seg=carry) during lift_walk (case long )
+V	I3_rebound_no_shot	came down beside the rim (not seen going up)	phantom MISS@4353538("came down beside the rim (not seen going up)" tag=444 seg=retrieve) during rebound:hold_near_rim (case long )
+V	I3_rebound_no_shot	in front of the rim	phantom MISS@4478765("in front of the rim" tag=457 seg=loose) during loose_bounce (case long )
+V	I3_rebound_no_shot	came down beside the rim (not seen going up)	phantom MISS@4709880("came down beside the rim (not seen going up)" tag=478 seg=retrieve) during rebound:hold_near_rim (case long )
+V	I3_rebound_no_shot	came down beside the rim	phantom MISS@5158829("came down beside the rim" tag=520 seg=pass) during rebound:pass_out (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@5189453("crossed outside the ring" tag=524 seg=loose) during loose_bounce (case long )
+V	I3_rebound_no_shot	came down beside the rim	phantom MISS@5234821("came down beside the rim" tag=528 seg=loose) during loose_bounce (case long )
+V	I3_rebound_no_shot	crossed outside the ring	phantom MISS@5968249("crossed outside the ring" tag=596 seg=retrieve) during rebound:overhead_out (case long )

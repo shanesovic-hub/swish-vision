@@ -1,0 +1,16 @@
+# invariant: I2_dribble_carry_no_shot   why: bounced off the rim
+# seed: 56710  (reproduce: ./run.sh repro 56710)
+# case: nonshot carry
+# camera: low pos=(5.20,1.85,0.44) f=1510  rim box: Box(x=625.8, y=268.8, w=121.5, h=72.9)
+# noise: pBase=0.94 pNet=0.70 pRim=0.96 burst=0.011/0.68 jit=0.022/0.043 fps=14.1/10.2 fp=0.017
+# event carry tag=1 group=E 2194..6474
+# full run: phantom MISS@3538("bounced off the rim" tag=1 seg=carry) during carry (case nonshot carry)
+# minimal run: phantom MISS@3538("bounced off the rim" tag=1 seg=carry) during carry (case nonshot carry)
+# full frames: 123, minimal frames: 6 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2871 625.8 268.8 121.5 72.9 | 982.0 168.7 73.6 69.9 0.41   # env-2
+2995 625.8 268.8 121.5 72.9 | 458.0 288.2 172.3 182.9 0.75   # E1
+3080 625.8 268.8 121.5 72.9 | 534.9 304.4 188.9 172.6 0.79   # E1
+3163 625.8 268.8 121.5 72.9 | 618.8 313.8 167.4 186.7 0.69   # E1
+3497 625.8 268.8 121.5 72.9 | 910.0 364.1 162.3 157.0 0.76   # E1
+3538 625.8 268.8 121.5 72.9 | 949.3 374.1 155.2 157.1 0.72   # E1

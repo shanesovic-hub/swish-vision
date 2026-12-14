@@ -1,0 +1,2 @@
+variant	cv_right	cv_below_floor	full_right	full_below_floor	full_extra	driveway_two(full)	chosen_on_all_19	fold_choices
+Fill-in: baseline + TrajOnly calls where baseline silent	2054	0	2054	0	3	181/185 x1	off	all folds chose grid point 0

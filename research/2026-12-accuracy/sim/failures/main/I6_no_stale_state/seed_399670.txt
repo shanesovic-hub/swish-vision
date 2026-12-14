@@ -1,0 +1,16 @@
+# invariant: I6_no_stale_state   why: lost beside the rim
+# seed: 399670  (reproduce: ./run.sh repro 399670)
+# case: stale shot_cut>jump gap=1716
+# camera: far pos=(-8.39,5.96,1.12) f=1453  rim box: Box(x=900.8, y=246.3, w=67.0, h=40.2)
+# noise: pBase=0.93 pNet=0.55 pRim=0.93 burst=0.004/0.68 jit=0.039/0.029 fps=10.9/10.9 fp=0.014
+# shot tag=1 group=E floater front_rim truth=MISS release=4945 arrive=5683 window_end=7780 rimContacts=2 catch=bounce
+# shot tag=2 group=X jump front_rim truth=MISS release=9166 arrive=10104 window_end=12866 rimContacts=1 catch=floor
+# event rebound:overhead_out tag=2 group=X 17306..34286
+# full run: X jump/front_rim truth=MISS: alone=[MISS@11030("crossed outside the ring" tag=2 seg=flight)] with-other=[MISS@9397("lost beside the rim" tag=-1 seg=-), MISS@11030("crossed outside the ring" tag=2 seg=flight)] (shot_cut>jump gap=1716)
+# minimal run: X jump/front_rim truth=MISS: alone=[] with-other=[MISS@9464("lost beside the rim" tag=-1 seg=-)] (shot_cut>jump gap=1716)
+# full frames: 407, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5800 900.8 246.3 67.0 40.2 | 892.5 204.9 34.9 32.5 0.85   # E1
+5867 900.8 246.3 67.0 40.2 | 911.0 233.6 35.0 34.8 0.96   # E1
+8465 900.8 246.3 67.0 40.2 | 1037.3 225.4 29.5 29.9 0.35   # env-1
+9464 900.8 246.3 67.0 40.2 |    # 

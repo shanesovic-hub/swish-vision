@@ -1,0 +1,18 @@
+# invariant: I5b_second_shot_changes_result   why: expanded in free fall beside the net
+# seed: 187174  (reproduce: ./run.sh repro 187174)
+# case: twoball bank+other_shot
+# camera: far pos=(-9.29,6.09,1.49) f=1569  rim box: Box(x=907.8, y=324.6, w=66.5, h=39.9)
+# noise: pBase=0.89 pNet=0.27 pRim=0.89 burst=0.010/0.33 jit=0.047/0.023 fps=22.1/15.8 fp=0.002
+# shot tag=1 group=X bank back_rim truth=MISS release=4687 arrive=5338 window_end=8102 rimContacts=1 catch=floor
+# shot tag=2 group=B floater swish truth=MAKE release=4942 arrive=5178 window_end=7918 rimContacts=0 catch=late
+# event rebound:dribble_out tag=1 group=X 12552..21362
+# event rebound:carry_out tag=2 group=B 8897..17112
+# full run: X bank/back_rim truth=MISS: alone=[MISS@6205("expanded in free fall beside the net" tag=1 seg=flight)] with-other=[] (bank+other_shot)
+# minimal run: X bank/back_rim truth=MISS: alone=[MISS@6205("expanded in free fall beside the net" tag=1 seg=flight)] with-other=[] (bank+other_shot)
+# full frames: 399, minimal frames: 5 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5974 907.8 324.6 66.5 39.9 | 933.0 319.1 35.5 35.6 0.87   # X1
+6040 907.8 324.6 66.5 39.9 | 938.2 468.4 32.5 36.0 0.92   # B2
+6073 907.8 324.6 66.5 39.9 | 924.4 355.1 38.1 37.0 0.83   # X1
+6139 907.8 324.6 66.5 39.9 | 917.2 392.8 37.7 38.0 0.84   # X1
+6205 907.8 324.6 66.5 39.9 | 909.0 434.0 37.3 39.3 0.93   # X1

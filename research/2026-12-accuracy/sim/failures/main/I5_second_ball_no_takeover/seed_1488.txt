@@ -1,0 +1,16 @@
+# invariant: I5_second_ball_no_takeover   why: came down beside the rim
+# seed: 1488  (reproduce: ./run.sh repro 1488)
+# case: twoball jump+hold_high
+# camera: front_diag pos=(5.69,4.02,1.01) f=1410  rim box: Box(x=565.9, y=207.4, w=102.0, h=61.2)
+# noise: HARD pBase=0.83 pNet=0.43 pRim=0.83 burst=0.015/0.63 jit=0.042/0.045 fps=29.1/12.7 fp=0.002
+# shot tag=1 group=X jump swish truth=MAKE release=3288 arrive=4196 window_end=6737 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=X 5968..9758
+# event hold_high tag=2 group=B 2281..10826
+# full run: X jump/swish truth=MAKE: alone=[MAKE@4634("came out under the net" tag=1 seg=flight)] with-other=[MISS@4567("came down beside the rim" tag=2 seg=carry)] (jump+hold_high)
+# minimal run: X jump/swish truth=MAKE: alone=[] with-other=[MISS@4567("came down beside the rim" tag=2 seg=carry)] (jump+hold_high)
+# full frames: 255, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4367 565.9 207.4 102.0 61.2 | 643.5 208.7 49.5 58.0 0.71   # X1
+4399 565.9 207.4 102.0 61.2 | 638.6 256.3 43.3 22.5 0.6   # X1
+4534 565.9 207.4 102.0 61.2 | 887.1 603.5 49.4 16.9 0.59   # B2
+4567 565.9 207.4 102.0 61.2 | 871.5 604.4 45.9 15.3 0.59   # B2

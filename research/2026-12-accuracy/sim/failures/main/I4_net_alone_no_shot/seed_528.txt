@@ -1,0 +1,16 @@
+# invariant: I4_net_alone_no_shot   why: came out under the net
+# seed: 528  (reproduce: ./run.sh repro 528)
+# case: single three
+# camera: front_diag pos=(4.83,4.38,1.32) f=1521  rim box: Box(x=1055.9, y=277.6, w=111.3, h=66.8)
+# noise: pBase=0.91 pNet=0.38 pRim=0.95 burst=0.013/0.54 jit=0.041/0.034 fps=20.3/11.4 fp=0.000
+# shot tag=1 group=X three swish truth=MAKE release=2947 arrive=3962 window_end=6389 rimContacts=0 catch=late
+# event rebound:hold_near_rim tag=1 group=X 7387..16692
+# fake net_swing tag=2 4269..5536
+# full run: phantom MAKE@4271("came out under the net" tag=2 seg=-) during net_swing (case single three)
+# minimal run: phantom MAKE@4304("came out under the net" tag=2 seg=-) during net_swing (case single three)
+# full frames: 265, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4072 1055.9 277.6 111.3 66.8 | 1124.2 271.3 56.6 60.8 0.77   # X1
+4105 1055.9 277.6 111.3 66.8 | 1114.6 319.8 56.7 38.4 0.66   # X1
+4205 1055.9 277.6 111.3 66.8 | 1094.8 391.1 39.6 47.7 0.85   # X1
+4304 1055.9 277.6 111.3 66.8 | 1117.8 303.4 29.9 19.3 0.37   # X2

@@ -1,0 +1,13 @@
+# invariant: I2_dribble_carry_no_shot   why: bounced off the rim
+# seed: 103952  (reproduce: ./run.sh repro 103952)
+# case: nonshot pass
+# camera: front_diag pos=(4.62,6.84,1.20) f=1454  rim box: Box(x=735.7, y=238.9, w=86.4, h=51.9)
+# noise: pBase=0.87 pNet=0.40 pRim=0.80 burst=0.003/0.46 jit=0.045/0.025 fps=21.0/11.2 fp=0.000
+# event pass tag=1 group=E 1553..5628
+# full run: phantom MISS@2579("bounced off the rim" tag=1 seg=pass) during pass (case nonshot pass)
+# minimal run: phantom MISS@2621("bounced off the rim" tag=1 seg=pass) during pass (case nonshot pass)
+# full frames: 130, minimal frames: 3 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+2415 735.7 238.9 86.4 51.9 | 1005.3 243.5 63.4 71.9 0.81   # E1
+2498 735.7 238.9 86.4 51.9 | 812.0 278.9 86.7 75.0 0.89   # E1
+2621 735.7 238.9 86.4 51.9 | 533.7 360.9 29.5 78.6 0.6   # E1

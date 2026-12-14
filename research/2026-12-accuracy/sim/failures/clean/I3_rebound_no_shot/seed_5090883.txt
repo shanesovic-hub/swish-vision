@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: reappeared under the net
+# seed: 5090883  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5090883)
+# case: twoball jump+loose_bounce
+# camera: far pos=(8.82,7.59,1.17) f=1412  rim box: Box(x=1192.9, y=284.7, w=60.1, h=36.1)
+# noise: pBase=0.93 pNet=0.71 pRim=0.94 burst=0.003/0.34 jit=0.021/0.039 fps=22.1/13.0 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=3657 arrive=4518 window_end=6927 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=X 6412..10662
+# event loose_bounce tag=2 group=B 4254..12154
+# full run: phantom MAKE@4459("reappeared under the net" tag=2 seg=loose) during loose_bounce (case twoball jump+loose_bounce)
+# minimal run: phantom MAKE@4500("reappeared under the net" tag=2 seg=loose) during loose_bounce (case twoball jump+loose_bounce)
+# full frames: 226, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3875 1192.9 284.7 60.1 36.1 | 1380.3 153.7 41.3 27.5 0.84   # X1
+4459 1192.9 284.7 60.1 36.1 | 1221.4 405.1 39.2 39.7 0.87   # B2
+4500 1192.9 284.7 60.1 36.1 | 1225.6 418.5 38.0 37.4 0.88   # B2

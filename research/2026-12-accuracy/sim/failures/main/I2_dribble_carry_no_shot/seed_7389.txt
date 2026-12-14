@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: came out under the net
+# seed: 7389  (reproduce: ./run.sh repro 7389)
+# case: twoball jump+pass
+# camera: low pos=(2.49,5.73,0.38) f=1548  rim box: Box(x=963.6, y=317.8, w=114.6, h=68.8)
+# noise: pBase=0.94 pNet=0.64 pRim=0.93 burst=0.004/0.52 jit=0.031/0.056 fps=25.1/10.4 fp=0.018
+# shot tag=1 group=X jump rim_in truth=MAKE release=3037 arrive=4040 window_end=6417 rimContacts=2 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 5797..14282
+# event pass tag=2 group=B 3836..7376
+# full run: phantom MAKE@4270("came out under the net" tag=2 seg=pass) during pass (case twoball jump+pass)
+# minimal run: phantom MAKE@4270("came out under the net" tag=2 seg=pass) during pass (case twoball jump+pass)
+# full frames: 210, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4202 963.6 317.8 114.6 68.8 | 1030.2 317.9 62.9 55.4 0.73   # X1
+4236 963.6 317.8 114.6 68.8 | 1010.8 339.2 51.3 51.3 0.75   # X1
+4270 963.6 317.8 114.6 68.8 | 1022.3 462.4 95.9 90.2 0.8   # B2

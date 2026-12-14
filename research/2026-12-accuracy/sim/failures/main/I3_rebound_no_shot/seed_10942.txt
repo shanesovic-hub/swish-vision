@@ -1,0 +1,23 @@
+# invariant: I3_rebound_no_shot   why: bounced off the rim
+# seed: 10942  (reproduce: ./run.sh repro 10942)
+# case: stale shots3>three gap=1420
+# camera: far pos=(10.02,4.09,1.66) f=1565  rim box: Box(x=1098.5, y=271.3, w=69.8, h=41.9)
+# noise: pBase=0.91 pNet=0.64 pRim=0.95 burst=0.012/0.64 jit=0.045/0.045 fps=23.3/14.8 fp=0.018
+# shot tag=1 group=E three rim_in truth=MAKE release=4477 arrive=5662 window_end=7979 rimContacts=1 catch=late
+# shot tag=2 group=E jump rim_in truth=MAKE release=14055 arrive=15005 window_end=17377 rimContacts=1 catch=bounce
+# shot tag=3 group=E ft swish truth=MAKE release=20521 arrive=21383 window_end=23763 rimContacts=0 catch=bounce
+# shot tag=5 group=X three rim_in truth=MAKE release=28096 arrive=29054 window_end=31891 rimContacts=6 catch=floor
+# event rebound:pass_out tag=1 group=E 8962..11277
+# event rebound:pass_out tag=2 group=E 16910..18580
+# event rebound:pass_out tag=3 group=E 23276..25356
+# event rebound:hold_near_rim tag=5 group=X 36376..46606
+# fake net_swing tag=4 21846..23791
+# fake net_swing tag=6 29972..30893
+# full run: phantom MISS@25220("bounced off the rim" tag=3 seg=pass) during rebound:pass_out (case stale shots3>three gap=1420)
+# minimal run: phantom MISS@25220("bounced off the rim" tag=3 seg=pass) during rebound:pass_out (case stale shots3>three gap=1420)
+# full frames: 765, minimal frames: 4 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+24651 1098.5 271.3 69.8 41.9 | 1125.3 274.9 47.1 44.8 0.97   # E3
+24753 1098.5 271.3 69.8 41.9 | 1151.0 237.0 49.4 49.6 0.89   # E3
+25121 1098.5 271.3 69.8 41.9 | 1268.0 254.0 75.1 69.6 0.83   # E3
+25220 1098.5 271.3 69.8 41.9 | 1308.9 331.9 66.3 86.5 0.73   # E3

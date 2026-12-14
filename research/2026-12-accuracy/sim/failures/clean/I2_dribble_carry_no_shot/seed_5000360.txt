@@ -1,0 +1,12 @@
+# invariant: I2_dribble_carry_no_shot   why: crossed outside the ring
+# seed: 5000360  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5000360)
+# case: nonshot dribble_under
+# camera: close pos=(2.65,4.13,1.08) f=1347  rim box: Box(x=692.0, y=225.3, w=135.2, h=81.1)
+# noise: pBase=0.92 pNet=0.79 pRim=0.80 burst=0.011/0.62 jit=0.022/0.054 fps=25.7/11.4 fp=0.000
+# event dribble_under tag=1 group=E 2279..12704
+# full run: phantom MISS@8533("crossed outside the ring" tag=1 seg=dribble) during dribble_under (case nonshot dribble_under)
+# minimal run: phantom MISS@8533("crossed outside the ring" tag=1 seg=dribble) during dribble_under (case nonshot dribble_under)
+# full frames: 211, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+8450 692.0 225.3 135.2 81.1 | 582.0 208.8 103.7 110.5 0.79   # E1
+8533 692.0 225.3 135.2 81.1 | 573.1 354.9 115.1 120.7 0.9   # E1

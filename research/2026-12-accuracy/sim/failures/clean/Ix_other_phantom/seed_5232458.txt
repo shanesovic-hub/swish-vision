@@ -1,0 +1,15 @@
+# invariant: Ix_other_phantom   why: came out under the net
+# seed: 5232458  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5232458)
+# case: twoball layup_glass+rest
+# camera: close pos=(-4.07,2.25,1.54) f=1484  rim box: Box(x=1042.3, y=196.7, w=161.2, h=96.7)
+# noise: pBase=0.86 pNet=0.75 pRim=0.93 burst=0.004/0.65 jit=0.017/0.046 fps=25.0/15.3 fp=0.000
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=3473 arrive=3488 window_end=6676 rimContacts=2 catch=bounce
+# event rebound:dribble_out tag=1 group=X 6203..12908
+# event rest tag=2 group=B 500..10215
+# full run: phantom MAKE@4636("came out under the net" tag=2 seg=rest) during rest (case twoball layup_glass+rest)
+# minimal run: phantom MAKE@4669("came out under the net" tag=2 seg=rest) during rest (case twoball layup_glass+rest)
+# full frames: 280, minimal frames: 3 (shrunk in 4 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4438 1042.3 196.7 161.2 96.7 | 1090.6 202.6 75.9 73.4 0.92   # X1
+4537 1042.3 196.7 161.2 96.7 | 1108.0 261.6 65.1 56.0 0.73   # X1
+4669 1042.3 196.7 161.2 96.7 | 1072.5 903.3 36.9 35.7 0.86   # B2

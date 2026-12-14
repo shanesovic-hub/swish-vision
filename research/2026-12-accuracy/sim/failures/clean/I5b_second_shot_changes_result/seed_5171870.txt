@@ -1,0 +1,17 @@
+# invariant: I5b_second_shot_changes_result   why: dropped outside the net
+# seed: 5171870  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5171870)
+# case: twoball jump+other_shot
+# camera: low pos=(4.29,0.22,0.25) f=1473  rim box: Box(x=523.3, y=192.8, w=148.2, h=88.9)
+# noise: pBase=0.85 pNet=0.52 pRim=0.86 burst=0.006/0.49 jit=0.025/0.043 fps=23.3/13.4 fp=0.000
+# shot tag=1 group=X jump swish truth=MAKE release=2596 arrive=3507 window_end=5901 rimContacts=0 catch=bounce
+# shot tag=2 group=B layup swish truth=MAKE release=4014 arrive=4015 window_end=6920 rimContacts=0 catch=bounce
+# event rebound:dribble_out tag=1 group=X 5211..9846
+# event rebound:dribble_out tag=2 group=B 6259..10679
+# full run: X jump/swish truth=MAKE: alone=[MISS@3870("dropped outside the net" tag=1 seg=flight)] with-other=[] (jump+other_shot)
+# minimal run: X jump/swish truth=MAKE: alone=[MISS@3902("dropped outside the net" tag=1 seg=flight)] with-other=[] (jump+other_shot)
+# full frames: 232, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3601 523.3 192.8 148.2 88.9 | 686.2 159.9 76.1 66.8 0.94   # X1
+3735 523.3 192.8 148.2 88.9 | 497.5 271.4 69.2 35.2 0.59   # X1
+3837 523.3 192.8 148.2 88.9 | 772.0 610.2 71.2 76.7 0.84   # B2
+3902 523.3 192.8 148.2 88.9 | 455.3 357.6 79.3 82.3 0.7   # X1

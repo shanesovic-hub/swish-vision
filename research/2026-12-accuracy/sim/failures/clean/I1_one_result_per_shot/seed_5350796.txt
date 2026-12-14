@@ -1,0 +1,18 @@
+# invariant: I1_one_result_per_shot   why: vanished over the opening
+# seed: 5350796  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5350796)
+# case: twoball jump+other_shot
+# camera: side pos=(-8.25,1.50,1.39) f=1454  rim box: Box(x=1254.5, y=380.3, w=92.0, h=55.2)
+# noise: pBase=0.90 pNet=0.41 pRim=0.98 burst=0.008/0.35 jit=0.031/0.054 fps=22.2/10.2 fp=0.000
+# shot tag=1 group=X jump front_rim truth=MISS release=3804 arrive=4703 window_end=7110 rimContacts=1 catch=air
+# shot tag=2 group=B jump roll_in truth=MAKE release=4530 arrive=5551 window_end=8833 rimContacts=3 catch=floor
+# event rebound:dribble_out tag=1 group=X 5309..11369
+# event rebound:carry_out tag=2 group=B 13320..22865
+# full run: shot jump/roll_in truth=MAKE calls=[MISS@4666("crossed outside the ring" tag=2 seg=flight), MAKE@6771("vanished over the opening" tag=2 seg=flight)]
+# minimal run: shot jump/roll_in truth=MAKE calls=[MISS@4666("crossed outside the ring" tag=2 seg=flight), MAKE@7340("vanished over the opening" tag=2 seg=loose)]
+# full frames: 327, minimal frames: 5 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4566 1254.5 380.3 92.0 55.2 | 1201.8 169.5 47.0 21.0 0.6   # X1
+4666 1254.5 380.3 92.0 55.2 | 1103.6 486.0 27.8 30.4 0.88   # B2
+6472 1254.5 380.3 92.0 55.2 | 1314.1 375.1 47.0 41.6 0.78   # B2
+6505 1254.5 380.3 92.0 55.2 | 1318.6 380.4 41.1 43.5 0.98   # B2
+7340 1254.5 380.3 92.0 55.2 |    # 

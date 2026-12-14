@@ -1,0 +1,18 @@
+# invariant: I5b_second_shot_changes_result   why: stayed in the net
+# seed: 2081593  (reproduce: ./run.sh repro 2081593)
+# case: twoball floater+other_shot
+# camera: low pos=(4.10,0.36,0.36) f=1497  rim box: Box(x=864.5, y=193.2, w=157.4, h=94.5)
+# noise: pBase=0.97 pNet=0.48 pRim=0.85 burst=0.006/0.46 jit=0.024/0.050 fps=24.7/13.9 fp=0.000
+# shot tag=1 group=X floater stuck truth=MAKE release=4279 arrive=5078 window_end=9746 rimContacts=22 catch=late
+# shot tag=2 group=B three back_rim truth=MISS release=5569 arrive=6646 window_end=9161 rimContacts=3 catch=air
+# event rebound:carry_out tag=1 group=X 10749..19104
+# event rebound:dribble_out tag=2 group=B 7359..13099
+# full run: X floater/stuck truth=MAKE: alone=[MAKE@6957("stayed in the net" tag=1 seg=flight)] with-other=[] (floater+other_shot)
+# minimal run: X floater/stuck truth=MAKE: alone=[MAKE@7123("stayed in the net" tag=1 seg=flight)] with-other=[] (floater+other_shot)
+# full frames: 357, minimal frames: 5 (shrunk in 3 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+5300 864.5 193.2 157.4 94.5 | 954.6 183.3 73.3 75.7 0.89   # X1
+5334 864.5 193.2 157.4 94.5 | 942.4 225.6 67.5 75.4 0.82   # X1
+6191 864.5 193.2 157.4 94.5 | 990.6 214.2 71.4 75.9 0.75   # X1
+6324 864.5 193.2 157.4 94.5 | 1125.5 217.9 46.6 44.3 0.86   # B2
+7123 864.5 193.2 157.4 94.5 | 987.9 223.5 72.4 67.2 0.71   # X1

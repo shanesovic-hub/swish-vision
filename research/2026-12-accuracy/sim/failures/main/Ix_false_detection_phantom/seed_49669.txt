@@ -1,0 +1,16 @@
+# invariant: Ix_false_detection_phantom   why: bounced off the rim
+# seed: 49669  (reproduce: ./run.sh repro 49669)
+# case: single three
+# camera: side pos=(6.37,1.87,1.60) f=1437  rim box: Box(x=974.7, y=305.3, w=103.7, h=62.2)
+# noise: pBase=0.88 pNet=0.30 pRim=0.93 burst=0.002/0.43 jit=0.030/0.038 fps=24.3/10.7 fp=0.013
+# shot tag=1 group=X three front_rim truth=MISS release=3351 arrive=4427 window_end=6910 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 6441..9371
+# full run: phantom MISS@1100("crossed outside the ring" tag=-2 seg=-) during static_fp (case single three)
+# full run: phantom MISS@4896("bounced off the rim" tag=-2 seg=-) during static_fp (case single three)
+# minimal run: phantom MISS@4896("bounced off the rim" tag=-2 seg=-) during static_fp (case single three)
+# full frames: 159, minimal frames: 4 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4497 974.7 305.3 103.7 62.2 | 1101.8 255.7 55.2 59.2 0.9   # X1
+4531 974.7 305.3 103.7 62.2 | 1084.0 282.9 53.4 53.9 0.9   # X1
+4863 974.7 305.3 103.7 62.2 | 1275.5 302.6 68.2 68.9 0.71   # X1
+4896 974.7 305.3 103.7 62.2 | 1259.2 501.6 47.6 45.9 0.45   # env-2

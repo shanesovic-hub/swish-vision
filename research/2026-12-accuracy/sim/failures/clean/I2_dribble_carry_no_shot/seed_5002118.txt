@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: reappeared under the net
+# seed: 5002118  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5002118)
+# case: twoball bank+dribble_under
+# camera: front_diag pos=(-3.37,4.32,1.12) f=1343  rim box: Box(x=839.5, y=356.2, w=116.1, h=69.6)
+# noise: pBase=0.89 pNet=0.36 pRim=0.97 burst=0.002/0.53 jit=0.030/0.038 fps=23.8/13.8 fp=0.000
+# shot tag=1 group=X bank front_rim truth=MISS release=3306 arrive=4025 window_end=6871 rimContacts=1 catch=bounce
+# event rebound:dribble_out tag=1 group=X 6356..12541
+# event dribble_under tag=2 group=B 3853..19328
+# full run: phantom MAKE@16901("reappeared under the net" tag=2 seg=dribble) during dribble_under (case twoball bank+dribble_under)
+# minimal run: phantom MAKE@16967("reappeared under the net" tag=2 seg=dribble) during dribble_under (case twoball bank+dribble_under)
+# full frames: 444, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+16468 839.5 356.2 116.1 69.6 | 912.8 343.0 80.8 79.6 0.76   # B2
+16901 839.5 356.2 116.1 69.6 | 924.4 545.4 86.1 88.1 0.63   # B2
+16967 839.5 356.2 116.1 69.6 | 929.2 686.6 91.2 92.7 0.72   # B2

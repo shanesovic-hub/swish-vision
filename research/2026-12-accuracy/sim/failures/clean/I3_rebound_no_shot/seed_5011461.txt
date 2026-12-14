@@ -1,0 +1,16 @@
+# invariant: I3_rebound_no_shot   why: in front of the rim
+# seed: 5011461  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5011461)
+# case: twoball bank+loose_bounce
+# camera: low pos=(-3.42,5.28,0.58) f=1482  rim box: Box(x=868.2, y=286.4, w=108.5, h=65.1)
+# noise: pBase=0.90 pNet=0.46 pRim=0.93 burst=0.014/0.65 jit=0.018/0.023 fps=25.7/11.1 fp=0.000
+# shot tag=1 group=X bank bank_in truth=MAKE release=2689 arrive=3399 window_end=6581 rimContacts=12 catch=late
+# event rebound:carry_out tag=1 group=X 7579..13274
+# event loose_bounce tag=2 group=B 3292..11192
+# full run: phantom MISS@4382("in front of the rim" tag=2 seg=loose) during loose_bounce (case twoball bank+loose_bounce)
+# minimal run: phantom MISS@4415("in front of the rim" tag=2 seg=loose) during loose_bounce (case twoball bank+loose_bounce)
+# full frames: 211, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3880 868.2 286.4 108.5 65.1 | 937.5 286.5 52.7 56.3 0.87   # X1
+3914 868.2 286.4 108.5 65.1 | 933.8 284.4 53.6 53.5 0.95   # X1
+4349 868.2 286.4 108.5 65.1 | 904.9 344.7 42.9 30.0 0.6   # X1
+4415 868.2 286.4 108.5 65.1 | 896.1 652.8 77.4 48.5 0.77   # B2

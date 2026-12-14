@@ -1,0 +1,22 @@
+# invariant: I4_net_alone_no_shot   why: reappeared under the net
+# seed: 20739  (reproduce: ./run.sh repro 20739)
+# case: stale shots3>floater gap=2399
+# camera: front_diag pos=(6.19,3.65,1.32) f=1454  rim box: Box(x=1161.8, y=353.1, w=98.4, h=59.0)
+# noise: HARD pBase=0.85 pNet=0.20 pRim=0.72 burst=0.024/0.37 jit=0.029/0.052 fps=12.4/10.2 fp=0.017
+# shot tag=1 group=E jump swish truth=MAKE release=4606 arrive=5613 window_end=7936 rimContacts=0 catch=bounce
+# shot tag=2 group=E three front_rim truth=MISS release=12117 arrive=13189 window_end=16010 rimContacts=1 catch=bounce
+# shot tag=3 group=E three back_rim truth=MISS release=19202 arrive=20124 window_end=22875 rimContacts=1 catch=bounce
+# shot tag=4 group=X floater swish truth=MAKE release=28481 arrive=29070 window_end=31525 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=E 7356..9171
+# event rebound:pass_out tag=2 group=E 15617..16782
+# event rebound:pass_out tag=3 group=E 22412..24362
+# event rebound:carry_out tag=4 group=X 30906..37716
+# fake net_swing tag=5 29576..31721
+# full run: phantom MAKE@29980("reappeared under the net" tag=5 seg=-) during net_swing (case stale shots3>floater gap=2399)
+# minimal run: phantom MAKE@29980("reappeared under the net" tag=5 seg=-) during net_swing (case stale shots3>floater gap=2399)
+# full frames: 444, minimal frames: 4 (shrunk in 7 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+29212 1161.8 353.1 98.4 59.0 | 1250.5 252.0 51.8 57.0 0.92   # X4
+29313 1161.8 353.1 98.4 59.0 | 1228.0 325.1 51.1 55.8 0.68   # X4
+29779 1161.8 353.1 98.4 59.0 | 1243.2 403.5 35.2 24.9 0.25   # X5
+29980 1161.8 353.1 98.4 59.0 | 1217.0 412.2 30.4 23.2 0.46   # X5

@@ -1,0 +1,16 @@
+# invariant: Ix_false_detection_phantom   why: came out the side of the net
+# seed: 5118  (reproduce: ./run.sh repro 5118)
+# case: stale lift_walk>jump gap=1309
+# camera: front_diag pos=(-3.22,3.98,1.77) f=1486  rim box: Box(x=1243.3, y=280.4, w=147.7, h=88.6)
+# noise: pBase=0.95 pNet=0.21 pRim=0.89 burst=0.009/0.38 jit=0.048/0.058 fps=21.1/11.8 fp=0.000
+# shot tag=2 group=X jump rim_in truth=MAKE release=12851 arrive=13891 window_end=16251 rimContacts=1 catch=late
+# event lift_walk tag=1 group=E 2307..10402
+# event rebound:pass_out tag=2 group=X 17231..20666
+# full run: phantom MAKE@14234("came out the side of the net" tag=-2 seg=-) during static_fp (case stale lift_walk>jump gap=1309)
+# minimal run: phantom MAKE@14833("came out the side of the net" tag=-2 seg=-) during static_fp (case stale lift_walk>jump gap=1309)
+# full frames: 305, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+14001 1243.3 280.4 147.7 88.6 | 1318.8 195.4 72.0 82.4 0.86   # X2
+14067 1243.3 280.4 147.7 88.6 | 1290.1 309.8 74.6 74.2 0.69   # X2
+14666 1243.3 280.4 147.7 88.6 | 1202.8 460.7 53.5 53.8 0.47   # env-2
+14833 1243.3 280.4 147.7 88.6 | 1203.3 458.7 56.6 58.0 0.41   # env-2

@@ -1,0 +1,15 @@
+# invariant: I2_dribble_carry_no_shot   why: came out under the net
+# seed: 5001905  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5001905)
+# case: twoball layup+hold_high
+# camera: low pos=(3.12,3.80,0.48) f=1428  rim box: Box(x=1212.3, y=233.1, w=132.0, h=79.2)
+# noise: pBase=0.87 pNet=0.38 pRim=0.84 burst=0.004/0.49 jit=0.023/0.051 fps=24.1/14.1 fp=0.000
+# shot tag=1 group=X layup rim_in truth=MAKE release=3646 arrive=3647 window_end=6485 rimContacts=1 catch=floor
+# event rebound:dribble_out tag=1 group=X 10681..15276
+# event hold_high tag=2 group=B 2022..7682
+# full run: phantom MAKE@4461("came out under the net" tag=2 seg=hold_high) during hold_high (case twoball layup+hold_high)
+# minimal run: phantom MAKE@4461("came out under the net" tag=2 seg=hold_high) during hold_high (case twoball layup+hold_high)
+# full frames: 289, minimal frames: 3 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4294 1212.3 233.1 132.0 79.2 | 1273.1 231.2 72.1 60.6 0.84   # X1
+4394 1212.3 233.1 132.0 79.2 | 1268.0 300.7 53.1 38.1 0.7   # X1
+4461 1212.3 233.1 132.0 79.2 | 1264.1 454.4 71.1 63.2 0.72   # B2

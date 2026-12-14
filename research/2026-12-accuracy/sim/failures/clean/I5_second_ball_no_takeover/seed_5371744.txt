@@ -1,0 +1,17 @@
+# invariant: I5_second_ball_no_takeover   why: one sighting under the net
+# seed: 5371744  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5371744)
+# case: twoball jump+pass
+# camera: low pos=(0.47,4.96,0.46) f=1345  rim box: Box(x=922.7, y=346.2, w=121.5, h=72.9)
+# noise: pBase=0.86 pNet=0.41 pRim=0.88 burst=0.008/0.65 jit=0.022/0.043 fps=10.1/10.1 fp=0.000
+# shot tag=1 group=X jump rim_in truth=MAKE release=2550 arrive=3596 window_end=6238 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=X 5595..9595
+# event toss tag=2 group=B 1795..5510
+# full run: X jump/rim_in truth=MAKE: alone=[MAKE@4596("one sighting under the net" tag=1 seg=loose)] with-other=[] (jump+pass)
+# minimal run: X jump/rim_in truth=MAKE: alone=[MAKE@4596("one sighting under the net" tag=1 seg=loose)] with-other=[] (jump+pass)
+# full frames: 150, minimal frames: 5 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+3495 922.7 346.2 121.5 72.9 | 1067.0 534.4 137.2 125.6 0.95   # B2
+3628 922.7 346.2 121.5 72.9 | 932.8 168.7 62.9 67.4 0.69   # X1
+3728 922.7 346.2 121.5 72.9 | 982.7 312.6 59.0 65.3 0.84   # X1
+4029 922.7 346.2 121.5 72.9 | 947.4 432.1 48.7 30.8 0.75   # X1
+4596 922.7 346.2 121.5 72.9 |    # 

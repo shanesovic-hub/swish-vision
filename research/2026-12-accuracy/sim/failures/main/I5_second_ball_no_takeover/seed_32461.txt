@@ -1,0 +1,15 @@
+# invariant: I5_second_ball_no_takeover   why: dropped outside the net
+# seed: 32461  (reproduce: ./run.sh repro 32461)
+# case: twoball layup+hold_high
+# camera: far pos=(1.51,10.33,1.62) f=1438  rim box: Box(x=666.8, y=382.1, w=67.2, h=40.3)
+# noise: pBase=0.96 pNet=0.76 pRim=0.85 burst=0.008/0.60 jit=0.024/0.056 fps=12.8/12.2 fp=0.007
+# shot tag=1 group=X layup rim_in truth=MAKE release=3803 arrive=3804 window_end=6888 rimContacts=1 catch=bounce
+# event rebound:carry_out tag=1 group=X 6343..13828
+# event hold_high tag=2 group=B 2260..9320
+# full run: X layup/rim_in truth=MAKE: alone=[MAKE@4703("came out under the net" tag=1 seg=flight)] with-other=[MISS@4503("dropped outside the net" tag=2 seg=hold_high)] (layup+hold_high)
+# minimal run: X layup/rim_in truth=MAKE: alone=[] with-other=[MISS@4570("dropped outside the net" tag=2 seg=hold_high)] (layup+hold_high)
+# full frames: 217, minimal frames: 3 (shrunk in 5 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4403 666.8 382.1 67.2 40.3 | 706.7 387.2 31.6 21.0 0.62   # X1
+4437 666.8 382.1 67.2 40.3 | 703.3 394.8 24.9 15.7 0.69   # X1
+4570 666.8 382.1 67.2 40.3 | 640.1 489.6 33.4 34.3 0.88   # B2

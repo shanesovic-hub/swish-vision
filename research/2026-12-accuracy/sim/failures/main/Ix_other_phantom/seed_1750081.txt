@@ -1,0 +1,15 @@
+# invariant: Ix_other_phantom   why: dropped outside the net
+# seed: 1750081  (reproduce: ./run.sh repro 1750081)
+# case: twoball layup_glass+rest
+# camera: front_diag pos=(3.65,3.75,1.74) f=1385  rim box: Box(x=1055.5, y=267.1, w=134.0, h=80.4)
+# noise: pBase=0.93 pNet=0.46 pRim=0.99 burst=0.010/0.70 jit=0.026/0.052 fps=23.3/14.7 fp=0.018
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=3058 arrive=3068 window_end=6648 rimContacts=2 catch=bounce
+# event rebound:pass_out tag=1 group=X 5933..9863
+# event rest tag=2 group=B 500..10915
+# full run: phantom MISS@4312("dropped outside the net" tag=2 seg=rest) during rest (case twoball layup_glass+rest)
+# minimal run: phantom MISS@4544("dropped outside the net" tag=2 seg=rest) during rest (case twoball layup_glass+rest)
+# full frames: 239, minimal frames: 3 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+4110 1055.5 267.1 134.0 80.4 | 1125.2 273.1 58.8 65.0 0.84   # X1
+4211 1055.5 267.1 134.0 80.4 | 1130.5 297.4 50.0 36.9 0.77   # X1
+4544 1055.5 267.1 134.0 80.4 | 977.3 791.2 24.7 24.9 0.89   # B2

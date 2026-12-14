@@ -1,0 +1,13 @@
+# invariant: I3_rebound_no_shot   why: in front of the rim
+# seed: 2028  (reproduce: ./run.sh repro 2028)
+# case: single layup_glass
+# camera: side pos=(6.17,0.68,1.65) f=1458  rim box: Box(x=1095.3, y=285.1, w=118.7, h=71.2)
+# noise: HARD pBase=0.86 pNet=0.17 pRim=0.89 burst=0.035/0.35 jit=0.042/0.033 fps=15.8/11.6 fp=0.016
+# shot tag=1 group=X layup_glass bank_in truth=MAKE release=3290 arrive=3393 window_end=6833 rimContacts=2 catch=bounce
+# event rebound:hold_near_rim tag=1 group=X 6115..15525
+# full run: phantom MISS@7934("in front of the rim" tag=1 seg=retrieve) during rebound:hold_near_rim (case single layup_glass)
+# minimal run: phantom MISS@7934("in front of the rim" tag=1 seg=retrieve) during rebound:hold_near_rim (case single layup_glass)
+# full frames: 243, minimal frames: 2 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7867 1095.3 285.1 118.7 71.2 | 1135.9 260.7 75.9 61.8 0.31   # env-1
+7934 1095.3 285.1 118.7 71.2 | 1321.7 568.5 55.3 59.0 0.87   # X1

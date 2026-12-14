@@ -1,0 +1,14 @@
+# invariant: I2_dribble_carry_no_shot   why: vanished over the opening
+# seed: 5218744  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5218744)
+# case: nonshot lift_walk
+# camera: close pos=(-3.29,3.41,1.36) f=1452  rim box: Box(x=1062.4, y=403.4, w=134.7, h=80.8)
+# noise: pBase=0.92 pNet=0.48 pRim=0.98 burst=0.006/0.31 jit=0.022/0.057 fps=28.4/15.8 fp=0.000
+# event lift_walk tag=1 group=E 2936..10901
+# full run: phantom MAKE@8991("vanished over the opening" tag=1 seg=carry) during lift_walk (case nonshot lift_walk)
+# minimal run: phantom MAKE@8991("vanished over the opening" tag=1 seg=carry) during lift_walk (case nonshot lift_walk)
+# full frames: 229, minimal frames: 4 (shrunk in 0 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7191 1062.4 403.4 134.7 80.8 | 1201.7 374.9 111.3 108.3 0.82   # E1
+8303 1062.4 403.4 134.7 80.8 | 1227.0 380.7 285.0 279.7 0.87   # E1
+8337 1062.4 403.4 134.7 80.8 | 1183.7 435.1 274.1 270.0 0.9   # E1
+8991 1062.4 403.4 134.7 80.8 |    # 

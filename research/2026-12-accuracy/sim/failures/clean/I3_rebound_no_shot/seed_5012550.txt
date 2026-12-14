@@ -1,0 +1,15 @@
+# invariant: I3_rebound_no_shot   why: in front of the rim
+# seed: 5012550  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5012550)
+# case: single ft
+# camera: far pos=(1.79,12.33,1.10) f=1338  rim box: Box(x=663.4, y=368.6, w=52.3, h=31.4)
+# noise: pBase=0.95 pNet=0.24 pRim=0.86 burst=0.008/0.49 jit=0.016/0.053 fps=29.5/15.4 fp=0.000
+# shot tag=1 group=X ft swish truth=MAKE release=3608 arrive=4682 window_end=7229 rimContacts=0 catch=bounce
+# event rebound:pass_out tag=1 group=X 6588..10788
+# full run: phantom MISS@8701("in front of the rim" tag=1 seg=pass) during rebound:pass_out (case single ft)
+# minimal run: phantom MISS@8701("in front of the rim" tag=1 seg=pass) during rebound:pass_out (case single ft)
+# full frames: 277, minimal frames: 4 (shrunk in 1 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+7701 663.4 368.6 52.3 31.4 | 678.5 375.8 31.6 33.6 0.89   # X1
+7742 663.4 368.6 52.3 31.4 | 679.2 351.8 35.7 34.4 0.82   # X1
+8660 663.4 368.6 52.3 31.4 | 682.2 370.6 70.3 72.0 0.86   # X1
+8701 663.4 368.6 52.3 31.4 | 684.4 431.1 68.6 82.6 0.78   # X1

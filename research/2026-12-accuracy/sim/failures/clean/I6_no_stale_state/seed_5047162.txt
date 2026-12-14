@@ -1,0 +1,19 @@
+# invariant: I6_no_stale_state   why: reappeared under the net
+# seed: 5047162  (reproduce: JOPTS=-Dclean=true ./run.sh repro 5047162)
+# case: stale shot_quick>jump gap=599
+# camera: front pos=(-0.12,8.92,1.71) f=1329  rim box: Box(x=958.0, y=203.0, w=74.8, h=44.9)
+# noise: pBase=0.95 pNet=0.47 pRim=0.96 burst=0.004/0.53 jit=0.019/0.035 fps=15.5/12.1 fp=0.000
+# shot tag=1 group=E layup swish truth=MAKE release=3458 arrive=3495 window_end=6539 rimContacts=0 catch=floor
+# shot tag=2 group=X jump rim_in truth=MAKE release=14862 arrive=15900 window_end=18326 rimContacts=1 catch=bounce
+# event rebound:pass_out tag=1 group=E 11038..13208
+# event rebound:dribble_out tag=2 group=X 17792..24357
+# full run: X jump/rim_in truth=MAKE: alone=[MAKE@16226("reappeared under the net" tag=2 seg=flight)] with-other=[] (shot_quick>jump gap=599)
+# minimal run: X jump/rim_in truth=MAKE: alone=[MAKE@16226("reappeared under the net" tag=2 seg=flight)] with-other=[] (shot_quick>jump gap=599)
+# full frames: 355, minimal frames: 6 (shrunk in 2 ms)
+# format: t_ms rimX rimY rimW rimH | cx cy w h score; ...   [tags of each detection: group of the source]
+12598 958.0 203.0 74.8 44.9 | 927.6 262.3 57.8 62.6 0.72   # E1
+12665 958.0 203.0 74.8 44.9 | 907.9 222.7 60.1 63.8 0.81   # E1
+12732 958.0 203.0 74.8 44.9 | 880.1 188.2 75.0 78.0 0.83   # E1
+15831 958.0 203.0 74.8 44.9 | 942.3 31.6 42.2 17.2 0.68   # X2
+16159 958.0 203.0 74.8 44.9 | 1002.7 263.8 30.4 16.4 0.66   # X2
+16226 958.0 203.0 74.8 44.9 | 1004.0 282.1 25.1 36.2 0.85   # X2
