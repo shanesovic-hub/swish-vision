@@ -200,7 +200,72 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         return count >= 3
     }
 
+    // Continuous ballistic motion down one side, even without apparent
+    // width growth, suggests the ball never met the mesh.
+    private fun sideArc(t: Long, rim: Box): Boolean {
+        val a = lastAbove ?: return false
+        val b = trail.lastOrNull() ?: return false
+        val u = rim.w
+        val ring = rim.y + cfg.ringLineFrac * rim.h
+        val side = if (b.x > rim.cx) 1 else -1
+        val dt = (b.t - a.t) / 1000f
+        if (b.t != t || dt !in 0.10f..0.40f || b.y - ring !in (0.6f * u)..(1.5f * u)) return false
+        if ((a.x - rim.cx) * side <= 0.01f * u || abs(b.x - rim.cx) < 0.20f * u) return false
+        // Observe the full mesh length or see a slow edge roll-off near
+        // the rim itself. An early central exit still has time to slow down.
+        if (b.y - ring < 1.0f * u && ring - a.y > 0.05f * u) return false
+        var prev = a
+        var n = 0
+        for (p in trail) if (p.t > a.t) {
+            if (p.t - prev.t > cfg.vanishMs || p.y <= prev.y || (p.x - rim.cx) * side < 0.08f * u) return false
+            val s = (p.t - a.t) / 1000f
+            val px = a.x + (b.x - a.x) * s / dt
+            val py = a.y + (b.y - a.y) * s / dt - 10.7f * u * s * (dt - s)
+            if (abs(p.x - px) > 0.06f * u || abs(p.y - py) > 0.06f * u) return false
+            prev = p
+            n++
+        }
+        return n >= 3
+    }
+
+    // A physically implausible jump can falsely manufacture a crossing.
+    // Only veto on evidence *before* the jump of a deflection or wide miss.
+    private fun jumpAfterDeflection(t: Long, rim: Box): Boolean {
+        val a = lastAbove ?: return false
+        val b = trail.lastOrNull() ?: return false
+        val u = rim.w
+        if (b.t != t || t - a.t !in 1..150 || abs(b.x - rim.cx) < 0.6f * u) return false
+        if (b.y - a.y < 20f * u * (t - a.t) / 1000f) return false
+        val dx = abs(a.x - rim.cx) / u
+        if (dx >= 0.5f) return true
+        val p = trail.lastOrNull { it.t < a.t } ?: return dx >= 0.35f
+        if (a.t - p.t !in 1..150) return dx >= 0.35f
+        if (dx >= 0.35f && abs(a.x - rim.cx) >= abs(p.x - rim.cx) - 0.03f * u) return true
+        return dx > 0.25f && (a.x - p.x) * (a.x - rim.cx) > 0f &&
+            (a.y <= p.y || abs(p.x - a.x) > 0.1f * u)
+    }
+
+    // Perspective cue. Two consecutive below-net detections need to
+    // agree, and both must be large relative to an intact approach.
+    private fun nearExit(t: Long, rim: Box): Boolean {
+        val a = lastAbove ?: return false
+        val b = trail.lastOrNull() ?: return false
+        if (b.t != t || trail.size < 3 || a.w < 0.45f * rim.w) return false
+        val p = trail[trail.size - 2]
+        // A near-camera ball coming off the back of the rim can also be a make.
+        // Only reject a large, fast, free-falling exit, not a slow exit.
+        val cutoff = max(0.60f * rim.w, 1.15f * a.w)
+        if (b.y - p.y < 8f * rim.w * (b.t - p.t) / 1000f) return false
+        return p.y > rim.bottom && b.y > p.y && p.t > a.t && b.t - p.t in 1..150 &&
+            min(p.w, b.w) > cutoff
+    }
+
+
     private fun made(t: Long, w: Float, rim: Box, why: String): Result {
+        if (sideArc(t, rim)) return fire(t, Result.MISS, "free fall along the side of the net")
+        if (jumpAfterDeflection(t, rim)) return fire(t, Result.MISS, "abrupt drop after deflection")
+        if (nearExit(t, rim)) return fire(t, Result.MISS, "large, fast exit in front of the rim")
+
         if (freeFallPastNet(t, rim)) return fire(t, Result.MISS, "expanded in free fall beside the net")
         makeWidths.addLast(w / rim.w)
         while (makeWidths.size > 15) makeWidths.removeFirst()
@@ -250,6 +315,10 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
     private val spots = ArrayList<Spot>()
 
     fun reset() {
+        deferred = null
+        viewAnchor = null
+        lastFrame = Long.MIN_VALUE
+        lastCompetingBall = Long.MIN_VALUE / 2
         phase = Phase.IDLE
         trail.clear()
         lastBall = null
@@ -262,6 +331,7 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         confirming = false
         armedAt = 0L; pendingAt = 0L; cooldownUntil = 0L
         lastSeenAt = Long.MIN_VALUE / 2
+        lastWhy = ""
     }
 
     private fun spotRadius(d: Detection, rim: Box?) = 0.35f * (rim?.w ?: (d.w * 2f))
@@ -292,11 +362,106 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         }
     }
 
-    /** Feed one analysed frame. Returns a call when a shot is decided. */
+    // A far-away return might be a second ball. Retain both hypotheses only until
+    // the first new usable observation or a short timeout. Memory is O(1).
+    private data class Deferred(val time: Long, val box: Box, val point: Detection)
+    private var deferred: Deferred? = null
+
+    // The early re-arm shortcut assumes a single moving ball. A crossing
+    // pass can otherwise produce a second descent during cooldown.
+    private var lastCompetingBall = Long.MIN_VALUE / 2
+    private var viewAnchor: Box? = null
+    private var lastFrame = Long.MIN_VALUE
+
+    /** Feed one analysed frame. Never carry calibration across views or camera epochs. */
     fun update(t: Long, detections: List<Detection>, rim: Box?): Result? {
+        // Lost calibration invalidates all coordinates and any pending exit.
+        if (rim == null || rim.w <= 0f || rim.h <= 0f) {
+            reset()
+            return null
+        }
+        if (lastFrame != Long.MIN_VALUE && (t < lastFrame || t - lastFrame > cfg.armedTimeoutMs)) reset()
+        val anchor = viewAnchor
+        if (anchor != null && (abs(rim.cx - anchor.cx) > 0.85f * anchor.w ||
+                abs(rim.cy - anchor.cy) > 0.85f * anchor.w || abs(rim.w - anchor.w) > 0.20f * anchor.w)) {
+            // The camera loop resets on keeper jumps. Gradual FOLLOW updates can
+            // move the hoop without that signal, invalidating apparent sizes.
+            makeWidths.clear()
+            spots.clear()
+            viewAnchor = null
+        }
+        if (viewAnchor == null) viewAnchor = rim
+        lastFrame = t
+        if (detections.size > 1) lastCompetingBall = t
+        val jump = deferred
+        if (jump != null) {
+            val prev = trail.lastOrNull()
+            if (prev == null || t <= jump.time || t - jump.time >= cfg.cooldownMs) {
+                deferred = null
+            } else {
+                val elapsed = t - jump.time
+                if (elapsed < 130 && detections.isEmpty()) return null
+                deferred = null
+                val u = rim.w
+                val resumed = elapsed <= 160 && detections.any { d ->
+                    val radius = u * (0.2f + 11f * (t - prev.t) / 1000f)
+                    abs(d.cx - prev.x) < radius && abs(d.cy - prev.y) < radius &&
+                        abs(d.cy - prev.y) < abs(d.cy - jump.point.cy) &&
+                        d.w > 0.2f * u && !isStatic(d, rim)
+                }
+                if (!resumed) {
+                    val call = advance(jump.time, jump.point, jump.box)
+                    if (call != null) {
+                        // Preserve cooldown tracking when a call is emitted one frame late.
+                        observeSpots(t, detections, rim)
+                        advance(t, pick(t, detections.filterNot { isStatic(it, rim) }, rim), rim)
+                        return call
+                    }
+                }
+            }
+        }
         observeSpots(t, detections, rim)
         val moving = detections.filterNot { isStatic(it, rim) }
-        val ball = pick(t, moving, rim)
+        var ball = pick(t, moving, rim)
+        // After a call, a new point far above the ring has time for a second
+        // observation. Do not delay short lead-ins already near the ring.
+        if (ball != null && cooldownUntil>0 && t-cooldownUntil in 0L..800L &&
+            (phase == Phase.IDLE || phase == Phase.COOLDOWN) &&
+            ball.cy < rim.y - cfg.armAbove * rim.w &&
+            (ball.cy < rim.y - 0.35f*rim.w || abs(ball.cx-rim.cx)>1.1f*rim.w)) {
+            val p=trail.lastOrNull()
+            if (p==null || t-p.t !in 1L..150L || abs(p.x-ball.cx)>1.2f*rim.w ||
+                abs(p.y-ball.cy)>1.2f*rim.w) {
+                lastBall=ball
+                trail.clear()
+                trail.add(TrackPoint(t,ball.cx,ball.cy,ball.w))
+                lastSeenAt=t
+                phase=Phase.IDLE
+                return null
+            }
+        }
+        if (ball != null && (phase == Phase.ARMED || phase == Phase.PENDING_MAKE)) {
+            val p = trail.lastOrNull()
+            if (p != null && t - p.t in 1L..150L && abs(p.x - rim.cx) < rim.w &&
+                abs(ball.cx - p.x) > 1.5f * rim.w && ball.w < 0.2f * rim.w && p.w > 0.35f * rim.w) {
+                ball = null
+            }
+        }
+        if (ball != null && (phase == Phase.ARMED || phase == Phase.PENDING_MAKE)) {
+            val p = trail.lastOrNull()
+            val u = rim.w
+            if (p != null && t - p.t in 1L..120L && abs(p.x - rim.cx) < 0.9f * u &&
+                abs(p.y - rim.y) < 1.1f * u && ball.cy > rim.bottom + u &&
+                ball.cy - p.y > (0.25f + 23f * (t - p.t) / 1000f) * u) {
+                deferred = Deferred(t, rim, ball)
+                lastBall = null
+                return null
+            }
+        }
+        return advance(t, ball, rim)
+    }
+
+    private fun advance(t: Long, ball: Detection?, rim: Box): Result? {
         lastBall = ball
         if (ball != null) {
             val prev = trail.lastOrNull()
@@ -309,12 +474,26 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         }
         while (trail.isNotEmpty() && t - trail.first().t > cfg.trailMs) trail.removeFirst()
 
-        if (rim == null) {
-            phase = Phase.IDLE
-            return null
-        }
         if (phase == Phase.COOLDOWN) {
-            if (t < cooldownUntil) return null
+            // Near the end of cooldown, permit an early re-arm only on a
+            // coherent new descent beginning well above the ring.
+            if (t < cooldownUntil) {
+                if (t - lastCompetingBall <= 2 * cfg.cooldownMs ||
+                    cooldownUntil - t > 500 || ball == null || trail.size < 4) return null
+                val first=trail[trail.size-4]
+                val a=trail[trail.size-3]
+                val b=trail[trail.size-2]
+                val ring=rim.y+cfg.ringLineFrac*rim.h
+                val u=rim.w
+                if (a.t-first.t !in 20..110 || first.y > ring-1.1f*u ||
+                    first.y >= a.y || abs(first.x-a.x)>0.55f*u || abs(first.x+b.x-2*a.x)>0.20f*u ||
+                    abs(first.y+b.y-2*a.y)>0.25f*u || first.w/u !in 0.32f..0.65f ||
+                    b.t-a.t !in 20..110 || t-b.t !in 20..110 || ball.cy>=ring ||
+                    a.y>ring-0.6f*u || a.y>=b.y || b.y>=ball.cy ||
+                    abs(a.x-b.x)>0.6f*u || abs(b.x-ball.cx)>0.6f*u ||
+                    abs(a.x+ball.cx-2*b.x)>0.2f*u || abs(a.y+ball.cy-2*b.y)>0.25f*u ||
+                    (ball.cy-a.y)*1000f < 3f*u*(t-a.t) || minOf(a.w,b.w,ball.w)<0.3f*u) return null
+            }
             phase = Phase.IDLE
         }
         return if (ball == null) onLost(t, rim) else onSeen(t, ball, rim)
@@ -379,6 +558,13 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
                     val c = candidate
                     val same = c != null && p0 === c && abs(x - c.x) < 1.5f * u
                     if (same && y - c!!.y >= cfg.fallMin * u) {
+                        if (approachW.size >= 5 && t-c.t in 151L..230L && abs(c.x-rim.cx)<0.35f*u &&
+                            abs(x-rim.cx)<0.35f*u && abs(x-c.x)<0.2f*u &&
+                            c.y in ringY..(rim.bottom+0.25f*u) && abs(a.x-rim.cx)<0.5f*u && (a.x-rim.cx)*(x-rim.cx)<0f && t-a.t <= 500L &&
+                            y > rim.bottom && c.w/u in 0.30f..0.70f && ball.w/u in 0.3f..0.7f) {
+                            val speed = 1000f * (y-c.y) / (t-c.t) / u
+                            if (speed in 2.0f..7.0f) maxFall = max(maxFall, speed*u/max(c.w, ball.w))
+                        }
                         reacquiring = false
                         candidate = null
                         return decide(t, a, x, y, rim, reacquired = true, exitX = c.x) // connect last-seen-above to here
@@ -497,6 +683,15 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
         if (b.y - a.y < 0.05f * u || c.y - b.y < 0.05f * u) return false
         if (abs(b.x - a.x) > 0.3f * u || abs(c.x - b.x) > 0.3f * u) return false
         val speed = (c.y - a.y) * 1000f / (u * (c.t - a.t))
+        // Weak vertical motion confined to the net can be a moving mesh false positive.
+        // Preserve slow exits when this same recent trail also approached from outside.
+        if (speed < 3.5f || c.y - a.y < .40f * u) {
+            val approach = trail.any {
+                it.t >= cooldownUntil && a.t - it.t in 1..450 && it.y < ring + 0.5f * u &&
+                    (it.y < ring || abs(it.x - rim.cx) > 0.40f * u)
+            }
+            if (!approach) return false
+        }
         return speed in 2f..7f && recentW() / u in 0.25f..0.65f
     }
 
@@ -571,6 +766,17 @@ class ShotTracker(val cfg: TrackerConfig = TrackerConfig()) {
                     val descending = prev != null && last.y > prev.y
                     val overOpening = last.x > rim.x && last.x < rim.right &&
                         last.y > rim.y - 0.5f * u && last.y < rim.bottom
+                    if (descending && overOpening && shotLike() && gap > cfg.openingLostMs) {
+                        val distance = (rim.y + cfg.ringLineFrac * rim.h - last.y) / u
+                        val dt = (last.t - prev.t) / 1000f
+                        if (distance in 0.08f..0.65f && dt in .03f..0.15f) {
+                            val vx = (last.x - prev.x) / (u * dt)
+                            val vy = (last.y - prev.y) / (u * dt) + 10.7f * dt
+                            val time = (kotlin.math.sqrt(vy*vy + 42.8f * distance) - vy) / 21.4f
+                            val x = (last.x - rim.cx) / u + vx * time
+                            if (abs(x) > .46f && abs(vx) < 9f) return fire(t, Result.MISS, "projected wide after loss")
+                        }
+                    }
                     // Vanished right over the opening while falling: it went into the net.
                     if (descending && overOpening && shotLike() && gap > cfg.openingLostMs) return fire(t, Result.MAKE, "vanished over the opening")
                     // Lost beside the rim at rim height (bounced off the side, out of view): a miss.
