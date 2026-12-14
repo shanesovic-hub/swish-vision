@@ -2,6 +2,9 @@ package com.houseofswish.swishvision
 
 import android.Manifest
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
+import android.os.Debug
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Matrix
@@ -51,6 +54,7 @@ import com.houseofswish.swishvision.core.Box
 import com.houseofswish.swishvision.core.Detection
 import com.houseofswish.swishvision.core.RimKeeper
 import com.houseofswish.swishvision.core.Method
+import com.houseofswish.swishvision.core.NetShadow
 import com.houseofswish.swishvision.core.Phase
 import com.houseofswish.swishvision.core.Result
 import com.houseofswish.swishvision.core.Roi
@@ -150,6 +154,32 @@ class TrackerActivity : AppCompatActivity() {
     private var buzzerId = 0
     private var latestFps = 0f
     private var fpsSum = 0f
+
+    // Data collection only (analysis thread). None of this changes a call.
+    private val netShadow = NetShadow()          // net-movement measurements after calls / possible shots
+    private var epPhase = Phase.IDLE              // tracker phase last frame, for spotting shots it gave up on
+    private var episodeStart = -1L
+    private var episodeCalled = false
+    private var lastAtRimT = Long.MIN_VALUE / 2   // last time the tracked ball was right at the rim
+    private var lastCallT = Long.MIN_VALUE / 2
+    // Performance log (perf.jsonl), one line per ~10 s of camera time
+    private var pfStart = -1L
+    private var pfCallbacks = 0
+    private var pfSkipped = 0
+    private var pfProcessed = 0
+    private var pfDetectNs = 0L
+    private var pfAnalysisNs = 0L
+    private var pfRecordNs = 0L
+    private var pfNetNs = 0L
+    private var pfLastT = -1L
+    private var pfMaxGap = 0L
+    private val pfDetectHist = IntArray(501)
+    private val pfAnalysisHist = IntArray(501)
+    @Volatile private var batteryPct = -1
+    @Volatile private var batteryTempC = Float.NaN
+    @Volatile private var charging = false
+    @Volatile private var thermalStatus = -1
+    private var batteryReadAt = 0L
     private var fpsCount = 0
     private var cameraFps = "30"
     private var cameraProvider: ProcessCameraProvider? = null
@@ -538,6 +568,8 @@ class TrackerActivity : AppCompatActivity() {
     }
 
     private fun analyze(proxy: ImageProxy) {
+        val aStart = SystemClock.elapsedRealtimeNanos()
+        pfCallbacks++
         val det = detector
         frameNo++
         val tMs = proxy.imageInfo.timestamp / 1_000_000L
@@ -551,6 +583,7 @@ class TrackerActivity : AppCompatActivity() {
         }
         if (det == null || frameNo % every != 0L) {
             proxy.close()
+            pfSkipped++
             return
         }
         val rotation = proxy.imageInfo.rotationDegrees
@@ -583,12 +616,16 @@ class TrackerActivity : AppCompatActivity() {
         // picture now and then: after the phone is moved the hoop can be outside the crop.
         val look = keeper.wantLook(tMs, quiet = tracker.phase == Phase.IDLE && tMs - lastNearRimAt > 800)
         val roi = if (r != null && !look) Roi.aroundRim(r, w, h, BallDetector.INPUT) else Roi.full(w, h, BallDetector.INPUT)
+        val dStart = SystemClock.elapsedRealtimeNanos()
         val found = try {
             det.detect(frame, roi)
         } catch (t: Throwable) {
             Log.e(TAG, "detect failed", t)
             Found(emptyList(), emptyList())
         }
+        val dNs = SystemClock.elapsedRealtimeNanos() - dStart
+        pfDetectNs += dNs
+        pfDetectHist[(dNs / 1_000_000L).toInt().coerceIn(0, 500)]++
         val balls = found.balls
         if (balls.isNotEmpty()) ballFrames++
         if (r != null && balls.any { abs(it.cx - r.cx) < 3f * r.w && it.cy < r.bottom + r.w }) lastNearRimAt = tMs
@@ -626,6 +663,7 @@ class TrackerActivity : AppCompatActivity() {
             val start = if (tMs - shotStartT in 0..6000) shotStartT else tMs - 1500
             runCatching { spotFinder.spotAt(start, r, ballPath.toList()) }.getOrNull()
         } else null
+        val recStart = SystemClock.elapsedRealtimeNanos()
         recorder?.let { rec ->
             runCatching {
                 rec.onFrame(tMs, frame, roi, r, balls, found.hoops, tracker.lastBall, tracker.phase, call, shotTypeKey, det.modelInput,
@@ -636,6 +674,8 @@ class TrackerActivity : AppCompatActivity() {
             }.onFailure { Log.w(TAG, "review recorder", it) }
         }
         if (spot != null) recorder?.note("spot", "${spot.type.key} %.1f ft".format(java.util.Locale.US, spot.feet))
+        pfRecordNs += SystemClock.elapsedRealtimeNanos() - recStart
+        collectData(tMs, frame, r, balls, phaseNow, called = raw0 != null, logged = call != null)
         findPeople(frame, tMs, r)
         if (frame !== frameBmp) frame.recycle()
 
@@ -646,6 +686,7 @@ class TrackerActivity : AppCompatActivity() {
         }
         lastFrameAt = now
 
+        perfTick(tMs, SystemClock.elapsedRealtimeNanos() - aStart)
         val snap = OverlayView.Snapshot(w, h, balls, tracker.lastBall, tracker.trail.toList(), tracker.phase, roi, if (r != null) peopleShown else emptyList())
         val fps = fpsEma
         runOnUiThread {
@@ -656,6 +697,76 @@ class TrackerActivity : AppCompatActivity() {
             if (call != null) addShot(call, Method.AUTO, spot)
             if (rNow != null) showRim(rNow, change?.kind)
         }
+    }
+
+    /**
+     * Data collection for improving the tracker (analysis thread). Never changes a call:
+     * - a "possible shot": the tracker started on a ball at the rim and gave up without a call. It gets a picture
+     *   sheet and a rim close-up in the review record, so shots the app misses can be found and judged later.
+     * - net movement after each call / possible shot, measured in shadow mode (net.jsonl).
+     */
+    private fun collectData(tMs: Long, frame: Bitmap, r: Box?, balls: List<Detection>, phaseNow: Phase, called: Boolean, logged: Boolean) {
+        val rec = recorder ?: return
+        runCatching {
+            val nb = tracker.lastBall
+            if (r != null && nb != null && abs(nb.cx - r.cx) < 1.2f * r.w && nb.cy > r.y - 1.5f * r.w && nb.cy < r.bottom + r.w) lastAtRimT = tMs
+            if (called) { episodeCalled = true; lastCallT = tMs }
+            if (logged && rec.lastCallId > 0) netShadow.mark(rec.lastCallId, "call", tMs)
+            if (epPhase == Phase.IDLE && phaseNow != Phase.IDLE) {
+                episodeStart = tMs
+                episodeCalled = called
+            } else if (epPhase != Phase.IDLE && phaseNow == Phase.IDLE) {
+                if (!episodeCalled && episodeStart >= 0) {
+                    if (lastAtRimT >= episodeStart) {
+                        val id = rec.possibleShot(lastAtRimT, frame, shotTypeKey, "tracker gave up without a call")
+                        netShadow.mark(id, "nocall", lastAtRimT)
+                    } else rec.note("armed_nocall", "ball never at the rim")
+                }
+                episodeStart = -1
+            }
+            epPhase = phaseNow
+        }.onFailure { Log.w(TAG, "possible shot", it) }
+        val n0 = SystemClock.elapsedRealtimeNanos()
+        runCatching {
+            val quietNow = r != null && phaseNow == Phase.IDLE && tMs - lastCallT > 1500 &&
+                balls.none { abs(it.cx - r.cx) < 3f * r.w && abs(it.cy - r.cy) < 3f * r.w }
+            val nearRim = phaseNow != Phase.IDLE || tMs - lastNearRimAt < 800
+            if (netShadow.wants(tMs, quietNow, nearRim)) {
+                netShadow.frame(tMs, frame.width, frame.height, r, quietNow, nearRim, frame::getPixels).forEach { rec.net(it) }
+            }
+        }.onFailure { Log.w(TAG, "net shadow", it) }
+        pfNetNs += SystemClock.elapsedRealtimeNanos() - n0
+    }
+
+    /** Performance log: every ~10 s of camera time, how fast frames are being handled, battery, heat and memory. */
+    private fun perfTick(tMs: Long, analysisNs: Long) {
+        pfProcessed++
+        pfAnalysisNs += analysisNs
+        pfAnalysisHist[(analysisNs / 1_000_000L).toInt().coerceIn(0, 500)]++
+        if (pfLastT >= 0) pfMaxGap = max(pfMaxGap, tMs - pfLastT)
+        pfLastT = tMs
+        if (pfStart < 0) pfStart = tMs
+        val span = tMs - pfStart
+        if (span < 10_000) return
+        val rec = recorder
+        if (rec != null) runCatching {
+            fun p95(h: IntArray, n: Int): Int { var c = 0; for (i in h.indices) { c += h[i]; if (c * 100 >= 95 * n) return i }; return 500 }
+            val n = max(1, pfProcessed)
+            val rt = Runtime.getRuntime()
+            val line = String.format(java.util.Locale.US,
+                "{\"t\":%d,\"sec\":%.1f,\"callbacks\":%d,\"skipped\":%d,\"processed\":%d,\"fps\":%.1f," +
+                    "\"detectMs\":%.1f,\"detectP95\":%d,\"analysisMs\":%.1f,\"analysisP95\":%d,\"recordMs\":%.2f,\"netMs\":%.3f," +
+                    "\"maxGapMs\":%d,\"battery\":%d,\"charging\":%b,\"batteryC\":%.1f,\"thermal\":%d,\"hot\":%b,\"critical\":%b," +
+                    "\"heapMB\":%.1f,\"nativeMB\":%.1f,\"backend\":\"%s\"}",
+                tMs, span / 1000f, pfCallbacks, pfSkipped, pfProcessed, pfProcessed * 1000f / span,
+                pfDetectNs / n / 1e6, p95(pfDetectHist, n), pfAnalysisNs / n / 1e6, p95(pfAnalysisHist, n),
+                pfRecordNs / n / 1e6, pfNetNs / n / 1e6, pfMaxGap, batteryPct, charging, batteryTempC, thermalStatus, hot, critical,
+                (rt.totalMemory() - rt.freeMemory()) / 1e6, Debug.getNativeHeapAllocatedSize() / 1e6, backend)
+            rec.perf(line)
+        }
+        pfStart = tMs; pfCallbacks = 0; pfSkipped = 0; pfProcessed = 0
+        pfDetectNs = 0; pfAnalysisNs = 0; pfRecordNs = 0; pfNetNs = 0; pfMaxGap = 0
+        pfDetectHist.fill(0); pfAnalysisHist.fill(0)
     }
 
     /** "Wrong call": flip the last shot, from the button, a Bluetooth remote or the volume buttons. */
@@ -965,8 +1076,23 @@ class TrackerActivity : AppCompatActivity() {
                 val st = pm?.currentThermalStatus ?: 0
                 this@TrackerActivity.hot = st >= PowerManager.THERMAL_STATUS_SEVERE
                 this@TrackerActivity.critical = st >= PowerManager.THERMAL_STATUS_CRITICAL
+                thermalStatus = st
                 st >= PowerManager.THERMAL_STATUS_SEVERE
             } else false
+            val nowMs = SystemClock.elapsedRealtime()
+            if (nowMs - batteryReadAt > 10_000) {
+                batteryReadAt = nowMs
+                runCatching {
+                    val b = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+                    if (b != null) {
+                        val level = b.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+                        val scale = b.getIntExtra(BatteryManager.EXTRA_SCALE, 100)
+                        batteryPct = if (level >= 0 && scale > 0) level * 100 / scale else -1
+                        batteryTempC = b.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE).let { if (it == Int.MIN_VALUE) Float.NaN else it / 10f }
+                        charging = b.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+                    }
+                }
+            }
             analysisExecutor.execute { ballRate = ballFrames; ballFrames = 0 }
             status.text = when {
                 err != null -> "Model error"

@@ -23,6 +23,12 @@ class CoreTest {
     }
 
     @Test
+    fun netShadow() {
+        val failures = NetShadowChecks.runAll()
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
     fun sessionDecoderAndRoi() {
         val failures = SessionAndDecoderChecks.runAll()
         assertTrue(failures.joinToString("\n"), failures.isEmpty())

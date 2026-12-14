@@ -51,6 +51,13 @@ import kotlin.math.min
  *   front of the rim, and the sheets above are too small to show it. rim.jsonl lists each strip's frame
  *   times and crop boxes. Size-capped.
  *
+ * - nocall: a "possible shot" the tracker started on (ball came up to the rim) but never called. It gets a
+ *   sheet NNN_nocall.jpg and a rim close-up like a call, so shots the app misses can be reviewed too.
+ * - timeline/NNN.jpg: one small picture of the whole scene every second (60 to a sheet), timeline.jsonl lists
+ *   each tile's time. Lets every attempt be counted, including ones the camera never saw near the rim.
+ * - net.jsonl: net-movement measurements after each call and possible shot (shadow only, never used for calls).
+ * - perf.jsonl: every 10 s, how fast the phone is keeping up, battery, heat and memory.
+ *
  * No video is kept. When the session ends everything goes to Downloads/SwishVision as two zips:
  * swishvision-review_<date>.zip (the record, sheets and rim close-ups) and swishvision-train_<date>.zip (the pictures).
  * All methods must be called on the analysis thread.
@@ -104,6 +111,16 @@ class ReviewRecorder(private val dir: File) {
         private const val RIM_QUALITY = 80
         private const val RIM_BUDGET = 80_000_000L      // ordinary calls (a 400-shot session needs ~60 MB)
         private const val RIM_FIX_BUDGET = 15_000_000L  // calls the player corrected and shots they added
+        private const val RIM_NOCALL_BUDGET = 15_000_000L // possible shots the tracker never called
+        private const val NOCALL_SHEETS_MAX = 150
+
+        // Whole-scene timeline: one small picture a second
+        private const val TIMELINE = "timeline"
+        private const val TL_EVERY_MS = 1000L
+        private const val TL_TILE_W = 192
+        private const val TL_COLS = 6
+        private const val TL_PER_SHEET = 60
+        private const val TL_BUDGET = 40_000_000L
     }
 
     private val frames = BufferedWriter(FileWriter(File(dir, "frames.jsonl")))
@@ -143,6 +160,29 @@ class ReviewRecorder(private val dir: File) {
     private var rimFixBytes = 0L
     var rimClips = 0
         private set
+    private var rimNocallBytes = 0L
+    var nocalls = 0
+        private set
+    private var nocallSheets = 0
+
+    /** The id the last automatic call was given (links net.jsonl lines to events.jsonl). */
+    val lastCallId: Int get() = lastAutoId
+
+    private val netLog = BufferedWriter(FileWriter(File(dir, "net.jsonl")))
+    private val perfLog = BufferedWriter(FileWriter(File(dir, "perf.jsonl")))
+    var netLines = 0
+        private set
+
+    private val tlDir = File(dir, TIMELINE).apply { mkdirs() }
+    private val tlLog = BufferedWriter(FileWriter(File(dir, "timeline.jsonl")))
+    private var tlSheet: Bitmap? = null
+    private var tlCanvas: Canvas? = null
+    private var tlTileH = 0
+    private val tlTimes = ArrayList<Long>()
+    private var tlLastT = Long.MIN_VALUE / 2
+    private var tlBytes = 0L
+    var timelineSheets = 0
+        private set
 
     private val filter = Paint(Paint.FILTER_BITMAP_FLAG)
     private val rimPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; color = Color.parseColor("#F5A524") }
@@ -163,6 +203,7 @@ class ReviewRecorder(private val dir: File) {
         frameCount++
         writeFrame(t, roi, rim, balls, hoops, tracked, phase, call, people)
         runCatching { keepRim(t, frame, rim) }
+        runCatching { timeline(t, frame) }
         if (busy || picWindows.isNotEmpty()) keepPicture(t, thumbSrc) else picWindows.removeAll { t >= it.until }
 
         // Thumbnails at ~15 per second (every other frame), plus always the frame of a call.
@@ -223,6 +264,34 @@ class ReviewRecorder(private val dir: File) {
         event(lastT, kind, detail, 0)
     }
 
+    /**
+     * The tracker started on something at the rim (around time [t], already in the past) and made no call:
+     * maybe a shot the app missed. Log it and keep a sheet and rim close-up of it. Returns its id.
+     */
+    fun possibleShot(t: Long, frame: Bitmap, shotType: String, detail: String): Int {
+        val id = nextId++
+        nocalls++
+        event(t, "nocall", shotType, id, detail)
+        if (nocallSheets < NOCALL_SHEETS_MAX) {
+            nocallSheets++
+            val tiles = ArrayList(ring.filter { it.t in (t - 2500)..(t + 800) })
+            runCatching { writeSheet(Capture(id, "nocall", shotType, t, t, tiles, scene(frame))) }
+        }
+        runCatching { writeRimClip(RimClip(id, "nocall", t, t, ArrayList(rimRing.filter { it.t in (t - RIM_BEFORE_MS)..(t + RIM_AFTER_MS) }))) }
+        return id
+    }
+
+    /** One net-movement measurement (JSON object) from the shadow net reader. */
+    fun net(line: String) {
+        netLog.write(line); netLog.write("\n"); netLog.flush()
+        netLines++
+    }
+
+    /** One performance line (JSON object). */
+    fun perf(line: String) {
+        perfLog.write(line); perfLog.write("\n"); perfLog.flush()
+    }
+
     private fun flagLastAuto(flag: String) {
         val id = lastAutoId
         if (id == 0) return
@@ -248,6 +317,10 @@ class ReviewRecorder(private val dir: File) {
         runCatching { frames.close() }
         runCatching { events.close() }
         runCatching { rimLog.close() }
+        runCatching { netLog.close() }
+        runCatching { perfLog.close() }
+        runCatching { tlLog.close() }
+        tlSheet?.recycle(); tlSheet = null
         dir.deleteRecursively()
     }
 
@@ -260,17 +333,25 @@ class ReviewRecorder(private val dir: File) {
         runCatching { frames.close() }
         runCatching { events.close() }
         runCatching { rimLog.close() }
+        runCatching { writeTimelineSheet() }
+        runCatching { netLog.close() }
+        runCatching { perfLog.close() }
+        runCatching { tlLog.close() }
         if (summaryJson != null) runCatching {
             val sum = org.json.JSONObject(summaryJson)
                 .put("appVersion", BuildConfigLite.versionName(context))
                 .put("trainingPictures", pictures)
                 .put("rimClips", rimClips)
+                .put("possibleShotsNotCalled", nocalls)
+                .put("netMeasurements", netLines)
+                .put("timelineSheets", timelineSheets)
             File(dir, "summary.json").writeText(sum.toString())
         }
         val stamp = SimpleDateFormat("yyyy-MM-dd_HHmm", Locale.US).format(Date())
         val name = "swishvision-review_$stamp.zip"
         val record = dir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to it.name } +
-            rimDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to "$RIM/${it.name}" }
+            rimDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to "$RIM/${it.name}" } +
+            tlDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to "$TIMELINE/${it.name}" }
         val ok = runCatching { exportZip(context, name, record) }.getOrDefault(false)
         val pics = picDir.listFiles()?.filter { it.isFile }?.sortedBy { it.name }.orEmpty().map { it to "$TRAIN/${it.name}" }
         trainSaved = pics.isNotEmpty() &&
@@ -457,6 +538,9 @@ class ReviewRecorder(private val dir: File) {
         if (fix) {
             if (rimFixBytes + size > RIM_FIX_BUDGET) return
             rimFixBytes += size
+        } else if (c.label.startsWith("nocall")) {
+            if (rimNocallBytes + size > RIM_NOCALL_BUDGET) return
+            rimNocallBytes += size
         } else {
             if (rimBytes + size > RIM_BUDGET) return
             rimBytes += size
@@ -476,6 +560,49 @@ class ReviewRecorder(private val dir: File) {
         sb.append("]}\n")
         rimLog.write(sb.toString())
         rimLog.flush()
+    }
+
+    /** Once a second: a small picture of the whole scene into the current timeline sheet. */
+    private fun timeline(t: Long, frame: Bitmap) {
+        if (t - tlLastT < TL_EVERY_MS || tlBytes > TL_BUDGET || frame.width < 8 || frame.height < 8) return
+        tlLastT = t
+        if (tlSheet == null) {
+            tlTileH = max(8, (TL_TILE_W * frame.height / frame.width.toFloat()).toInt())
+            val rows = TL_PER_SHEET / TL_COLS
+            tlSheet = Bitmap.createBitmap(TL_COLS * TL_TILE_W, 30 + rows * tlTileH, Bitmap.Config.RGB_565).also {
+                tlCanvas = Canvas(it).apply { drawColor(Color.parseColor("#0E1216")) }
+            }
+            tlTimes.clear()
+        }
+        val cv = tlCanvas ?: return
+        val i = tlTimes.size
+        val x = (i % TL_COLS) * TL_TILE_W
+        val y = 30 + (i / TL_COLS) * tlTileH
+        cv.drawBitmap(frame, null, Rect(x, y, x + TL_TILE_W, y + tlTileH), filter)
+        if (i == 0) cv.drawText("timeline ${timelineSheets + 1}   t=$t   (1 picture a second)", 8f, 21f, text)
+        val label = String.format(Locale.US, "%d:%02d", (i / 60), i % 60)
+        cv.drawRect(x.toFloat(), (y + tlTileH - 17).toFloat(), (x + 44).toFloat(), (y + tlTileH).toFloat(), textBg)
+        cv.drawText(label, (x + 3).toFloat(), (y + tlTileH - 4).toFloat(), text)
+        tlTimes += t
+        if (tlTimes.size >= TL_PER_SHEET) writeTimelineSheet()
+    }
+
+    private fun writeTimelineSheet() {
+        val sheet = tlSheet ?: return
+        if (tlTimes.isEmpty()) return
+        val n = timelineSheets + 1
+        val file = File(tlDir, String.format(Locale.US, "%03d.jpg", n))
+        val bytes = ByteArrayOutputStream(200 * 1024)
+        sheet.compress(Bitmap.CompressFormat.JPEG, 70, bytes)
+        file.writeBytes(bytes.toByteArray())
+        tlBytes += bytes.size()
+        timelineSheets = n
+        tlLog.write("{\"sheet\":$n,\"cols\":$TL_COLS,\"tile\":[$TL_TILE_W,$tlTileH],\"t\":[${tlTimes.joinToString(",")}]}\n")
+        tlLog.flush()
+        sheet.recycle()
+        tlSheet = null
+        tlCanvas = null
+        tlTimes.clear()
     }
 
     private fun savePic(p: Pic, fix: Boolean) {
