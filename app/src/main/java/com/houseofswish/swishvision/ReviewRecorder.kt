@@ -53,7 +53,7 @@ import kotlin.math.min
  *
  * - nocall: a "possible shot" the tracker started on (ball came up to the rim) but never called. It gets a
  *   sheet NNN_nocall.jpg and a rim close-up like a call, so shots the app misses can be reviewed too.
- * - timeline/NNN.jpg: one small picture of the whole scene every second (60 to a sheet), timeline.jsonl lists
+ * - timeline/NNN.jpg: two small pictures of the whole scene a second (60 to a sheet), timeline.jsonl lists
  *   each tile's time. Lets every attempt be counted, including ones the camera never saw near the rim.
  * - net.jsonl: net-movement measurements after each call and possible shot (shadow only, never used for calls).
  * - perf.jsonl: every 10 s, how fast the phone is keeping up, battery, heat and memory.
@@ -116,11 +116,11 @@ class ReviewRecorder(private val dir: File) {
 
         // Whole-scene timeline: one small picture a second
         private const val TIMELINE = "timeline"
-        private const val TL_EVERY_MS = 1000L
+        private const val TL_EVERY_MS = 500L   // 2 a second, ~4 KB each: ~30 MB an hour
         private const val TL_TILE_W = 192
         private const val TL_COLS = 6
         private const val TL_PER_SHEET = 60
-        private const val TL_BUDGET = 40_000_000L
+        private const val TL_BUDGET = 60_000_000L
     }
 
     private val frames = BufferedWriter(FileWriter(File(dir, "frames.jsonl")))
@@ -181,6 +181,7 @@ class ReviewRecorder(private val dir: File) {
     private val tlTimes = ArrayList<Long>()
     private var tlLastT = Long.MIN_VALUE / 2
     private var tlBytes = 0L
+    private var tlFirstT = Long.MIN_VALUE
     var timelineSheets = 0
         private set
 
@@ -579,9 +580,11 @@ class ReviewRecorder(private val dir: File) {
         val x = (i % TL_COLS) * TL_TILE_W
         val y = 30 + (i / TL_COLS) * tlTileH
         cv.drawBitmap(frame, null, Rect(x, y, x + TL_TILE_W, y + tlTileH), filter)
-        if (i == 0) cv.drawText("timeline ${timelineSheets + 1}   t=$t   (1 picture a second)", 8f, 21f, text)
-        val label = String.format(Locale.US, "%d:%02d", (i / 60), i % 60)
-        cv.drawRect(x.toFloat(), (y + tlTileH - 17).toFloat(), (x + 44).toFloat(), (y + tlTileH).toFloat(), textBg)
+        if (i == 0) cv.drawText("timeline ${timelineSheets + 1}   t=$t   (2 pictures a second)", 8f, 21f, text)
+        if (tlFirstT == Long.MIN_VALUE) tlFirstT = t
+        val sec = (t - tlFirstT) / 1000f
+        val label = String.format(Locale.US, "%d:%04.1f", (sec / 60).toInt(), sec % 60)
+        cv.drawRect(x.toFloat(), (y + tlTileH - 17).toFloat(), (x + 58).toFloat(), (y + tlTileH).toFloat(), textBg)
         cv.drawText(label, (x + 3).toFloat(), (y + tlTileH - 4).toFloat(), text)
         tlTimes += t
         if (tlTimes.size >= TL_PER_SHEET) writeTimelineSheet()

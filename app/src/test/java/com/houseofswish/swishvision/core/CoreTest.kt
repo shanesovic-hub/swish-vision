@@ -23,6 +23,12 @@ class CoreTest {
     }
 
     @Test
+    fun possibleShotLogging() {
+        val failures = AttemptWatcherChecks.runAll()
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
     fun netShadow() {
         val failures = NetShadowChecks.runAll()
         assertTrue(failures.joinToString("\n"), failures.isEmpty())

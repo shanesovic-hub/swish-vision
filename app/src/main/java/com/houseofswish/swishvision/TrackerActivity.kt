@@ -53,6 +53,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.houseofswish.swishvision.core.Box
 import com.houseofswish.swishvision.core.Detection
 import com.houseofswish.swishvision.core.RimKeeper
+import com.houseofswish.swishvision.core.AttemptWatcher
 import com.houseofswish.swishvision.core.Method
 import com.houseofswish.swishvision.core.NetShadow
 import com.houseofswish.swishvision.core.Phase
@@ -157,11 +158,7 @@ class TrackerActivity : AppCompatActivity() {
 
     // Data collection only (analysis thread). None of this changes a call.
     private val netShadow = NetShadow()          // net-movement measurements after calls / possible shots
-    private var epPhase = Phase.IDLE              // tracker phase last frame, for spotting shots it gave up on
-    private var episodeStart = -1L
-    private var episodeCalled = false
-    private var lastAtRimT = Long.MIN_VALUE / 2   // last time the tracked ball was right at the rim
-    private var lastCallT = Long.MIN_VALUE / 2
+    private val attempts = AttemptWatcher()      // spots shots the tracker started on and gave up without a call
     // Performance log (perf.jsonl), one line per ~10 s of camera time
     private var pfStart = -1L
     private var pfCallbacks = 0
@@ -709,26 +706,18 @@ class TrackerActivity : AppCompatActivity() {
         val rec = recorder ?: return
         runCatching {
             val nb = tracker.lastBall
-            if (r != null && nb != null && abs(nb.cx - r.cx) < 1.2f * r.w && nb.cy > r.y - 1.5f * r.w && nb.cy < r.bottom + r.w) lastAtRimT = tMs
-            if (called) { episodeCalled = true; lastCallT = tMs }
+            val atRim = r != null && nb != null && abs(nb.cx - r.cx) < 1.2f * r.w && nb.cy > r.y - 1.5f * r.w && nb.cy < r.bottom + r.w
             if (logged && rec.lastCallId > 0) netShadow.mark(rec.lastCallId, "call", tMs)
-            if (epPhase == Phase.IDLE && phaseNow != Phase.IDLE) {
-                episodeStart = tMs
-                episodeCalled = called
-            } else if (epPhase != Phase.IDLE && phaseNow == Phase.IDLE) {
-                if (!episodeCalled && episodeStart >= 0) {
-                    if (lastAtRimT >= episodeStart) {
-                        val id = rec.possibleShot(lastAtRimT, frame, shotTypeKey, "tracker gave up without a call")
-                        netShadow.mark(id, "nocall", lastAtRimT)
-                    } else rec.note("armed_nocall", "ball never at the rim")
-                }
-                episodeStart = -1
+            attempts.update(tMs, phaseNow, called, atRim)?.let { u ->
+                if (u.nearRim) {
+                    val id = rec.possibleShot(u.t, frame, shotTypeKey, "tracker gave up without a call")
+                    netShadow.mark(id, "nocall", u.t)
+                } else rec.note("armed_nocall", "ball never at the rim")
             }
-            epPhase = phaseNow
         }.onFailure { Log.w(TAG, "possible shot", it) }
         val n0 = SystemClock.elapsedRealtimeNanos()
         runCatching {
-            val quietNow = r != null && phaseNow == Phase.IDLE && tMs - lastCallT > 1500 &&
+            val quietNow = r != null && phaseNow == Phase.IDLE && tMs - attempts.lastCallT > 1500 &&
                 balls.none { abs(it.cx - r.cx) < 3f * r.w && abs(it.cy - r.cy) < 3f * r.w }
             val nearRim = phaseNow != Phase.IDLE || tMs - lastNearRimAt < 800
             if (netShadow.wants(tMs, quietNow, nearRim)) {
