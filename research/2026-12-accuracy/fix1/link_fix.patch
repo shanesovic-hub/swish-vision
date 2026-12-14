@@ -1,0 +1,43 @@
+--- baseline/app/src/main/java/com/houseofswish/swishvision/core/ShotTracker.kt	2026-12-13 23:41:10.295335248 -0700
++++ fix1/core/ShotTracker.kt	2026-12-14 00:43:16.926483562 -0700
+@@ -386,7 +386,13 @@
+                     if (same || abs(x - a.x) <= cfg.reacquireWidth * u) candidate = trail.last()
+                     return null
+                 }
+-                if (p0 != null && p0.y <= ringY) return decide(t, p0, x, y, rim)
++                if (p0 != null && p0.y <= ringY) {
++                    if (linkOk(p0, ball, t, u)) return decide(t, p0, x, y, rim)
++                    // The sighting below the ring can't be the same ball (too far, wrong size):
++                    // treat the shot as lost at the rim and wait for a plausible exit instead.
++                    if (System.getProperty("fix.link", "1") == "1") { reacquiring = true; candidate = null; return null }
++                    return decide(t, p0, x, y, rim)
++                }
+                 if (y > rim.bottom + cfg.dropMargin * u) {
+                     val where = crossX ?: x
+                     if (!shotLike() || abs(where - rim.cx) > missReach(t, x, rim) * u) { toIdle(); return null }
+@@ -429,6 +435,16 @@
+         return null
+     }
+ 
++    /** Could [p] and [ball] be the same ball one step apart? Real balls near the rim move under ~10 rim widths/s. */
++    private fun linkOk(p: TrackPoint, ball: Detection, t: Long, u: Float): Boolean {
++        val dt = max(1L, t - p.t) / 1000f
++        val dx = ball.cx - p.x
++        val dy = ball.cy - p.y
++        val reach = (LINK_BASE + LINK_SPEED * dt) * u
++        val r = ball.w / max(1f, p.w)
++        return dx * dx + dy * dy <= reach * reach && r in LINK_RMIN..LINK_RMAX
++    }
++
+     private fun isNetDescent(t: Long, rim: Box): Boolean {
+         val a = lastAbove ?: return false
+         val u = rim.w
+@@ -688,3 +704,8 @@
+         return if (bestD <= gate) best else null
+     }
+ }
++
++private val LINK_BASE = System.getProperty("link.base", "0.3").toFloat()
++private val LINK_SPEED = System.getProperty("link.speed", "15").toFloat()
++private val LINK_RMIN = System.getProperty("link.rmin", "0.55").toFloat()
++private val LINK_RMAX = System.getProperty("link.rmax", "1.8").toFloat()
