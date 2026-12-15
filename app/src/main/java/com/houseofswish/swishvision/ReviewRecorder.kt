@@ -163,6 +163,8 @@ class ReviewRecorder(private val dir: File) {
     private var rimNocallBytes = 0L
     var nocalls = 0
         private set
+    var lowArcs = 0
+        private set
     private var nocallSheets = 0
 
     /** The id the last automatic call was given (links net.jsonl lines to events.jsonl). */
@@ -269,16 +271,16 @@ class ReviewRecorder(private val dir: File) {
      * The tracker started on something at the rim (around time [t], already in the past) and made no call:
      * maybe a shot the app missed. Log it and keep a sheet and rim close-up of it. Returns its id.
      */
-    fun possibleShot(t: Long, frame: Bitmap, shotType: String, detail: String): Int {
+    fun possibleShot(t: Long, frame: Bitmap, shotType: String, detail: String, kind: String = "nocall"): Int {
         val id = nextId++
-        nocalls++
-        event(t, "nocall", shotType, id, detail)
+        if (kind == "lowarc") lowArcs++ else nocalls++
+        event(t, kind, shotType, id, detail)
         if (nocallSheets < NOCALL_SHEETS_MAX) {
             nocallSheets++
             val tiles = ArrayList(ring.filter { it.t in (t - 2500)..(t + 800) })
-            runCatching { writeSheet(Capture(id, "nocall", shotType, t, t, tiles, scene(frame))) }
+            runCatching { writeSheet(Capture(id, kind, shotType, t, t, tiles, scene(frame))) }
         }
-        runCatching { writeRimClip(RimClip(id, "nocall", t, t, ArrayList(rimRing.filter { it.t in (t - RIM_BEFORE_MS)..(t + RIM_AFTER_MS) }))) }
+        runCatching { writeRimClip(RimClip(id, if (kind == "nocall") "nocall" else "nocall_$kind", t, t, ArrayList(rimRing.filter { it.t in (t - RIM_BEFORE_MS)..(t + RIM_AFTER_MS) }))) }
         return id
     }
 
@@ -344,6 +346,7 @@ class ReviewRecorder(private val dir: File) {
                 .put("trainingPictures", pictures)
                 .put("rimClips", rimClips)
                 .put("possibleShotsNotCalled", nocalls)
+                .put("lowArcsForReview", lowArcs)
                 .put("netMeasurements", netLines)
                 .put("timelineSheets", timelineSheets)
             File(dir, "summary.json").writeText(sum.toString())

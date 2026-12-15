@@ -29,6 +29,12 @@ class CoreTest {
     }
 
     @Test
+    fun netReviewAndLowArcs() {
+        val failures = NetReviewChecks.runAll()
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
     fun netShadow() {
         val failures = NetShadowChecks.runAll()
         assertTrue(failures.joinToString("\n"), failures.isEmpty())

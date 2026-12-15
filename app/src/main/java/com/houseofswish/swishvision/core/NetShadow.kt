@@ -19,7 +19,7 @@ import kotlin.math.abs
  */
 class NetShadow {
     private class Pic(val t: Long, val luma: FloatArray)
-    private class Mark(val id: Int, val kind: String, val t: Long)
+    private class Mark(val id: Int, val kind: String, val t: Long, val call: String?)
 
     private val sampler = MeshSampler()
     private var frozen: Box? = null
@@ -40,9 +40,9 @@ class NetShadow {
     }
     private val dropped = ArrayList<Mark>()
 
-    /** A moment to measure (call time, or when a possible shot was last seen at the rim). */
-    fun mark(id: Int, kind: String, t: Long) {
-        marks += Mark(id, kind, t)
+    /** A moment to measure (call time, or when a possible shot was last seen at the rim). [call]: MAKE / MISS / null. */
+    fun mark(id: Int, kind: String, t: Long, call: String? = null) {
+        marks += Mark(id, kind, t, call)
         keepUntil = maxOf(keepUntil, t + 500)
     }
 
@@ -86,7 +86,7 @@ class NetShadow {
         val done = marks.filter { t >= it.t + 450 }
         for (m in done) {
             marks.remove(m)
-            out += measure(m)
+            out += measure(m, t)
         }
         return out
     }
@@ -97,7 +97,7 @@ class NetShadow {
         return l
     }
 
-    private fun measure(m: Mark): String {
+    private fun measure(m: Mark, now: Long): String {
         // References: the 4 latest quiet pictures taken before the ball got there (0.3 s margin).
         val refs = quiet.filter { it.t < m.t - 300 }.takeLast(4)
         if (refs.size < 4) return json(m, null, emptyList(), "not enough quiet net pictures before")
@@ -114,13 +114,21 @@ class NetShadow {
                 series += Triple(dt, tex.hem, tex.ring)
             }
             val obs = ev.finish()
-            json(m, obs, series, "", m.t - refs.last().t)
+            json(m, obs, series, "", m.t - refs.last().t, review(m, obs.vote.name, series, now))
         }.getOrElse { json(m, null, series, "error: " + (it.message ?: it.javaClass.simpleName)) }
     }
 
-    private fun json(m: Mark, o: Evidence.Observation?, series: List<Triple<Int, Float, Float>>, skip: String, refAge: Long = -1): String {
+    /** Codex's guarded MAKE->MISS check, logged only. Mesh samples stay in time order. */
+    private fun review(m: Mark, vote: String?, series: List<Triple<Int, Float, Float>>, now: Long): String {
+        val why = NetReview.check(m.call ?: "none", vote, series.map { NetReview.Sample(it.first, it.second) })
+        val proposal = if (why == NetReview.FLAG) "MISS" else "keep"
+        return ",\"review\":{\"base\":\"${m.call ?: "none"}\",\"proposal\":\"$proposal\",\"why\":\"$why\",\"readyMs\":${now - m.t}}"
+    }
+
+    private fun json(m: Mark, o: Evidence.Observation?, series: List<Triple<Int, Float, Float>>, skip: String, refAge: Long = -1, review: String = ""): String {
         val sb = StringBuilder(160)
         sb.append("{\"id\":").append(m.id).append(",\"kind\":\"").append(m.kind).append("\",\"t\":").append(m.t)
+        if (m.call != null) sb.append(",\"call\":\"").append(m.call).append('"')
         if (o != null) {
             sb.append(",\"n\":").append(o.count)
                 .append(",\"mesh\":").append(num(o.mesh)).append(",\"ring\":").append(num(o.rim))
@@ -136,6 +144,7 @@ class NetShadow {
             }
             sb.append(']')
         }
+        sb.append(review)
         if (skip.isNotEmpty()) sb.append(",\"skip\":\"").append(skip).append('"')
         val b = frozen
         if (b != null) sb.append(",\"rim\":[").append(num(b.x)).append(',').append(num(b.y)).append(',').append(num(b.w)).append(',').append(num(b.h)).append(']')

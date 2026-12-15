@@ -54,6 +54,7 @@ import com.houseofswish.swishvision.core.Box
 import com.houseofswish.swishvision.core.Detection
 import com.houseofswish.swishvision.core.RimKeeper
 import com.houseofswish.swishvision.core.AttemptWatcher
+import com.houseofswish.swishvision.core.LowArcWatcher
 import com.houseofswish.swishvision.core.Method
 import com.houseofswish.swishvision.core.NetShadow
 import com.houseofswish.swishvision.core.Phase
@@ -159,6 +160,7 @@ class TrackerActivity : AppCompatActivity() {
     // Data collection only (analysis thread). None of this changes a call.
     private val netShadow = NetShadow()          // net-movement measurements after calls / possible shots
     private val attempts = AttemptWatcher()      // spots shots the tracker started on and gave up without a call
+    private val lowArcs = LowArcWatcher()        // spots low arcs at the rim the tracker never armed on
     // Performance log (perf.jsonl), one line per ~10 s of camera time
     private var pfStart = -1L
     private var pfCallbacks = 0
@@ -177,6 +179,14 @@ class TrackerActivity : AppCompatActivity() {
     @Volatile private var charging = false
     @Volatile private var thermalStatus = -1
     private var batteryReadAt = 0L
+    // Battery draw, sampled once a second on the UI thread and summed per perf window (read on the analysis thread)
+    private val curSumMa = java.util.concurrent.atomic.AtomicLong(0)     // sum of |current| in mA
+    private val curSamples = java.util.concurrent.atomic.AtomicInteger(0)
+    private val dimSamples = java.util.concurrent.atomic.AtomicInteger(0)
+    private val tickSamples = java.util.concurrent.atomic.AtomicInteger(0)
+    @Volatile private var voltageMv = -1
+    @Volatile private var chargeUah = -1L
+    private var pfCpuMs = -1L
     private var fpsCount = 0
     private var cameraFps = "30"
     private var cameraProvider: ProcessCameraProvider? = null
@@ -672,7 +682,7 @@ class TrackerActivity : AppCompatActivity() {
         }
         if (spot != null) recorder?.note("spot", "${spot.type.key} %.1f ft".format(java.util.Locale.US, spot.feet))
         pfRecordNs += SystemClock.elapsedRealtimeNanos() - recStart
-        collectData(tMs, frame, r, balls, phaseNow, called = raw0 != null, logged = call != null)
+        collectData(tMs, frame, r, balls, phaseNow, called = raw0 != null, logged = call)
         findPeople(frame, tMs, r)
         if (frame !== frameBmp) frame.recycle()
 
@@ -702,12 +712,19 @@ class TrackerActivity : AppCompatActivity() {
      *   sheet and a rim close-up in the review record, so shots the app misses can be found and judged later.
      * - net movement after each call / possible shot, measured in shadow mode (net.jsonl).
      */
-    private fun collectData(tMs: Long, frame: Bitmap, r: Box?, balls: List<Detection>, phaseNow: Phase, called: Boolean, logged: Boolean) {
+    private fun collectData(tMs: Long, frame: Bitmap, r: Box?, balls: List<Detection>, phaseNow: Phase, called: Boolean, logged: Result?) {
         val rec = recorder ?: return
         runCatching {
             val nb = tracker.lastBall
             val atRim = r != null && nb != null && abs(nb.cx - r.cx) < 1.2f * r.w && nb.cy > r.y - 1.5f * r.w && nb.cy < r.bottom + r.w
-            if (logged && rec.lastCallId > 0) netShadow.mark(rec.lastCallId, "call", tMs)
+            if (logged != null && rec.lastCallId > 0) netShadow.mark(rec.lastCallId, "call", tMs, logged.name)
+            if (called) lowArcs.call(tMs)
+            // Low arcs near the rim with no call: maybe short shots the tracker never armed on (review only).
+            for (a in lowArcs.update(tMs, r, balls)) {
+                val id = rec.possibleShot(a.t, frame, shotTypeKey,
+                    String.format(java.util.Locale.US, "low arc, top %.2f rim widths below the rim top, %d points", a.y, a.points), "lowarc")
+                netShadow.mark(id, "lowarc", a.t)
+            }
             attempts.update(tMs, phaseNow, called, atRim)?.let { u ->
                 if (u.nearRim) {
                     val id = rec.possibleShot(u.t, frame, shotTypeKey, "tracker gave up without a call")
@@ -738,6 +755,13 @@ class TrackerActivity : AppCompatActivity() {
         val span = tMs - pfStart
         if (span < 10_000) return
         val rec = recorder
+        val cs = curSamples.getAndSet(0); val csum = curSumMa.getAndSet(0)
+        val ticks = tickSamples.getAndSet(0); val dims = dimSamples.getAndSet(0)
+        val currentMa = if (cs > 0) csum / cs else -1L
+        val dimPct = if (ticks > 0) dims * 100 / ticks else -1
+        val cpuNow = android.os.Process.getElapsedCpuTime()   // this app's CPU time, all threads, ms
+        val cpuMs = if (pfCpuMs >= 0) cpuNow - pfCpuMs else -1L
+        pfCpuMs = cpuNow
         if (rec != null) runCatching {
             fun p95(h: IntArray, n: Int): Int { var c = 0; for (i in h.indices) { c += h[i]; if (c * 100 >= 95 * n) return i }; return 500 }
             val n = max(1, pfProcessed)
@@ -746,11 +770,14 @@ class TrackerActivity : AppCompatActivity() {
                 "{\"t\":%d,\"sec\":%.1f,\"callbacks\":%d,\"skipped\":%d,\"processed\":%d,\"fps\":%.1f," +
                     "\"detectMs\":%.1f,\"detectP95\":%d,\"analysisMs\":%.1f,\"analysisP95\":%d,\"recordMs\":%.2f,\"netMs\":%.3f," +
                     "\"maxGapMs\":%d,\"battery\":%d,\"charging\":%b,\"batteryC\":%.1f,\"thermal\":%d,\"hot\":%b,\"critical\":%b," +
-                    "\"heapMB\":%.1f,\"nativeMB\":%.1f,\"backend\":\"%s\"}",
+                    "\"heapMB\":%.1f,\"nativeMB\":%.1f,\"backend\":\"%s\",\"currentMa\":%d,\"voltageMv\":%d,\"chargeUah\":%d," +
+                    "\"powerMw\":%d,\"cpuMs\":%d,\"cpuPct\":%.1f,\"dimmedPct\":%d}",
                 tMs, span / 1000f, pfCallbacks, pfSkipped, pfProcessed, pfProcessed * 1000f / span,
                 pfDetectNs / n / 1e6, p95(pfDetectHist, n), pfAnalysisNs / n / 1e6, p95(pfAnalysisHist, n),
                 pfRecordNs / n / 1e6, pfNetNs / n / 1e6, pfMaxGap, batteryPct, charging, batteryTempC, thermalStatus, hot, critical,
-                (rt.totalMemory() - rt.freeMemory()) / 1e6, Debug.getNativeHeapAllocatedSize() / 1e6, backend)
+                (rt.totalMemory() - rt.freeMemory()) / 1e6, Debug.getNativeHeapAllocatedSize() / 1e6, backend,
+                currentMa, voltageMv, chargeUah, if (currentMa >= 0 && voltageMv > 0) (currentMa * voltageMv / 1000L).toInt() else -1,
+                cpuMs, if (cpuMs >= 0) cpuMs * 100f / span else -1f, dimPct)
             rec.perf(line)
         }
         pfStart = tMs; pfCallbacks = 0; pfSkipped = 0; pfProcessed = 0
@@ -1069,6 +1096,18 @@ class TrackerActivity : AppCompatActivity() {
                 st >= PowerManager.THERMAL_STATUS_SEVERE
             } else false
             val nowMs = SystemClock.elapsedRealtime()
+            runCatching {
+                val bm = getSystemService(BatteryManager::class.java)
+                val ua = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) ?: Int.MIN_VALUE
+                if (ua != Int.MIN_VALUE && ua != 0) {
+                    // Phones differ: most report microamps, a few milliamps. With the camera running the draw is far
+                    // above 10 mA, so a reading under 10,000 is taken as milliamps already.
+                    val ma = if (abs(ua) < 10_000) abs(ua).toLong() else abs(ua) / 1000L
+                    curSumMa.addAndGet(ma); curSamples.incrementAndGet()
+                }
+                tickSamples.incrementAndGet()
+                if (dimmed) dimSamples.incrementAndGet()
+            }
             if (nowMs - batteryReadAt > 10_000) {
                 batteryReadAt = nowMs
                 runCatching {
@@ -1079,7 +1118,11 @@ class TrackerActivity : AppCompatActivity() {
                         batteryPct = if (level >= 0 && scale > 0) level * 100 / scale else -1
                         batteryTempC = b.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE).let { if (it == Int.MIN_VALUE) Float.NaN else it / 10f }
                         charging = b.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+                        voltageMv = b.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1)
                     }
+                    val bm = getSystemService(BatteryManager::class.java)
+                    val c = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER) ?: Int.MIN_VALUE
+                    chargeUah = if (c == Int.MIN_VALUE || c <= 0) -1L else c.toLong()
                 }
             }
             analysisExecutor.execute { ballRate = ballFrames; ballFrames = 0 }

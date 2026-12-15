@@ -38,7 +38,7 @@ object NetShadowChecks {
         var t = 1000L
         repeat(10) { ns.frame(t, W, H, rim, quietNow = true, busy = false, getPixels = reader(still)).let(out::addAll); t += 210 }
         val call = t
-        ns.mark(1, "call", call)
+        ns.mark(1, "call", call, "MAKE")
         while (t < call + 700) {
             val img = if (moving && t - call in 50..450) picture(((t - call) / 15).toFloat() * 3f, (t / 33).toInt()) else still
             ns.frame(t, W, H, rim, quietNow = false, busy = true, getPixels = reader(img)).let(out::addAll)
@@ -59,6 +59,8 @@ object NetShadowChecks {
         if (mm == null || ms == null) f += "net shadow: no measurement: ${moved[0]} / ${steady[0]}"
         else if (mm > ms - 0.2f) f += "net shadow: a bending net should look clearly less like the quiet net (moving $mm, steady $ms)"
         if (!steady[0].contains("\"vote\":\"MISS\"")) f += "net shadow: steady net should vote MISS: ${steady[0]}"
+        if (!steady[0].contains("\"review\":{\"base\":\"MAKE\",\"proposal\":\"MISS\",\"why\":\"flag\"")) f += "net shadow: steady net after a MAKE should log a MISS proposal: ${steady[0]}"
+        if (!Regex("\"readyMs\":(4[5-9]\\d|5\\d\\d)").containsMatchIn(steady[0])) f += "net shadow: review should be ready ~450-600 ms after the call: ${steady[0]}"
 
         // Too few quiet pictures before the moment: reported, not guessed.
         run {
