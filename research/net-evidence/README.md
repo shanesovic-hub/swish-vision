@@ -12,6 +12,15 @@ mesh >= 0.45 with ring and contrast checks, see core/Evidence.kt). Nothing else.
 |---|---|---|---|---|
 | Dec 14 2026 (0.1.51, first in-app test) | 204/214 | 10 of 10 | 3 (shots 54, 102, 191: nets visibly moved, mesh 0.48-0.52) | 211/214 |
 
+### Guarded rule (Codex, Dec 15: plain rule + every sample 0.30-1 + coverage checks; logged live from 0.1.52)
+
+| Session | App right | Errors fixed | Right calls broken | With the rule | Note |
+|---|---|---|---|---|---|
+| Dec 14 2026 | 204/214 | 10 of 10 | 0 | 214/214 | in-sample: the guards were chosen on this session |
+| Dec 16 2026 (0.1.52, first fresh test) | 165/172 | 2 of 5 (59, 103) | 0 | 167/172 | 89 vote uncertain; 93 and 154 the net moved although the player marked them misses |
+
+Plain rule on Dec 16: fixes 2, breaks 1 (shot 4 is the disputed one: kept as MISS).
+
 Dec 9 (computed afterwards from saved JPEG close-ups, not in-app pixels): with 0.1.50 the rule fixed 1 and broke 14.
 
 Ship the rule only after at least two more sessions recorded after Dec 15 2026 show it fixes clearly more than it breaks.
