@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "SwishVision"
-include(":app")
+rootProject.name = "SwishQuestV2"
+include(":shared-core", ":app")

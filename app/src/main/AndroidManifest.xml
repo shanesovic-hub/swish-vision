@@ -3,12 +3,11 @@
 
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- lets the announcer's voice get a loudness boost (no prompt; granted at install) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Lets the app find the phone's text-to-speech engine (announcer voice) on Android 11+. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -22,12 +21,10 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/Theme.SwishVision">
 
-        <!-- Lets the GPU delegate use OpenCL on Android 12+ (fastest path on Snapdragon). -->
         <uses-native-library android:name="libOpenCL.so" android:required="false" />
         <uses-native-library android:name="libOpenCL-car.so" android:required="false" />
         <uses-native-library android:name="libOpenCL-pixel.so" android:required="false" />
 
-        <!-- Swish Quest (opens first) -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode"
@@ -40,7 +37,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Swish Vision camera tracker (opened from Swish Quest) -->
         <activity
             android:name=".TrackerActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"

@@ -1,0 +1,51 @@
+name: Swish Quest V2 debug
+on:
+  push:
+    branches: [v2-rebuild]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test shared core and build debug APK
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :shared-core:test :app:assembleDebug --no-daemon --continue --console=plain 2>&1 | tee "$RUNNER_TEMP/build.log" || {
+            grep -E "^e: |^error: |^> .*FAILED|^.*: error:|^\* What went wrong:| FAILED$" -A3 "$RUNNER_TEMP/build.log" | head -60 | sed 's/^/::error::/'
+            exit 1
+          }
+      - name: Verify shared tests ran
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          results = [ET.parse(p).getroot() for p in Path('shared-core/build/test-results/test').glob('TEST-*.xml')]
+          count = sum(int(r.get('tests')) - int(r.get('skipped', '0')) for r in results)
+          assert count >= 7, f"Only {count} shared tests ran"
+          print(f"{count} shared tests ran")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-test-reports
+          path: shared-core/build/reports/tests/test/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SwishQuest-V2-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
