@@ -318,8 +318,8 @@ fun CourtHudOverlay(
                 }
                 val trailBrush = Brush.linearGradient(
                     colors = listOf(
-                        SwishColors.TelemetryCyan.copy(alpha = 0.15f),
-                        if (frameState.phase == Phase.ARMED) SwishColors.Amber else SwishColors.TelemetryCyan,
+                        SwishColors.SwishGreen.copy(alpha = 0.18f),
+                        SwishColors.SwishGreen,
                     ),
                     start = Offset(vx(frameState.trail.first().x), vy(frameState.trail.first().y)),
                     end = Offset(vx(frameState.trail.last().x), vy(frameState.trail.last().y)),
@@ -341,9 +341,9 @@ fun CourtHudOverlay(
                 }
                 drawPath(
                     path = predPath,
-                    color = SwishColors.TelemetryCyan.copy(alpha = 0.65f),
+                    color = SwishColors.SwishGreen.copy(alpha = 0.78f),
                     style = Stroke(
-                        width = 2.dp.toPx(),
+                        width = 2.5.dp.toPx(),
                         pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f)),
                     ),
                 )

@@ -32,6 +32,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -62,6 +64,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var web: WebView
     private lateinit var offline: View
     private var bridgeJs = ""
+    private lateinit var themeScript: String
     private val ui = Handler(Looper.getMainLooper())
     private var delivering = false
     private var deliverUntil = 0L
@@ -146,9 +149,31 @@ class MainActivity : AppCompatActivity() {
         // and progress cards on Stats; the website loads it too, and whichever runs first installs it.
         bridgeJs = assets.open("bridge.js").bufferedReader().use { it.readText() } + "\n;\n" +
             assets.open("svstats.js").bufferedReader().use { it.readText() }
+        val css = assets.open("prolab-darkroom.css").bufferedReader().use { it.readText() }
+        themeScript = """
+            (function () {
+                if (window !== window.top) return;
+                function install() {
+                    if (!document.head) return false;
+                    if (!document.getElementById('prolab-theme')) {
+                        const style = document.createElement('style');
+                        style.id = 'prolab-theme';
+                        style.textContent = ${JSONObject.quote(css)};
+                        document.head.appendChild(style);
+                    }
+                    return true;
+                }
+                if (!install()) {
+                    const observer = new MutationObserver(() => {
+                        if (install()) observer.disconnect();
+                    });
+                    observer.observe(document, {childList:true, subtree:true});
+                }
+            })();
+        """.trimIndent()
 
         // Same colour as Swish Quest's bottom bar, so the strip above the phone's gesture bar blends in.
-        root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#111111")) }
+        root = FrameLayout(this).apply { setBackgroundColor(getColor(R.color.court)) }
         web = buildWebView()
         root.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         offline = offlineView()
@@ -203,6 +228,11 @@ class MainActivity : AppCompatActivity() {
             textZoom = 100
             userAgentString = "$userAgentString SwishQuestApp"
         }
+        w.setBackgroundColor(getColor(R.color.court))
+        // Install before the splash paints when supported. The page callback also covers older WebViews.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(w, themeScript, OUR_HOSTS.map { "https://$it" }.toSet())
+        }
         w.addJavascriptInterface(Bridge(), "SwishVisionNative")
         // enables the site's alert()/confirm() dialogs, and the camera for Dribble Quest
         w.webChromeClient = object : WebChromeClient() {
@@ -235,6 +265,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView, url: String) {
                 if (Uri.parse(url).host in OUR_HOSTS) {
+                    view.evaluateJavascript(themeScript, null)
                     view.evaluateJavascript(bridgeJs, null)
                     if (pending().isNotEmpty()) startDelivering()
                 }
@@ -332,7 +363,7 @@ class MainActivity : AppCompatActivity() {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(Color.parseColor("#0E1216"))
+            setBackgroundColor(getColor(R.color.court))
             visibility = View.GONE
             setPadding(48, 48, 48, 48)
         }

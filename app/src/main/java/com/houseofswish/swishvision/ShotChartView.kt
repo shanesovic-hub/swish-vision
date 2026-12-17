@@ -54,8 +54,8 @@ class ShotChartView @JvmOverloads constructor(context: Context, attrs: Attribute
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textAlign = Paint.Align.CENTER; typeface = Typeface.DEFAULT_BOLD; setShadowLayer(3f, 0f, 1f, Color.BLACK) }
     private val small = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(230, 255, 255, 255); textAlign = Paint.Align.CENTER; setShadowLayer(3f, 0f, 1f, Color.BLACK) }
-    private val make = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#4ADE80"); style = Paint.Style.FILL }
-    private val miss = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#F87171"); style = Paint.Style.STROKE; strokeWidth = 1.8f * d }
+    private val make = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.make); style = Paint.Style.FILL }
+    private val miss = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.miss); style = Paint.Style.STROKE; strokeWidth = 1.8f * d }
     private val empty = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(200, 255, 255, 255); textAlign = Paint.Align.CENTER; textSize = 14f * d }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {

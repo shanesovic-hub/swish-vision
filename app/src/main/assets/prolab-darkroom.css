@@ -1,0 +1,228 @@
+/* Swish Quest V2 — Pro-Lab Darkroom Theme
+ * Matte graphite (#0C0E12), elevated slate (#161A22), crisp white (#F8FAFC),
+ * laser cobalt blue (#3B82F6), mint emerald (#10B981), subtle coral (#EF4444).
+ */
+:root {
+  --green: #10B981 !important;
+  --red: #EF4444 !important;
+  --card: #161A22 !important;
+  --line: #262D3B !important;
+  --teal: #3B82F6 !important;
+  --teal-dark: #2563EB !important;
+  --teal-glow: rgba(59, 130, 246, 0.28) !important;
+  --pink: #10B981 !important;
+  --pink-light: #34D399 !important;
+  --pink-glow: rgba(16, 185, 129, 0.25) !important;
+  --gold: #3B82F6 !important;
+  --gold-glow: rgba(59, 130, 246, 0.28) !important;
+  --black: #0C0E12 !important;
+  --dark: #101319 !important;
+  --gray: #161A22 !important;
+  --gray-light: #232A36 !important;
+  --white: #F8FAFC !important;
+  --coach-color: #3B82F6 !important;
+}
+
+html, body {
+  background: #0C0E12 !important;
+  color: #F8FAFC !important;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove retro cyan/pink gradients on splash & main backgrounds */
+.splash-screen,
+.screen,
+.page,
+.view {
+  background: #0C0E12 !important;
+  background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 55%) !important;
+}
+
+/* Splash typography — crisp optical sans, zero 3D neon offset */
+.splash-logo {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 1.5rem !important;
+  letter-spacing: 0.26em !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #94A3B8 !important;
+  color: #94A3B8 !important;
+}
+
+.splash-presents {
+  color: #64748B !important;
+  letter-spacing: 0.28em !important;
+}
+
+.splash-title,
+.splash-title span,
+.hero-title,
+h1, h2 {
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+.splash-title {
+  color: #F8FAFC !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Sleek Pro-Lab Darkroom cards */
+.card,
+.panel,
+.stat-card-mini,
+.chart-container,
+.coach-widget,
+.dialogue-box,
+.diary-card,
+.shot-type-block,
+.stat-card,
+.session-card,
+.achievement-card,
+.quest-card,
+.modal-content,
+.dialog,
+.log-card,
+.shot-row,
+.coach-dialogue-box {
+  background: #161A22 !important;
+  border: 1px solid #262D3B !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Inputs & selects */
+input, select, textarea {
+  background: #0F131A !important;
+  border: 1px solid #262D3B !important;
+  border-radius: 12px !important;
+  color: #F8FAFC !important;
+  box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #3B82F6 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
+}
+
+/* Primary pill CTAs */
+button,
+.btn,
+.btn-primary,
+.btn-main,
+.splash-btn,
+.start-btn,
+.cta-btn {
+  border-radius: 999px !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  transition: transform 0.12s ease, opacity 0.12s ease, background 0.12s ease !important;
+}
+
+.splash-btn,
+.btn-primary,
+.btn-main,
+.start-btn,
+.cta-btn {
+  background: #3B82F6 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  padding: 14px 28px !important;
+}
+
+.btn-secondary,
+.btn.ghost,
+.btn-ghost {
+  background: #161A22 !important;
+  color: #F8FAFC !important;
+  border: 1px solid #262D3B !important;
+}
+
+/* Positive/make accents -> mint emerald */
+.make, .is-make, .badge-unlocked, .streak-active, .pct-good {
+  color: #10B981 !important;
+}
+
+/* Bottom navigation bar */
+.bottom-nav, nav, .tab-bar {
+  background: rgba(12, 14, 18, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  border-top: 1px solid #1E2430 !important;
+}
+
+/* Subtle horizontal dividers */
+hr {
+  border: none !important;
+  border-top: 1px solid #1E2430 !important;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0C0E12;
+}
+::-webkit-scrollbar-thumb {
+  background: #262D3B;
+  border-radius: 999px;
+}
+
+/* Map the theme to the live Swish Quest and Dribble Quest controls. */
+.scanlines { display: none !important; }
+.splash-quest {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  color: #10B981 !important;
+}
+.splash-tagline, .splash-copy, .screen-subtitle { color: #94A3B8 !important; }
+.splash-start, .continue-btn, .save-btn, .log-session-btn, .btn:not(.ghost) {
+  background: #3B82F6 !important;
+  color: white !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font: 600 1rem 'Outfit', sans-serif !important;
+  letter-spacing: .02em !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.splash-start {
+  animation: none !important;
+  white-space: normal !important;
+  padding: 14px 24px !important;
+}
+#dribble-quest-btn {
+  background: #161A22 !important;
+  border: 1px solid #10B981 !important;
+  color: #F8FAFC !important;
+}
+#sv-log-btn, #sv-dash-btn {
+  background: #161A22 !important;
+  border: 1px solid #3B82F6 !important;
+  padding-inline: 8px !important;
+  font-size: clamp(13px, 4vw, 17px) !important;
+  letter-spacing: .02em !important;
+}
+.screen-title, .chart-title, .best-session-title {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  color: #F8FAFC !important;
+}
+.dash-ring svg, .nav-item.active .nav-icon { filter: none !important; }
+#dash-ring-arc { stroke: #10B981 !important; }
+.dash-ring-num {
+  background: none !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  color: #F8FAFC !important;
+}
+.dash-ring-label, .dash-ring-rank { color: #94A3B8 !important; }

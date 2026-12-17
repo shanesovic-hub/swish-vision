@@ -374,7 +374,7 @@ fun ArenaHud(
                     ) {
                         Text(
                             text = t.label,
-                            color = if (selected) SwishColors.Obsidian else SwishColors.Muted,
+                            color = if (selected) SwishColors.NetWhite else SwishColors.Muted,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.ExtraBold,
                         )
@@ -538,7 +538,7 @@ private fun FgRing(pct: Int, hasShots: Boolean) {
                 style = Stroke(width = stroke, cap = StrokeCap.Round),
             )
             drawArc(
-                color = SwishColors.Amber,
+                color = SwishColors.SwishGreen,
                 startAngle = -90f,
                 sweepAngle = sweep,
                 useCenter = false,

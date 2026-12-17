@@ -14,8 +14,6 @@
     b.type = 'button';
     b.className = 'save-btn';
     b.textContent = '📷 TRACK WITH CAMERA';
-    b.style.background = '#101820';
-    b.style.border = '2px solid #00b4c5';
     b.style.boxShadow = 'none';
     b.style.margin = '0 0 14px 0';
     b.onclick = function () {
@@ -36,7 +34,7 @@
       '.bottom-nav{padding-left:2px!important;padding-right:2px!important}' +
       '.bottom-nav .nav-item{flex:1 1 0;min-width:0;padding:6px 2px!important}' +
       '.bottom-nav .nav-label{letter-spacing:0.5px!important;white-space:nowrap}' +
-      '#sv-log-btn,#sv-dash-btn{white-space:nowrap;font-size:18px!important;letter-spacing:2px!important}' +
+      '#sv-log-btn,#sv-dash-btn{white-space:nowrap}' +
       // Screens with the bottom bar: always leave room for the bar's real height, so nothing hides behind it.
       '.dashboard-screen,.stats-screen,.badges-screen,.profile-screen,.board-screen' +
       '{padding-bottom:calc(var(--sv-nav-h, 90px) + 24px)!important}';
