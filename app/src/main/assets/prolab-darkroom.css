@@ -226,3 +226,45 @@ hr {
   color: #F8FAFC !important;
 }
 .dash-ring-label, .dash-ring-rank { color: #94A3B8 !important; }
+
+/* Keep all three level digits and the longest rank inside the ring even
+   when the phone is offline and uses its system font. */
+.dash-ring { container-type: inline-size; }
+.dash-ring-label, .dash-ring-num, .dash-ring-rank, .dash-streak-chip {
+  font-family: 'Outfit', sans-serif !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+.dash-ring-label, .dash-ring-rank {
+  font-size: 16px !important;
+  font-size: 6cqw !important;
+  letter-spacing: .1em !important;
+  padding-left: .1em !important;
+}
+.dash-ring-num {
+  font-size: 76px !important;
+  font-size: 35cqw !important;
+  letter-spacing: -.045em !important;
+  margin: .025em 0 !important;
+}
+.dash-streak-chip {
+  color: #34D399 !important;
+  background: rgba(16,185,129,.1) !important;
+  border-color: rgba(16,185,129,.35) !important;
+  font-size: 16px !important;
+  letter-spacing: .01em !important;
+}
+.app { background: #0C0E12 !important; }
+.app h1, .app h2 {
+  font-family: 'Outfit', sans-serif !important;
+  letter-spacing: .02em !important;
+  font-weight: 700 !important;
+}
+.app h1 {
+  font-size: clamp(24px, 8vw, 32px) !important;
+  background: none !important;
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
+.app h2 { font-size: 20px !important; }
