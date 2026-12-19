@@ -20,7 +20,7 @@ object RealSessions {
     /** Sessions recorded with the retrained (experimental) detector: replayed with its settings. */
     val EXPERIMENTAL = setOf("driveway_ft_v2_2026-10-04", "driveway_mixed_2026-10-05", "driveway_threes_2026-10-05", "driveway_close_2026-10-06", "driveway_evening_2026-10-09", "driveway_v3_2026-10-13",
         "driveway_nov_2026-11-11_1624", "driveway_nov_2026-11-11_1654", "driveway_nov_2026-11-11_2007", "driveway_nov_2026-11-12_1638", "driveway_nov_2026-11-13_1546",
-        "driveway_two_2026-12-09", "driveway_dec14_2026-12-14", "driveway_dec16_2026-12-16")
+        "driveway_two_2026-12-09", "driveway_dec14_2026-12-14", "driveway_dec16_2026-12-16", "driveway_dec19_2026-12-19")
 
     // Floors raised Dec 14 2026 to the Codex tracker's scores (2075/2153); extra-call limits unchanged.
     private val FLOORS = mapOf(
@@ -49,6 +49,7 @@ object RealSessions {
         "driveway_two_2026-12-09" to Pair(184, 1),      // of 185
         "driveway_dec14_2026-12-14" to Pair(204, 0),    // of 214; judged from close-ups, all 10 errors = ball beside the net
         "driveway_dec16_2026-12-16" to Pair(165, 0),    // of 172; judged from close-ups + 6 player flips
+        "driveway_dec19_2026-12-19" to Pair(213, 2),    // of 223; close-ups + 9 flips; 2 extras = calls the player undid
         "gym_test5" to Pair(27, 1),                 // of 30
     )
 

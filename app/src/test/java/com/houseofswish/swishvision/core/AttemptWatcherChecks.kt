@@ -11,7 +11,7 @@ import kotlin.math.abs
  */
 object AttemptWatcherChecks {
     private fun seq(steps: List<Triple<Phase, Boolean, Boolean>>): List<AttemptWatcher.Uncalled> {
-        val w = AttemptWatcher()
+        val w = AttemptWatcher(0)
         return steps.mapIndexedNotNull { i, (ph, called, atRim) -> w.update(1000L + i * 50, ph, called, atRim) }
     }
     private val I = Phase.IDLE; private val A = Phase.ARMED; private val P = Phase.PENDING_MAKE; private val C = Phase.COOLDOWN
@@ -40,6 +40,21 @@ object AttemptWatcherChecks {
         seq(listOf(Triple(A, false, true), Triple(C, true, false), Triple(A, false, false), Triple(I, false, false))).let {
             if (it.size != 1 || it[0].nearRim) f += "attempts: an old rim touch leaked into the next attempt: $it"
         }
+        // Dec 19 2026: gave up, re-armed on the same ball and called it 200 ms later: no possible shot.
+        run {
+            val w = AttemptWatcher(1500)
+            val got = ArrayList<AttemptWatcher.Uncalled>()
+            listOf(Triple(0L, A, false), Triple(50L, A, false), Triple(100L, I, false), Triple(300L, C, true),
+                Triple(2000L, I, false), Triple(4000L, I, false)).forEach { (t, ph, c) -> w.update(t, ph, c, true)?.let(got::add) }
+            if (got.isNotEmpty()) f += "attempts: a call 200 ms after giving up should cancel the possible shot: $got"
+        }
+        // ... but with no call it is reported once 1.5 s have passed, not before.
+        run {
+            val w = AttemptWatcher(1500)
+            val at = ArrayList<Long>()
+            listOf(0L to A, 50L to A, 100L to I, 1500L to I, 1650L to I, 3000L to I).forEach { (t, ph) -> if (w.update(t, ph, false, true) != null) at += t }
+            if (at != listOf(1650L)) f += "attempts: uncalled shot should be reported 1.5 s after it ended, got $at"
+        }
         f += realReplays(dir)
         return f
     }
@@ -52,7 +67,7 @@ object AttemptWatcherChecks {
         var directUncalled = 0
         for (file in root.listFiles()!!.filter { it.name.endsWith(".replay.gz") }.sorted()) {
             val tr = ShotTracker(TrackerConfig.forCamera(true))
-            val w = AttemptWatcher()
+            val w = AttemptWatcher(0)
             val logged = HashSet<Long>()
             val pendingDirect = ArrayList<Long>()
             var openDirect = -1L
