@@ -6,7 +6,7 @@ out=Path('preview')
 out.mkdir(exist_ok=True)
 pub=Path("web/public")
 with sync_playwright() as pw:
- b=pw.chromium.launch()
+ b=pw.chromium.launch(channel='chrome')
  pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=3,is_mobile=True,has_touch=True)
  pg.set_default_timeout(10000)
  errors=[];sent=[]
