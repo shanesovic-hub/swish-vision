@@ -374,7 +374,7 @@ class TrackerActivity : AppCompatActivity() {
                 detector = d
                 tracker = ShotTracker(TrackerConfig.forCamera(experimental = true)) // rules tuned for the retrained detector
                 backend = d.backend
-                recorder = runCatching {
+                recorder = if (resources.getBoolean(R.bool.store_build)) null else runCatching {
                     ReviewRecorder(File(cacheDir, "review/" + System.currentTimeMillis()).apply { mkdirs() })
                 }.getOrNull()
                 personDet = runCatching { PersonDetector(this) }.onFailure { Log.w(TAG, "person finder", it) }.getOrNull()
@@ -1176,11 +1176,6 @@ class TrackerActivity : AppCompatActivity() {
         s.endedAt = now
         val avgFps = if (fpsCount > 0) fpsSum / fpsCount else 0f
         val json = s.toJson(now, avgFps, detector?.modelName ?: BallDetector.MODEL_NAME)
-        val saved = runCatching {
-            val dir = File(getExternalFilesDir(null), "sessions").apply { mkdirs() }
-            File(dir, "session-${s.startedAt}.json").apply { writeText(json) }
-        }.getOrNull()
-
         val types = s.byType().filterValues { it.attempted > 0 }
             .entries.joinToString("   ") { (t, l) -> "${t.label} ${l.made}/${l.attempted}" }
         val cam = s.cameraAccuracy?.let {
@@ -1193,13 +1188,19 @@ class TrackerActivity : AppCompatActivity() {
             append("Best streak ${s.bestStreak} · ${s.minutes(now)} min\n\n")
             append("$cam\n")
             append("Speed: ${avgFps.toInt()} checks/sec on $backend")
-            if (saved == null) append("\n\n(Couldn't save the session file)")
         }
         AlertDialog.Builder(this)
             .setTitle("Session")
             .setView(sessionView(msg, s))
             .setPositiveButton("Save to Swish Quest") { _, _ ->
-                saveReview(json)
+                // Keep shot charts only after the player explicitly saves the session.
+                runCatching {
+                    val dir = File(requireNotNull(getExternalFilesDir(null)), "sessions").apply { mkdirs() }
+                    File(dir, "session-${s.startedAt}.json").writeText(json)
+                }.onFailure {
+                    Toast.makeText(this, "Could not save the local shot chart", Toast.LENGTH_LONG).show()
+                }
+                if (!resources.getBoolean(R.bool.store_build)) saveReview(json)
                 setResult(RESULT_OK, Intent().putExtra(EXTRA_RESULT, json))
                 finish()
             }
@@ -1264,7 +1265,7 @@ class TrackerActivity : AppCompatActivity() {
             .setTitle("Discard this session?")
             .setMessage("${s.makes} of ${s.attempts} won't be saved to Swish Quest.")
             .setPositiveButton("Discard") { _, _ ->
-                saveReview(s.toJson(System.currentTimeMillis(), 0f, detector?.modelName ?: BallDetector.MODEL_NAME))
+                if (!resources.getBoolean(R.bool.store_build)) saveReview(s.toJson(System.currentTimeMillis(), 0f, detector?.modelName ?: BallDetector.MODEL_NAME))
                 setResult(RESULT_CANCELED)
                 finish()
             }

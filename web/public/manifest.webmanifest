@@ -1,0 +1,14 @@
+{
+  "name": "Swish Quest",
+  "short_name": "Swish Quest",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "icons": [
+    {"src": "/sq192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/sq512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

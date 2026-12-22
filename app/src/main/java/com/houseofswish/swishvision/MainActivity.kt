@@ -226,6 +226,19 @@ class MainActivity : AppCompatActivity() {
         }
         w.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val dest = request.url
+                if (dest.scheme == "mailto") {
+                    // Allow only our own request link from a first-party page.
+                    if (request.isForMainFrame && request.hasGesture() &&
+                        Uri.parse(view.url.orEmpty()).host in OUR_HOSTS &&
+                        dest.schemeSpecificPart.substringBefore("?") == "houseofswishbasketball@gmail.com") {
+                        runCatching { startActivity(Intent(Intent.ACTION_SENDTO, dest)) }
+                            .onFailure { android.widget.Toast.makeText(this@MainActivity,
+                                "Email houseofswishbasketball@gmail.com from your account address",
+                                android.widget.Toast.LENGTH_LONG).show() }
+                    }
+                    return true
+                }
                 val host = request.url.host ?: return false
                 if (host in OUR_HOSTS) return false
                 // Anything else (Google Sheets, Instagram, etc.) opens in the phone's browser.

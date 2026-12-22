@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-title" content="Swish Quest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Swish Quest — House of Swish</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firestore.googleapis.com wss://*.firebaseio.com https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://*.firebaseio.com https://*.googleapis.com https://*.firestore.googleapis.com wss://*.firebaseio.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -2515,6 +2520,10 @@
     }
 
   </style>
+  <style>
+    .sq-privacy { margin:12px auto 18px; text-align:center; line-height:1.6; font-size:14px; color:#c4d3da; }
+    .sq-privacy a { color:#52e0dd; text-underline-offset:3px; padding:6px; display:inline-block; }
+  </style>
 </head>
 <body>
   <div class="app-container">
@@ -2538,7 +2547,7 @@
     <div id="auth-screen" class="screen auth-screen">
       <div class="splash-basketball" style="font-size:40px; margin-bottom:10px;">🏀</div>
       <h2 class="screen-title" style="margin-top:0;">SIGN IN TO SYNC</h2>
-      <p class="screen-subtitle">Save your progress to the cloud</p>
+      <p class="screen-subtitle">Parents and guardians can sign in to sync progress.</p>
       <div class="auth-toggle">
         <button class="auth-toggle-btn active" onclick="setAuthMode('signin')">SIGN IN</button>
         <button class="auth-toggle-btn" onclick="setAuthMode('signup')">CREATE ACCOUNT</button>
@@ -2554,6 +2563,7 @@
       </div>
       <button class="continue-btn" id="auth-submit-btn" onclick="submitAuth()">SIGN IN →</button>
       <div class="auth-divider"><span>OR</span></div>
+      <div class="sq-privacy"><a href="/privacy.html">Privacy policy</a> · <a href="/delete-account.html">Delete account</a></div>
       <button class="auth-skip" onclick="skipAuth()">SKIP — PLAY OFFLINE</button>
     </div>
 
@@ -2585,19 +2595,10 @@
     <!-- ===== SIGNUP ===== -->
     <div id="signup" class="screen signup-screen">
       <h2 class="screen-title">🏀 CREATE YOUR PLAYER</h2>
-      <p class="screen-subtitle">Enter your info to begin the quest</p>
+      <p class="screen-subtitle">Ask a parent or guardian to set up your player.</p>
       <div class="form-group">
-        <label class="form-label">YOUR NAME</label>
-        <input id="inp-name" class="form-input" placeholder="Enter your name" autocomplete="name">
-      </div>
-      <div class="form-group">
-        <label class="form-label">PARENT'S EMAIL</label>
-        <input id="inp-email" class="form-input" type="email" inputmode="email" placeholder="parent@email.com" autocomplete="email">
-        <div class="form-hint">For your account and House of Swish updates.</div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">PHONE (OPTIONAL)</label>
-        <input id="inp-phone" class="form-input" type="tel" placeholder="(555) 123-4567" autocomplete="tel">
+        <label class="form-label">PLAYER NICKNAME</label>
+        <input id="inp-name" class="form-input" placeholder="Use a nickname" autocomplete="off">
       </div>
       <div class="form-group">
         <label class="form-label">WHAT GRADE?</label>
@@ -2612,9 +2613,10 @@
       <div class="form-group" style="margin-top:12px;">
         <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:12px; color:#999; line-height:1.4;">
           <input type="checkbox" id="inp-consent" style="margin-top:2px; min-width:18px; min-height:18px; accent-color:var(--teal);">
-          <span>I am the parent or legal guardian and consent to collecting my child's name, grade, and training activity. Data can be deleted by contacting support@houseofswish.com.</span>
+          <span>I’m the parent or guardian. I understand this player’s nickname, grade and practice activity are saved on this device and synced when signed in.</span>
         </label>
       </div>
+      <div class="sq-privacy"><a href="/privacy.html">Privacy policy</a> · <a href="/delete-account.html">Delete account</a></div>
       <button class="continue-btn" onclick="submitSignup()">CONTINUE →</button>
       <div style="text-align:center; margin-top:16px;">
         <span style="color:#888; font-size:13px;">Already have an account?</span>
@@ -2865,10 +2867,11 @@
         <div class="powered-logo">HOUSE OF SWISH</div>
         <a href="https://houseofswish.com" target="_blank" class="powered-link">Learn about House of Swish →</a>
       </div>
+      <div class="sq-privacy"><a href="/privacy.html">Privacy policy</a> · <a href="/delete-account.html">Delete account</a></div>
       <details class="profile-danger">
         <summary>⚙️ More settings</summary>
-        <p>Erases this player's sessions, badges and rank for good.</p>
-        <button class="reset-btn" onclick="resetApp()">RESET ALL DATA</button>
+        <p>Reset practice progress for this player. To remove the account and associated records, choose Delete account.</p>
+        <button class="reset-btn" onclick="resetApp()">RESET PLAYER</button>
       </details>
     </div>
 
@@ -3000,7 +3003,7 @@
           </label>
         </div>
         <div class="parent-toggle-row">
-          <span class="parent-toggle-label">Who can find my player</span>
+          <span class="parent-toggle-label">Share on the board and in player search</span>
           <select id="parent-visibility" class="form-select" style="width:auto; min-width:120px; padding:8px 32px 8px 12px; font-size:14px;" onchange="updateParentControls()">
             <option value="anyone">Anyone</option>
             <option value="nobody">Nobody</option>
@@ -3050,6 +3053,7 @@
         </div>
       </div>
 
+      <div class="sq-privacy"><a href="/privacy.html">Privacy policy</a> · <a href="/delete-account.html">Delete account</a></div>
       <button id="parent-signout-btn" class="signout-btn" style="display:none;" onclick="signOutUser()">🔓 SIGN OUT</button>
       <button class="parent-back-btn" onclick="showScreen('profile')">← BACK TO PLAYER VIEW</button>
     </div>
@@ -3575,7 +3579,7 @@
     if (!s.bossSessions) s.bossSessions = [];
     if (s.gamertag === undefined) s.gamertag = null;
     if (s.friendCode === undefined) s.friendCode = null;
-    if (!s.parentControls) s.parentControls = { allowRequests: true, requireApproval: true, visibility: 'anyone' };
+    if (!s.parentControls) s.parentControls = { allowRequests: false, requireApproval: true, visibility: 'nobody' };
     // Goals were removed in 1.13 (the goal is the next rank). The field is kept, filled in, for older Android app builds.
     if (!s.goals) s.goals = legacyGoals();
     return s;
@@ -3614,9 +3618,9 @@
       gamertag: null,
       friendCode: null,
       parentControls: {
-        allowRequests: true,
+        allowRequests: false,
         requireApproval: true,
-        visibility: 'anyone'
+        visibility: 'nobody'
       }
     };
   }
@@ -4570,7 +4574,7 @@
     document.getElementById('bottom-nav').style.display = navScreens.includes(id) ? 'flex' : 'none';
     refreshNavTabs();
 
-    if (id === 'signup') setupSignup();
+
     if (id === 'meet-coach') setupCoachScreen();
     if (id === 'dashboard') { setupDashboard(); syncNavHeightVar(); }
     if (id === 'stats') { setupStats(); syncNavHeightVar(); }
@@ -4676,39 +4680,12 @@
   // =============================================
   // SIGNUP
   // =============================================
-  // The parent's email is asked for once: if they made an account (or already added a player on this phone),
-  // it is filled in for them.
-  function setupSignup() {
-    const el = document.getElementById('inp-email');
-    if (!el || el.value) return;
-    const user = getFirebaseUser();
-    let email = (user && user.email) || '';
-    if (!email) {
-      try {
-        const all = loadAllProfiles().profiles || {};
-        Object.keys(all).some(id => {
-          const e = all[id] && all[id].player && all[id].player.email;
-          if (e) email = e;
-          return !!e;
-        });
-      } catch (e) {}
-    }
-    if (email) el.value = email;
-  }
-
-  function isValidEmail(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 254;
-  }
-
   function submitSignup() {
     const name = document.getElementById('inp-name').value.trim().slice(0, VALIDATION.MAX_NAME_LENGTH);
-    const email = document.getElementById('inp-email').value.trim();
-    const phone = document.getElementById('inp-phone').value.trim();
     const grade = document.getElementById('inp-grade').value;
     const consent = document.getElementById('inp-consent');
 
     if (!name) { alert('Please enter your name!'); return; }
-    if (!isValidEmail(email)) { alert("Please enter a parent's email address."); return; }
     if (!grade) { alert('Please select your grade!'); return; }
     if (consent && !consent.checked) { alert('Parent or guardian consent is required to continue.'); return; }
 
@@ -4717,83 +4694,16 @@
       createNewProfile();
     }
 
-    state.player = { name: sanitizeHTML(name), email, phone, grade, joinDate: todayStr() };
+    state.player = { name: sanitizeHTML(name), grade, joinDate: todayStr() };
     state.goals = legacyGoals(); // not used by Swish Quest any more; see legacyGoals()
     saveState();
 
-    // Capture lead for marketing
-    captureLeadData(name, email, phone, grade);
 
     // Clear the form for the next player added on this phone
-    ['inp-name', 'inp-email', 'inp-phone', 'inp-grade'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    ['inp-name', 'inp-grade'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     if (consent) consent.checked = false;
 
     showScreen('meet-coach');
-  }
-
-  // =============================================
-  // LEAD CAPTURE — Firestore + Google Sheet
-  // =============================================
-  // Set this to your Google Apps Script web app URL (see setup instructions)
-  const GOOGLE_SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzGcbhnx31WSyUQfMXkUCQ8qGhhAzC_McvwEfATDnRJwSed74X94uQMJ_tUXd38V7k-jg/exec';
-
-  function captureLeadData(playerName, email, phone, grade) {
-    const user = getFirebaseUser();
-    const authEmail = user ? user.email : '';
-
-    const lead = {
-      playerName: sanitizeHTML(playerName),
-      parentEmail: authEmail || email, // Auth email takes priority (verified)
-      signupFormEmail: email,          // Also store whatever they typed
-      phone: phone,
-      grade: grade,
-      signupDate: new Date().toISOString(),
-      source: 'swish-quest-app',
-      profileId: _activeProfileId || '',
-      uid: user ? user.uid : ''
-    };
-
-    // 1. Save to Firestore leads collection
-    saveLeadToFirestore(lead);
-
-    // 2. Send to Google Sheet (if webhook configured)
-    if (GOOGLE_SHEET_WEBHOOK) {
-      saveLeadToGoogleSheet(lead);
-    }
-  }
-
-  function saveLeadToFirestore(lead) {
-    const user = getFirebaseUser();
-    if (!user) return;
-    try {
-      // Use a composite key so each child profile gets its own lead entry
-      // but we don't create duplicates on re-signup
-      const docId = user.uid + '_' + (_activeProfileId || 'default');
-      db.collection('leads').doc(docId).set(lead, { merge: true }).then(() => {
-        console.log('Lead saved to Firestore');
-      }).catch(err => {
-        console.error('Lead save error:', err);
-      });
-    } catch(e) {
-      console.error('Lead capture error:', e);
-    }
-  }
-
-  function saveLeadToGoogleSheet(lead) {
-    try {
-      fetch(GOOGLE_SHEET_WEBHOOK, {
-        method: 'POST',
-        mode: 'no-cors', // Google Apps Script requires this
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lead)
-      }).then(() => {
-        console.log('Lead sent to Google Sheet');
-      }).catch(err => {
-        console.error('Google Sheet webhook error:', err);
-      });
-    } catch(e) {
-      console.error('Google Sheet send error:', e);
-    }
   }
 
   // =============================================
@@ -6828,7 +6738,7 @@
     const profiles = getProfileList();
     let msg = 'Reset this player profile? Their data will be permanently deleted.';
     if (profiles.length <= 1) {
-      msg = 'Are you sure you want to reset ALL data? This cannot be undone.';
+      msg = 'Reset this player’s practice data? Your sign-in and other records may remain. For account deletion use Delete account.';
     }
     if (confirm(msg)) {
       if (profiles.length <= 1) {
@@ -7030,15 +6940,23 @@
     if (!user || !state.player) return;
 
     try {
+      if (state.parentControls?.visibility !== 'anyone') {
+        // Hide an existing shared profile. Do not create a record for a new private player.
+        const ref = db.collection('profiles').doc(user.uid);
+        const existing = await ref.get();
+        if (existing.exists) await ref.update({visibility:'nobody', allowRequests:false});
+        return;
+      }
       const profileData = {
         gamertag: state.gamertag || null,
-        displayName: state.player.name || '',
+        displayName: state.gamertag || 'Player',
         tier: state.tier || 1,
         tierLevel: state.tierLevel || 1,
         grade: state.player.grade || '',
         friendCode: state.friendCode || null,
         lastActive: firebase.firestore.FieldValue.serverTimestamp(),
-        visibility: state.parentControls ? state.parentControls.visibility : 'anyone',
+        visibility: state.parentControls?.visibility || 'nobody',
+        allowRequests: state.parentControls?.allowRequests === true,
         streak: getStreak(),
         uid: user.uid
       };
@@ -7053,12 +6971,13 @@
   // =============================================
   // count = -1 with negative numbers takes a deleted session back off; onDate = the session's day (YYYY-MM-DD).
   async function updateLeaderboardEntry(sessionShots, sessionMakes, sessionTime, count = 1, onDate = null) {
+    if (state.parentControls?.visibility !== 'anyone') return;
     const user = getFirebaseUser();
     if (!user) return;
 
     // Use profile-specific doc so each child has their own leaderboard entry
     const docId = _activeProfileId ? user.uid + '_' + _activeProfileId : user.uid;
-    const displayName = state.gamertag || (state.player ? state.player.name : 'Player');
+    const displayName = state.gamertag || 'Player';
 
     try {
       const today = onDate || todayStr();
@@ -7137,11 +7056,12 @@
   // One-time sync: rebuild allTime leaderboard entry from player's full session history
   // This fixes cases where historical data predates the leaderboard system
   async function syncLeaderboardFromHistory() {
+    if (state.parentControls?.visibility !== 'anyone') return;
     const user = getFirebaseUser();
     if (!user || !state.sessions || state.sessions.length === 0) return;
 
     const docId = _activeProfileId ? user.uid + '_' + _activeProfileId : user.uid;
-    const displayName = state.gamertag || (state.player ? state.player.name : 'Player');
+    const displayName = state.gamertag || 'Player';
 
     try {
       const ref = db.collection('leaderboardEntries').doc(docId);
@@ -7200,6 +7120,7 @@
   // NOTIFY FRIENDS OF SESSION
   // =============================================
   async function notifyFriendsOfSession(shots, makes) {
+    if (state.parentControls?.visibility !== 'anyone') return;
     const user = getFirebaseUser();
     if (!user || !state.gamertag) return;
 
@@ -7273,6 +7194,9 @@
       // Check parent controls
       const targetProfile = await db.collection('profiles').doc(targetUid).get();
       const targetData = targetProfile.exists ? targetProfile.data() : {};
+      if (state.parentControls?.visibility !== 'anyone' || targetData.visibility !== 'anyone' || targetData.allowRequests !== true) {
+        throw new Error('Friend requests are unavailable for this player.');
+      }
 
       const now = firebase.firestore.FieldValue.serverTimestamp();
 
@@ -7280,7 +7204,7 @@
       await db.collection('friends').doc(targetUid).collection('list').doc(user.uid).set({
         status: 'pending_received',
         gamertag: state.gamertag,
-        displayName: state.player ? state.player.name : '',
+        displayName: state.gamertag || 'Player',
         requestedAt: now
       });
 
@@ -7408,7 +7332,7 @@
       const results = [];
       snapshot.forEach(doc => {
         const data = doc.data();
-        if (data.uid !== user.uid) {
+        if (data.visibility === 'anyone' && data.allowRequests === true && data.uid !== user.uid) {
           results.push(data);
         }
       });
@@ -7422,7 +7346,7 @@
           .get();
         nameSnap.forEach(doc => {
           const data = doc.data();
-          if (data.uid !== user.uid && !results.find(r => r.uid === data.uid)) {
+          if (data.visibility === 'anyone' && data.allowRequests === true && data.uid !== user.uid && !results.find(r => r.uid === data.uid)) {
             results.push(data);
           }
         });
@@ -7526,6 +7450,10 @@
 
       // Get their profile
       const profileDoc = await db.collection('profiles').doc(targetUid).get();
+      if (!profileDoc.exists || profileDoc.data().visibility !== 'anyone' || profileDoc.data().allowRequests !== true) {
+        container.textContent = 'Player unavailable.';
+        return;
+      }
       const profile = profileDoc.exists ? profileDoc.data() : { gamertag: '???', displayName: 'Player', tier: 1, tierLevel: 1 };
 
       const friends = await getFriendsList();
@@ -8275,9 +8203,9 @@
     const allowEl = document.getElementById('parent-allow-requests');
     const approvalEl = document.getElementById('parent-require-approval');
     const visEl = document.getElementById('parent-visibility');
-    if (allowEl) allowEl.checked = pc.allowRequests !== false;
+    if (allowEl) allowEl.checked = pc.allowRequests === true;
     if (approvalEl) approvalEl.checked = pc.requireApproval !== false;
-    if (visEl) visEl.value = pc.visibility || 'anyone';
+    if (visEl) visEl.value = pc.visibility || 'nobody';
   };
 
   // =============================================

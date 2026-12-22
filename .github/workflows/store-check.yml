@@ -1,0 +1,74 @@
+name: Swish Quest store checks
+on:
+  push:
+    branches: [store-prep-53]
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: Unused Play version code
+        default: '54'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Test web and Android and build unsigned Play bundle
+        env:
+          CODE: ${{ inputs.version_code || '54' }}
+        run: |
+          set -euo pipefail
+          [[ "$CODE" =~ ^[1-9][0-9]*$ ]]
+          node web/tests/dribble-engine.test.js
+          node web/tests/store.test.js
+          gradle :app:testReleaseUnitTest :app:bundleRelease -PplayPreview "-PplayVersionCode=$CODE" --no-daemon
+          cp app/build/outputs/bundle/release/app-release.aab "SwishQuest-$CODE-unsigned.aab"
+          python3 tools/check_16kb.py "SwishQuest-$CODE-unsigned.aab"
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from glob import glob
+          with ZipFile(glob('SwishQuest-*-unsigned.aab')[0]) as z:
+              assert not any(n.upper().endswith(('.RSA','.DSA','.EC','.SF','.JKS')) for n in z.namelist() if n.upper().startswith('META-INF/'))
+              assert any(n.endswith('.so') and 'arm64-v8a' in n for n in z.namelist())
+              assert 'base/assets/bball_640_v3.tflite' in z.namelist()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SwishQuest-unsigned
+          path: SwishQuest-*-unsigned.aab
+          if-no-files-found: error
+          retention-days: 7
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install chromium
+          python web/tests/store-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guest-ui-preview
+          path: preview/*.png
+          if-no-files-found: ignore
+          retention-days: 7

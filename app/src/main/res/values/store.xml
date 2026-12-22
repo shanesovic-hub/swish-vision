@@ -1,0 +1,3 @@
+<resources>
+    <bool name="store_build">false</bool>
+</resources>
