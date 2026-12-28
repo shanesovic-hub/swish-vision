@@ -11,8 +11,6 @@ import android.graphics.Matrix
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CaptureRequest
-import android.media.AudioAttributes
-import android.media.SoundPool
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -146,14 +144,11 @@ class TrackerActivity : AppCompatActivity() {
     private var setupTried: Box? = null                       // analysis thread: rim we last looked up
     private var lastSpotText = ""
     private var soundOn = true
-    // Game sounds: a net swish for makes, an arena buzzer for misses.
-    private var sounds: SoundPool? = null
+    // All game sounds: swish or buzzer, the make count and the sayings.
     private var announcer: Announcer? = null
     private var announcerOn = true
     private var introPlayed = false
     private var playerName: String? = null
-    private var swishId = 0
-    private var buzzerId = 0
     private var latestFps = 0f
     private var fpsSum = 0f
 
@@ -187,6 +182,7 @@ class TrackerActivity : AppCompatActivity() {
     @Volatile private var voltageMv = -1
     @Volatile private var chargeUah = -1L
     private var pfCpuMs = -1L
+    private var lastAudio = ""
     private var fpsCount = 0
     private var cameraFps = "30"
     private var cameraProvider: ProcessCameraProvider? = null
@@ -352,21 +348,6 @@ class TrackerActivity : AppCompatActivity() {
             if (!hasCamera()) askCamera.launch(Manifest.permission.CAMERA)
         }
 
-        sounds = runCatching {
-            SoundPool.Builder()
-                .setMaxStreams(3)
-                .setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_GAME)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .build()
-                )
-                .build()
-        }.getOrNull()?.also { pool ->
-            swishId = pool.load(this, R.raw.swish, 1)
-            buzzerId = pool.load(this, R.raw.buzzer, 1)
-        }
-
         // Build the detector on the analysis thread: the GPU delegate must run where it was created.
         analysisExecutor.execute {
             try {
@@ -394,6 +375,16 @@ class TrackerActivity : AppCompatActivity() {
         if (hasFocus) hideSystemBars()
     }
 
+    override fun onStart() {
+        super.onStart()
+        announcer?.resume()
+    }
+
+    override fun onStop() {
+        announcer?.pause()
+        super.onStop()
+    }
+
     override fun onDestroy() {
         ui.removeCallbacks(dimNow)
         ui.removeCallbacksAndMessages(null)
@@ -408,8 +399,6 @@ class TrackerActivity : AppCompatActivity() {
             personExecutor.shutdown()
         }
         analysisExecutor.shutdown()
-        sounds?.release()
-        sounds = null
         announcer?.shutdown()
         announcer = null
         super.onDestroy()
@@ -755,6 +744,9 @@ class TrackerActivity : AppCompatActivity() {
         val span = tMs - pfStart
         if (span < 10_000) return
         val rec = recorder
+        // Sound: note where it goes and any trouble, whenever that changes.
+        val audio = announcer?.status ?: "none"
+        if (rec != null && audio != lastAudio) { lastAudio = audio; runCatching { rec.note("audio", audio) } }
         val cs = curSamples.getAndSet(0); val csum = curSumMa.getAndSet(0)
         val ticks = tickSamples.getAndSet(0); val dims = dimSamples.getAndSet(0)
         val currentMa = if (cs > 0) csum / cs else -1L
@@ -794,11 +786,10 @@ class TrackerActivity : AppCompatActivity() {
         }
         // Confirm the change the same way a shot sounds: swish (and the count) for a make, buzzer for a miss.
         overlay.flash(shot.result)
-        playShotSound(shot.result)
-        if (announcerOn && shot.result == Result.MAKE) {
-            announcer?.make(session.makes, session.currentStreak, shot.type == ShotType.THREE)
+        if (shot.result == Result.MAKE) {
+            announcer?.make(session.makes, session.currentStreak, shot.type == ShotType.THREE, soundOn, announcerOn)
         } else {
-            announcer?.quiet()
+            announcer?.miss(session.missesInRow, soundOn, talk = false)
         }
         if (shot.method == Method.AUTO) onAnalysis { recorder?.wrongCall() }
         refresh()
@@ -814,6 +805,8 @@ class TrackerActivity : AppCompatActivity() {
         // The phone's own volume buttons keep changing the volume. Only a volume press from a Bluetooth
         // remote (many send volume up) means Wrong call.
         if (event.keyCode in VOLUME_KEYS && !fromExternalDevice(event)) return super.dispatchKeyEvent(event)
+        // A Bluetooth speaker sends play/pause and volume keys too (as an "AVRCP" device): not a Wrong call.
+        if (fromSpeaker(event)) return super.dispatchKeyEvent(event)
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
             val now = SystemClock.uptimeMillis()
             // Some remotes send two keys per press (e.g. volume up and Enter): count it once.
@@ -830,6 +823,9 @@ class TrackerActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT < 29) return false // can't tell on older Android: leave volume alone
         return runCatching { event.device?.isExternal == true }.getOrDefault(false)
     }
+
+    private fun fromSpeaker(event: KeyEvent): Boolean =
+        runCatching { event.device?.name?.contains("AVRCP", ignoreCase = true) == true }.getOrDefault(false)
 
     /** Any touch brightens a dimmed screen (that first tap does nothing else) and restarts the dim timer. */
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
@@ -1043,18 +1039,12 @@ class TrackerActivity : AppCompatActivity() {
             onAnalysis { recorder?.manualShot(result == Result.MAKE, key) } // the camera missed this one
         }
         overlay.flash(result)
-        playShotSound(result)
-        when {
-            !announcerOn -> announcer?.quiet()
-            result == Result.MAKE -> announcer?.make(session.makes, session.currentStreak, type == ShotType.THREE)
-            else -> announcer?.miss(session.missesInRow)
+        if (result == Result.MAKE) {
+            announcer?.make(session.makes, session.currentStreak, type == ShotType.THREE, soundOn, announcerOn)
+        } else {
+            announcer?.miss(session.missesInRow, soundOn, announcerOn)
         }
         refresh()
-    }
-
-    /** The swish for a make, the buzzer for a miss (unless sounds are switched off). */
-    private fun playShotSound(result: Result) {
-        if (soundOn) sounds?.play(if (result == Result.MAKE) swishId else buzzerId, 1f, 1f, 1, 0, 1f)
     }
 
     private fun refresh() {

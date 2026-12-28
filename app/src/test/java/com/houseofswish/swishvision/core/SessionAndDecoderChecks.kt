@@ -138,9 +138,14 @@ object SessionAndDecoderChecks {
         check(sixSevens.map { it.first } == listOf(67), "six seven played at ${sixSevens.map { it.first }}", f)
         check(AnnouncerScript(kotlin.random.Random(1)).forMake(67, 10, false).clip == AnnouncerScript.SIX_SEVEN, "six seven beats a bonus", f)
         check("call_like_a_glove" !in AnnouncerScript.CALLS && "call_plan_together" !in AnnouncerScript.CALLS, "removed make calls still listed", f)
-        // Misses: nothing negative. Silence (just the buzzer), and "You got this" every 3 misses in a row.
-        check((1..12).filter { it % 3 != 0 }.all { a.forMiss(it) == null }, "a comment after an ordinary miss", f)
-        check(a.forMiss(3)?.clip == "miss_you_got_this" && a.forMiss(6)?.clip == "miss_you_got_this", "you got this", f)
+        // Misses: an encouraging line after every single one, "You got this" on every 3rd in a row, nothing negative.
+        check((1..60).all { a.forMiss(it).run { clip != null || say != null } }, "a miss without a saying", f)
+        check(a.forMiss(3).clip == "miss_you_got_this" && a.forMiss(6).clip == "miss_you_got_this", "you got this", f)
+        val missScript = AnnouncerScript(kotlin.random.Random(5))
+        val nMiss = AnnouncerScript.MISS_LINES.size
+        val mh = (1..nMiss * 3).map { missScript.forMiss(1).say!! }
+        check(mh.take(nMiss).toSet() == AnnouncerScript.MISS_LINES.toSet(), "first round of miss lines not all different: $mh", f)
+        check(mh.zipWithNext().none { (x, y) -> x == y }, "same miss line twice in a row", f)
         check(AnnouncerScript.TEXT.keys.none { it in listOf("miss_houston", "miss_bit_outside", "miss_theres_a_chance", "miss_killing_me_smalls", "miss_not_so_fast") },
             "a negative miss comment is still in the script", f)
         check(AnnouncerScript.firstName("  ") == null && AnnouncerScript.firstName("JMS") == "JMS", "first name", f)

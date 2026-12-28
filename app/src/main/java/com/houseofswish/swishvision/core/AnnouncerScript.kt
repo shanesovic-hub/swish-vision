@@ -10,7 +10,8 @@ import kotlin.random.Random
  *   every 5     -> Bonus, Double bonus, Triple bonus, Quadruple bonus, Quintuple bonus (phone voice after that)
  *   otherwise   -> a call. Every call plays once before any call repeats. Threes lean toward the
  *                  downtown calls, and long streaks (6+) toward "En fuego" / "Dare I say en fuego".
- * Misses: nothing negative, just the buzzer. "You got this" every 3 misses in a row.
+ * Every miss: an encouraging line, never a negative one. "You got this" (recorded) on every 3rd miss in a row,
+ *   otherwise one of [MISS_LINES] in the phone's voice, each once before any repeats.
  * When tracking starts: "We talkin' bout practice".
  */
 class AnnouncerScript(
@@ -37,6 +38,11 @@ class AnnouncerScript(
         const val SIX_SEVEN = "call_six_seven" // only ever on the 67th make
         const val YOU_GOT_THIS = "miss_you_got_this"
         const val START = "start_practice"
+        /** After a miss. Encouraging only (no recordings of these yet, so the phone's voice says them). */
+        val MISS_LINES = listOf(
+            "Next one's going in!", "Shake it off!", "Keep shooting!", "Good look!", "Stay with it!",
+            "Shooters shoot!", "On to the next one!", "Keep that follow through!", "Trust your shot!", "So close!",
+        )
 
         /** What each clip says: used by the phone voice if a clip can't be played. */
         val TEXT = mapOf(
@@ -112,6 +118,7 @@ class AnnouncerScript(
     }
 
     private val makeCalls = Rotation()
+    private val missLines = Rotation()
 
     /**
      * @param makes  makes so far this session, including this one
@@ -133,9 +140,9 @@ class AnnouncerScript(
     }
 
     /**
-     * Nothing negative after a miss: just the buzzer, and "You got this" every 3 misses in a row.
+     * Something encouraging after every miss.
      * @param missesInRow  misses in a row, including this one
      */
-    fun forMiss(missesInRow: Int): Call? =
-        if (missesInRow >= 3 && missesInRow % 3 == 0) Call(clip = YOU_GOT_THIS) else null
+    fun forMiss(missesInRow: Int): Call =
+        if (missesInRow >= 3 && missesInRow % 3 == 0) Call(clip = YOU_GOT_THIS) else Call(say = missLines.draw(MISS_LINES))
 }

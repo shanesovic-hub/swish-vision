@@ -35,6 +35,12 @@ class CoreTest {
     }
 
     @Test
+    fun sounds() {
+        val failures = SoundChecks.runAll()
+        assertTrue(failures.joinToString("\n"), failures.isEmpty())
+    }
+
+    @Test
     fun netShadow() {
         val failures = NetShadowChecks.runAll()
         assertTrue(failures.joinToString("\n"), failures.isEmpty())

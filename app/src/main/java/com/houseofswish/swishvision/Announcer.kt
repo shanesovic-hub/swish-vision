@@ -1,34 +1,30 @@
 package com.houseofswish.swishvision
 
 import android.content.Context
-import android.media.AudioAttributes
-import android.media.AudioManager
-import android.media.SoundPool
-import android.media.audiofx.LoudnessEnhancer
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import com.houseofswish.swishvision.core.AnnouncerScript
+import com.houseofswish.swishvision.core.SoundMixer
+import java.io.File
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
- * The announcer. After the swish, the phone's voice says the make count, then one of Shane's
- * recorded calls plays (heating up, on fire, bonus, from downtown, Bang ...). Misses get no comment
- * (just the buzzer), except "You got this" every 3 in a row. See [AnnouncerScript] for which call plays
- * when. If a clip can't be played, the phone voice says its words instead. A new shot, Undo or Wrong call
- * cuts off whatever is still playing.
+ * All the game sounds. Make: swish, the make count, then one of Shane's recorded calls. Miss: buzzer, then an
+ * encouraging line. See [AnnouncerScript] for which line plays when. A new shot, Undo or Wrong call cuts off
+ * whatever is still playing.
+ *
+ * Everything goes through one stream ([SoundDeck]). The phone's voice is never played live: its lines are turned
+ * into sound files ahead of time, so a slow voice engine or a Bluetooth speaker can't hold up or lose a call.
+ * If a count isn't ready yet it is left out; the call always plays.
  */
 class Announcer(context: Context) : TextToSpeech.OnInitListener {
 
     companion object {
-        private const val AFTER_SWISH_MS = 420L   // let the swish land first
-        private const val AFTER_BUZZER_MS = 500L  // the buzzer is 0.45 s
-        private const val AFTER_COUNT_MS = 60L    // short breath between the count and the call
-        private const val COUNT_MAX_MS = 2000L    // if the voice never reports it finished the count
-        // The phone voice comes out much quieter than the recorded calls: boost it (millibels; 1000 = +10 dB).
-        private const val VOICE_BOOST_MB = 1000
+        private const val AFTER_SWISH_MS = 420  // let the swish land first
+        private const val AFTER_BUZZER_MS = 500 // the buzzer is 0.45 s
+        private const val COUNTS_AHEAD = 6
         // Google TTS voices that sound most like a sports announcer, in order of preference.
         private val PREFERRED = listOf("en-us-x-iom-local", "en-us-x-tpd-local", "en-us-x-iol-local", "en-us-x-iom-network")
 
@@ -84,62 +80,35 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
     }
 
     private val app = context.applicationContext
-    private val tts = TextToSpeech(app, this)
-    private val handler = Handler(Looper.getMainLooper())
+    private val deck = SoundDeck()
     private val script = AnnouncerScript()
+    private val sounds = ConcurrentHashMap<String, ShortArray>()  // recorded clips, swish, buzzer
+    private val spoken = ConcurrentHashMap<String, ShortArray>()  // phone voice lines, by their words
+    private val asked = HashSet<String>()                         // main thread
+    private val voiceDir = File(app.cacheDir, "voice").apply { mkdirs() }
     @Volatile private var ready = false
+    @Volatile private var closed = false
+    private val tts = TextToSpeech(app, this)
 
-    // The phone voice plays on its own audio session with a loudness boost, so the make count is easy to hear.
-    private val voiceSession: Int = runCatching {
-        (app.getSystemService(Context.AUDIO_SERVICE) as AudioManager).generateAudioSessionId()
-    }.getOrDefault(0)
-    private val booster: LoudnessEnhancer? = if (voiceSession <= 0) null else runCatching {
-        LoudnessEnhancer(voiceSession).apply { setTargetGain(VOICE_BOOST_MB); enabled = true }
-    }.getOrNull()
-
-    private fun voiceParams(): Bundle = Bundle().apply {
-        putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, 1f)
-        if (voiceSession > 0) putInt(TextToSpeech.Engine.KEY_PARAM_SESSION_ID, voiceSession)
-    }
-
-    private val pool: SoundPool? = runCatching {
-        SoundPool.Builder()
-            .setMaxStreams(2)
-            .setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
-            )
-            .build()
-    }.getOrNull()
-    private val soundIds = HashMap<String, Int>()
-    private val loaded = HashSet<Int>()
-    private var stream = 0
-
-    // Every new shot gets a new number; anything still scheduled for an older shot does nothing.
-    private var token = 0
-    private var pending: AnnouncerScript.Call? = null
-    private var callStartedFor = -1
+    /** For the session record. */
+    val status: String get() = "${deck.status} clips=${sounds.size} voice=${spoken.size}"
 
     init {
-        pool?.let { p ->
-            p.setOnLoadCompleteListener { _, id, status -> if (status == 0) synchronized(loaded) { loaded += id } }
-            CLIPS.forEach { (name, res) -> runCatching { soundIds[name] = p.load(app, res, 1) } }
-        }
+        Thread({
+            // Swish, buzzer and "You got this" first: they cover any shot while the rest load.
+            val all = listOf("swish" to R.raw.swish, "buzzer" to R.raw.buzzer) + CLIPS.toList().sortedBy { it.first != AnnouncerScript.YOU_GOT_THIS }
+            for ((name, res) in all) {
+                if (closed) return@Thread
+                runCatching { SoundMixer.wav(app.resources.openRawResource(res).use { it.readBytes() }) }.getOrNull()?.let { sounds[name] = it }
+            }
+        }, "swish-clips").start()
     }
 
     override fun onInit(status: Int) {
-        if (status != TextToSpeech.SUCCESS) return
+        if (status != TextToSpeech.SUCCESS || closed) return
         val lang = runCatching { tts.setLanguage(Locale.US) }.getOrDefault(TextToSpeech.LANG_NOT_SUPPORTED)
         if (lang == TextToSpeech.LANG_MISSING_DATA || lang == TextToSpeech.LANG_NOT_SUPPORTED) return
         runCatching {
-            tts.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_GAME)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
-            )
             val voices = tts.voices.orEmpty()
             val pick = PREFERRED.firstNotNullOfOrNull { name -> voices.firstOrNull { it.name == name } }
                 ?: voices.filter { it.locale.language == "en" && it.locale.country == "US" && !it.isNetworkConnectionRequired }
@@ -150,86 +119,76 @@ class Announcer(context: Context) : TextToSpeech.OnInitListener {
         tts.setSpeechRate(1.12f) // a little quicker, like play-by-play
         tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String) {}
-            override fun onDone(utteranceId: String) { handler.post { countFinished(utteranceId) } }
+            override fun onDone(utteranceId: String) {
+                val file = fileFor(utteranceId)
+                runCatching { SoundMixer.wav(file.readBytes())?.let { SoundMixer.voice(it) } }.getOrNull()?.let { spoken[utteranceId] = it }
+                file.delete()
+            }
             @Deprecated("Deprecated in Java")
-            override fun onError(utteranceId: String) { handler.post { countFinished(utteranceId) } }
-            override fun onError(utteranceId: String, errorCode: Int) { handler.post { countFinished(utteranceId) } }
-            override fun onStop(utteranceId: String, interrupted: Boolean) {} // a newer shot took over
+            override fun onError(utteranceId: String) { fileFor(utteranceId).delete() }
+            override fun onError(utteranceId: String, errorCode: Int) { fileFor(utteranceId).delete() }
         })
         ready = true
+        prepareCounts(0)
+        AnnouncerScript.MISS_LINES.forEach { prepare(it) }
     }
 
-    /** Call right after the swish. [makes] and [streak] include this make. */
-    fun make(makes: Int, streak: Int, isThree: Boolean) {
-        val call = script.forMake(makes, streak, isThree)
-        val t = newShot()
-        pending = call
-        handler.postDelayed({
-            if (t != token) return@postDelayed
-            val count = call.count
-            if (ready && count != null && runCatching { tts.speak(count, TextToSpeech.QUEUE_FLUSH, voiceParams(), "count$t") }.getOrDefault(TextToSpeech.ERROR) == TextToSpeech.SUCCESS) {
-                handler.postDelayed({ startCall(t) }, COUNT_MAX_MS) // safety net; normally onDone starts it
-            } else {
-                startCall(t)
-            }
-        }, AFTER_SWISH_MS)
+    private fun fileFor(words: String) = File(voiceDir, Integer.toHexString(words.hashCode()) + ".wav")
+
+    /** Turn [words] into sound ahead of time (once). */
+    private fun prepare(words: String) {
+        if (!ready || closed || !asked.add(words)) return
+        val r = runCatching { tts.synthesizeToFile(words, Bundle(), fileFor(words), words) }.getOrDefault(TextToSpeech.ERROR)
+        if (r != TextToSpeech.SUCCESS) asked -= words
     }
 
-    /** Call right after the buzzer. [missesInRow] includes this miss. No comment except "You got this" now and then. */
-    fun miss(missesInRow: Int) {
-        val t = newShot()
-        val call = script.forMiss(missesInRow) ?: return
-        handler.postDelayed({ if (t == token) play(call.clip, call.say) }, AFTER_BUZZER_MS)
+    private fun prepareCounts(makes: Int) {
+        for (n in makes + 1..makes + COUNTS_AHEAD) prepare("$n!")
+        // Forget counts long past, so a long session doesn't keep them all.
+        val old = "${makes - 20}!"
+        if (spoken.remove(old) != null) asked -= old
     }
+
+    /** [makes] and [streak] include this make. [effect]: play the swish. [talk]: say the count and a call. */
+    fun make(makes: Int, streak: Int, isThree: Boolean, effect: Boolean, talk: Boolean) {
+        val lines = ArrayList<ShortArray>()
+        if (talk) {
+            val call = script.forMake(makes, streak, isThree)
+            call.count?.let { spoken[it] }?.let(lines::add)
+            line(call, AnnouncerScript.BONUS.last())?.let(lines::add)
+        }
+        deck.mixer.shot(if (effect) sounds["swish"] else null, lines, AFTER_SWISH_MS)
+        if (talk) {
+            prepareCounts(makes)
+            if (streak >= 25) prepare(AnnouncerScript.bonus(streak / 5 + 1)) // the next bonus has no recording
+        }
+    }
+
+    /** [missesInRow] includes this miss. [effect]: play the buzzer. [talk]: say something encouraging. */
+    fun miss(missesInRow: Int, effect: Boolean, talk: Boolean) {
+        val say = if (talk) line(script.forMiss(missesInRow), AnnouncerScript.YOU_GOT_THIS) else null
+        deck.mixer.shot(if (effect) sounds["buzzer"] else null, listOfNotNull(say), AFTER_BUZZER_MS)
+    }
+
+    /** The clip or phone voice line for [call]; the recording [instead] if that isn't ready. */
+    private fun line(call: AnnouncerScript.Call, instead: String): ShortArray? =
+        call.clip?.let { sounds[it] } ?: call.say?.let { spoken[it] } ?: sounds[instead]
 
     /** Tracking is ready to go. */
     fun intro() {
-        newShot()
-        play(AnnouncerScript.START, null)
+        sounds[AnnouncerScript.START]?.let { deck.mixer.shot(null, listOf(it), 0) }
     }
 
     /** Undo, or the announcer was switched off: cut off anything still playing or waiting. */
-    fun quiet() {
-        newShot()
-    }
+    fun quiet() = deck.mixer.stop()
+
+    /** The camera screen is showing / not showing. */
+    fun resume() = deck.start()
+    fun pause() = deck.stop()
 
     fun shutdown() {
-        quiet()
+        closed = true
+        deck.stop()
         runCatching { tts.shutdown() }
-        runCatching { pool?.release() }
-        runCatching { booster?.release() }
-    }
-
-    private fun newShot(): Int {
-        token++
-        pending = null
-        handler.removeCallbacksAndMessages(null)
-        runCatching { tts.stop() }
-        if (stream != 0) runCatching { pool?.stop(stream) }
-        stream = 0
-        return token
-    }
-
-    private fun countFinished(utteranceId: String) {
-        if (utteranceId == "count$token") handler.postDelayed({ startCall(utteranceId.removePrefix("count").toInt()) }, AFTER_COUNT_MS)
-    }
-
-    private fun startCall(t: Int) {
-        if (t != token || callStartedFor == t) return
-        callStartedFor = t
-        val call = pending ?: return
-        play(call.clip, call.say)
-    }
-
-    /** Play a recorded clip; if it can't be played, the phone voice says the words instead. */
-    private fun play(clip: String?, say: String?) {
-        val p = pool
-        val id = clip?.let { soundIds[it] }
-        if (p != null && id != null && synchronized(loaded) { id in loaded }) {
-            stream = runCatching { p.play(id, 1f, 1f, 1, 0, 1f) }.getOrDefault(0)
-            if (stream != 0) return
-        }
-        val words = say ?: clip?.let { AnnouncerScript.TEXT[it] } ?: return
-        if (ready) runCatching { tts.speak(words, TextToSpeech.QUEUE_FLUSH, voiceParams(), "say$token") }
     }
 }
